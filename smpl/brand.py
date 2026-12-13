@@ -42,10 +42,13 @@ def branded(name, text):
 
 def refresh():
     count = 0
-    paths = subprocess.check_output(['git', 'grep', '-l', '-I', '-z', 'Hermes', '--', *FRONTENDS, *SOUL, 'apps/docs/content',
+    matches = subprocess.run(['git', 'grep', '-l', '-I', '-z', 'Hermes', '--', *FRONTENDS, *SOUL, 'apps/docs/content',
                                       'apps/desktop/index.html', 'web/index.html', 'hermes_cli/banner.py',
-                                      'hermes_cli/skin_engine.py', 'hermes_cli/_parser.py'], cwd=ROOT)
-    for name in paths.decode().split('\0'):
+                                      'hermes_cli/skin_engine.py', 'hermes_cli/_parser.py'], cwd=ROOT,
+                             stdout=subprocess.PIPE, timeout=180)
+    if matches.returncode not in (0, 1):  # grep returns 1 for an already fully branded tree.
+        matches.check_returncode()
+    for name in matches.stdout.decode().split('\0'):
         if not name.endswith(('.md', '.mdx', '.ts', '.tsx', '.js', '.jsx', '.html', '.py')):
             continue
         path = ROOT / name
