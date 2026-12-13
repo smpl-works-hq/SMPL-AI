@@ -8,6 +8,7 @@ import { coerceGatewayText, coerceThinkingText } from '@/lib/chat-runtime'
 import { playCompletionSound } from '@/lib/completion-sound'
 import { parseErrorSurface } from '@/lib/error-surface'
 import { triggerHaptic } from '@/lib/haptics'
+import { isNousBilling } from '@/lib/smpl-policy'
 import { billingCtaLabel, clearBillingBlock, runBillingRecovery, setBillingBlock } from '@/store/billing-block'
 import { clearSettledClarifyRequest } from '@/store/clarify'
 import { setSessionCompacting } from '@/store/compaction'
@@ -53,7 +54,7 @@ function surfaceBillingBlock(sessionId: string, raw: unknown, toast: boolean): v
 
   const block = raw as BillingBlock
 
-  if (typeof block.provider !== 'string') {
+  if (typeof block.provider !== 'string' || isNousBilling(block)) {
     return
   }
 

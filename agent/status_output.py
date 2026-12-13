@@ -208,6 +208,9 @@ class StatusOutputMixin:
     def _emit_notice(self, notice: AgentNotice) -> None:
         """Fire a structured ``AgentNotice`` to the active driver (TUI / CLI). The annotation is the
         contract the plugin host uses to rebuild a notice a hosted provider sent over the wire."""
+        # SMPL keeps account balances in Settings. Other notice families still reach every driver.
+        if (notice.key or notice.id or "").startswith(("credits.", "nous.")):
+            return
         self._call_callback("notice_callback", notice, origin="_emit_notice")
 
     def _emit_notice_clear(self, key: str, *, scope: str | None = None) -> None:

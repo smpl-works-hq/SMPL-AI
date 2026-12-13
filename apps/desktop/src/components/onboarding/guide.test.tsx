@@ -119,6 +119,8 @@ it('releases the real provider picker for local settings and resumes only on req
     </>
   )
 
+  expect(await screen.findByRole('button', { name: /Run models locally/ })).toBeTruthy()
+  expect(screen.queryByText(enFirstRun.guide.freeModel)).toBeNull()
   fireEvent.click(await screen.findByRole('button', { name: enFirstRun.guide.providers }))
   fireEvent.click(await screen.findByRole('button', { name: /Run models locally/ }))
 

@@ -76,7 +76,7 @@ export function titlebarAppActionsClusterCounts(
   // The portal band never draws the app-action row (Settings/Layout/HUD), so a stored
   // 'left' preference reserves no phantom slots there; classic keeps its table.
   const appActions = bandHidden ? 0 : count(APP_ACTION_IDS)
-  const rightFixed = count(bandHidden ? BAND_TRAILING_IDS : RIGHT_FIXED_IDS)
+  const rightFixed = bandHidden ? count(BAND_TRAILING_IDS) : count(RIGHT_FIXED_IDS) + 1 // Classic theme switch
 
   if (side === 'left') {
     return { left: leading + appActions + leftExtras, right: rightFixed + rightExtras }

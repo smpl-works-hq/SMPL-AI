@@ -4,13 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <!-- The redesign's two faces (fonts/*.ttf, @font-face in app/redesign/tokens/type.css). Preloaded
-         so the first portal paint already has them instead of swapping them in a beat later; Vite
-         rewrites a link href like any other HTML asset reference, so these follow the hashed build
-         assets. -->
-    <link rel="preload" as="font" type="font/ttf" href="/src/fonts/Oswald.ttf" crossorigin />
-    <link rel="preload" as="font" type="font/ttf" href="/src/fonts/MonaSans.ttf" crossorigin />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf2fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1014" />
     <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="shortcut icon" href="/apple-touch-icon.png" />
@@ -34,9 +29,9 @@
         if (!win || ['hud', 'overlay', 'quick', 'wake'].indexOf(win) === -1) {
           let bg = localStorage.getItem('hermes-boot-background')
           let scheme = localStorage.getItem('hermes-boot-color-scheme')
-          if (!bg) {
-            const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
-            bg = dark ? '#111111' : '#f7f7f7'
+          if (!bg || ['#07071a', '#0a0a1a', '#ededed', '#f2f2f2'].includes(bg)) {
+            const dark = scheme ? scheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+            bg = dark ? '#0a1014' : '#edf2fb'
             scheme = dark ? 'dark' : 'light'
           }
           document.documentElement.style.backgroundColor = bg

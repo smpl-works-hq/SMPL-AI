@@ -119,6 +119,6 @@ describe('SharedMetricsConsentStrip', () => {
     await waitFor(() => expect(consentByConnection.get('source')?.decided).toBe(true))
     await captureDesktopMetricsGate()
     expect(consentByConnection.get('target')).toEqual(unanswered)
-    expect(sharedMetricsOfferPending($sharedMetricsConsent.get())).toBe(true)
+    expect(sharedMetricsOfferPending($sharedMetricsConsent.get())).toBe(false)
   })
 })

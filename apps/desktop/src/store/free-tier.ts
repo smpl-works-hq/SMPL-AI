@@ -1,5 +1,6 @@
 import { atom, computed } from 'nanostores'
 
+import { smplPolicy } from '@/lib/smpl-policy'
 import { runFreeTierChallenge } from '@/store/free-tier-challenge'
 import { setModeContext } from '@/store/interface-mode'
 import { $onboardingSurfaceClear, onboardingSurfaceActive } from '@/store/onboarding-presence'
@@ -33,7 +34,7 @@ export const $freeTierStatus = atom<FreeTierStatus | null>(null)
  */
 export const $freeTierSignInOpen = computed(
   [$freeTierStatus, $onboardingSurfaceClear],
-  (status, clear) => Boolean(status?.available || status?.has_guest) && clear
+  (status, clear) => smplPolicy.promoteNous && Boolean(status?.available || status?.has_guest) && clear
 )
 
 // Fed here, beside the atom, so every importer of this store gets the same link.
@@ -71,7 +72,9 @@ export async function refreshFreeTierStatus(
     $freeTierStatus.set(status)
     // A client that connected after the `free_tier.challenge` event still has
     // a window to open; the run is de-duplicated per URL.
-    void runFreeTierChallenge(status.challenge, requestGateway)
+    if (smplPolicy.promoteNous) {
+      void runFreeTierChallenge(status.challenge, requestGateway)
+    }
 
     return status
   } catch {
@@ -101,7 +104,7 @@ export interface FreeTierSetupFailure {
 const UNREACHABLE_CODES = new Set<string>(['anon_server_error', 'anon_unreachable'])
 
 export function freeTierSetupFailure(status: FreeTierStatus | null): FreeTierSetupFailure | null {
-  if (!status || !status.enabled || status.has_guest) {
+  if (!smplPolicy.promoteNous || !status || !status.enabled || status.has_guest) {
     return null
   }
 
@@ -194,7 +197,7 @@ export function setFreeTierRoute(route: boolean | null | undefined) {
 
 /** True when the one-time introduction is still owed to this user. */
 export function freeTierNoticePending(status: FreeTierStatus | null): boolean {
-  return Boolean(status?.has_guest && status.notice_pending)
+  return smplPolicy.promoteNous && Boolean(status?.has_guest && status.notice_pending)
 }
 
 /** The introduction is owed AND the free tier is the route: the overlay's ready screen. */

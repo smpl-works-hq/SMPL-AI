@@ -1,8 +1,8 @@
 import type { Translations } from './types'
 
 export const enOnboarding: Translations['onboarding'] = {
-  headerTitle: "Let's get you setup with SMPL AI",
-  headerDesc: 'Connect a model provider to start chatting. Most options take one click.',
+  headerTitle: 'Choose a model for SMPL AI',
+  headerDesc: 'Run a model on this computer, connect a local server, or choose a cloud provider.',
   preparingInstall: 'SMPL AI is finishing install. This usually takes under a minute on first run.',
   starting: 'Starting SMPL AI…',
   setupSlowTitle: 'Setup is taking longer than usual.',
@@ -19,7 +19,7 @@ export const enOnboarding: Translations['onboarding'] = {
   fireworksPitch: 'Direct model API — Fireworks-hosted frontier models',
   localModelsTitle: 'Run models locally',
   localModelsPitch: 'No account needed — download a model and run it on this machine',
-  openRouterPitch: 'One key, hundreds of models — a solid default',
+  openRouterPitch: 'Connect to the OpenRouter model catalog',
   apiKeyOptions: {
     fireworks: {
       short: 'direct model API',

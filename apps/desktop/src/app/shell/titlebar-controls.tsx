@@ -67,6 +67,7 @@ import {
 } from './history-position'
 import { $openSheet, toggleShellSheet } from './shell-sheet'
 import { ShellSheetScrim } from './shell-sheet-view'
+import { ThemeToggle } from './theme-toggle'
 import {
   TITLEBAR_CHROME_CHANGED_EVENT,
   TITLEBAR_ICON_BADGE_SCALE,
@@ -612,6 +613,7 @@ function ClassicTitlebarControls({ leftTools = [], tools = [], onOpenSettings }:
         {visibleSystemTools.map(tool => (
           <TitlebarToolButton key={tool.id} navigate={navigate} portal={portal} tool={tool} />
         ))}
+          <ThemeToggle className={cn(titlebarButtonClass, 'inline-grid size-8 place-items-center rounded-lg')} />
         {visibleRightFixedTools.map(tool => (
           <TitlebarToolButton key={tool.id} navigate={navigate} portal={portal} tool={tool} />
         ))}

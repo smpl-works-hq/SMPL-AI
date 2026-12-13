@@ -5,6 +5,7 @@ import { hudTargetSessionId } from '@/app/hud/handoff'
 import { toggleTerminalPane } from '@/app/right-sidebar/terminal/reveal-focus'
 import { $workspaceIsPage, appViewForPath, isOverlayView, SETTINGS_ROUTE } from '@/app/routes'
 import { $openSheet, toggleShellSheet } from '@/app/shell/shell-sheet'
+import { ThemeToggle } from '@/app/shell/theme-toggle'
 import { useSidebarEdges } from '@/app/shell/titlebar-controls'
 import { TitlebarIcon } from '@/app/shell/titlebar-icon'
 import { toggleLayoutEditMode } from '@/components/pane-shell/edit-mode'
@@ -318,6 +319,7 @@ function PortalSimpleFloatingToggle({ groupId, paneId }: { groupId: string; pane
         id={simpleChatChipHostId(groupId)}
       />
       <PortalChatsToggle variant="simple" />
+      <ThemeToggle className="portal-simple-panel-toggle" />
       <PortalSimplePanelToggle />
     </div>
   )
@@ -359,6 +361,7 @@ function PortalSimpleStackedTools({ paneId }: { paneId: string }) {
 
   return (
     <div className="portal-chat-bar-tools" data-slot="portal-simple-stacked-tools">
+      <ThemeToggle className="portal-chrome-button" />
       <PortalChatsToggle />
       <PortalSidePanelToggle />
     </div>
@@ -378,6 +381,7 @@ export function PortalConversationHeader({ paneId }: { paneId: string }) {
 
   return (
     <div className="portal-chat-bar-tools" data-slot="portal-chat-bar-tools">
+      <ThemeToggle className="portal-chrome-button" />
       <PortalChatsToggle />
       <PortalSidePanelToggle />
       <PortalViewMenu />

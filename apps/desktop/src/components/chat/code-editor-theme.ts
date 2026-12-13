@@ -3,13 +3,8 @@ import type { Extension } from '@codemirror/state'
 import { EditorView } from '@codemirror/view'
 import { tags as t } from '@lezer/highlight'
 
-// GitHub "default" palettes, mirroring the read view's Shiki themes
-// (`github-light-default` / `github-dark-default`) so the spot editor matches
-// the preview it replaces. These are token *colors*; CodeMirror tokenizes with
-// Lezer rather than Shiki's TextMate grammars, so it's a palette match rather
-// than a byte-identical one — close enough that switching in/out of edit mode
-// doesn't recolor the file.
-interface GithubPalette {
+// Keep the editor's syntax colors within the Journal palettes.
+interface EditorPalette {
   comment: string
   constant: string
   entity: string
@@ -21,31 +16,31 @@ interface GithubPalette {
   type: string
 }
 
-const DARK: GithubPalette = {
-  comment: '#8b949e',
-  constant: '#79c0ff',
-  entity: '#d2a8ff',
-  fg: '#e6edf3',
-  keyword: '#ff7b72',
-  number: '#79c0ff',
-  string: '#a5d6ff',
-  tag: '#7ee787',
-  type: '#ffa657'
+const DARK: EditorPalette = {
+  comment: '#a3b4b5',
+  constant: '#a6b0e8',
+  entity: '#e9aed2',
+  fg: '#edf5ee',
+  keyword: '#ff9c99',
+  number: '#f0b887',
+  string: '#92dada',
+  tag: '#a9efcf',
+  type: '#f0b995'
 }
 
-const LIGHT: GithubPalette = {
-  comment: '#6e7781',
-  constant: '#0550ae',
-  entity: '#8250df',
-  fg: '#1f2328',
-  keyword: '#cf222e',
-  number: '#0550ae',
-  string: '#0a3069',
-  tag: '#116329',
-  type: '#953800'
+const LIGHT: EditorPalette = {
+  comment: '#4b5e7d',
+  constant: '#234fc3',
+  entity: '#7650a7',
+  fg: '#142343',
+  keyword: '#ac3f6f',
+  number: '#905015',
+  string: '#126076',
+  tag: '#4d7527',
+  type: '#873560'
 }
 
-function makeHighlightStyle(p: GithubPalette): HighlightStyle {
+function makeHighlightStyle(p: EditorPalette): HighlightStyle {
   return HighlightStyle.define([
     { color: p.keyword, tag: [t.keyword, t.modifier, t.controlKeyword, t.operatorKeyword, t.moduleKeyword] },
     { color: p.string, tag: [t.string, t.special(t.string), t.attributeValue] },

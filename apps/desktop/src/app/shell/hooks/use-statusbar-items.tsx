@@ -43,6 +43,7 @@ import { planGaugeFromPlanUsage } from '@/lib/plan-gauge'
 import { queryClient } from '@/lib/query-client'
 import { type RuntimeReadinessResult } from '@/lib/runtime-readiness'
 import { resolveSessionTimerSince } from '@/lib/session-timer-since'
+import { smplPolicy } from '@/lib/smpl-policy'
 import { cacheHitLabel, contextBarLabel, LiveDuration, tokensPerSecondLabel, usageContextLabel } from '@/lib/statusbar'
 import { rollbackSentence } from '@/lib/update-copy'
 import { formatPercentUsed, formatResetsIn } from '@/lib/usage-percent'
@@ -472,7 +473,7 @@ export function useStatusbarItems({
     () => planGaugeFromPlanUsage(cachedModelOptions?.providers.find(provider => provider.slug === 'nous')?.plan_usage),
     [cachedModelOptions]
   )
-  const planGauge = currentUsage.plan_gauge ?? accountPlanGauge
+  const planGauge = smplPolicy.promoteNous ? currentUsage.plan_gauge ?? accountPlanGauge : undefined
   const planUsed = planGauge ? Math.min(1, Math.max(0, planGauge.used_bp / 10_000)) : 0
   const tokensPerSecond = tokensPerSecondLabel(currentUsage)
 

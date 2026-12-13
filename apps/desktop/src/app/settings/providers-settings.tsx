@@ -5,8 +5,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { runInTerminal, terminalReaches } from '@/app/right-sidebar/terminal/run-in-terminal'
 import {
-  FEATURED_ID,
-  FeaturedProviderRow,
   FireworksProviderRow,
   LocalModelsProviderRow,
   OpenRouterProviderRow,
@@ -193,7 +191,6 @@ interface PortalOAuthPickerProps {
   disconnecting: null | string
   /** The caller already renders the group heading (Agent Settings' Accounts section). */
   embedded?: boolean
-  featured: null | OAuthProvider
   onOpenKeys: () => void
   onRemove: (provider: OAuthProvider, mode?: RemoveMode) => void
   onTerminalDisconnect: (provider: OAuthProvider) => void
@@ -212,7 +209,6 @@ function PortalOAuthPicker({
   connected,
   disconnecting,
   embedded = false,
-  featured,
   onOpenKeys,
   onRemove,
   onTerminalDisconnect,
@@ -230,11 +226,6 @@ function PortalOAuthPicker({
 
   const card = (
     <SettingsCard className="portal-provider-list">
-      {featured && (
-          <div className="portal-provider-row">
-            <FeaturedProviderRow onSelect={select} provider={featured} />
-          </div>
-        )}
         {$localModelsEnabled.get() && (
           <div className="portal-provider-row">
             <LocalModelsProviderRow onClick={onWantLocalModels} />
@@ -340,23 +331,16 @@ function OAuthPicker({
   const [showAll, setShowAll] = useState(false)
   const ordered = useMemo(() => sortProviders(providers), [providers])
 
-  if (ordered.length === 0) {
+  if (ordered.length === 0 && !$localModelsEnabled.get()) {
     return null
   }
 
   const select = (p: OAuthProvider) => startManualProviderOAuth(p.id, profile)
 
-  // The free tier holds a token but no account: it is never "connected"; the featured Nous row
-  // names it (Nous · free tier) and offers the sign-in that keeps its connectors.
   const isConnected = (p: OAuthProvider) => Boolean(p.status?.logged_in) && p.status?.free_tier !== true
-  const featured = ordered.find(p => p.id === FEATURED_ID && !isConnected(p)) ?? null
-  const rest = featured ? ordered.filter(p => p.id !== FEATURED_ID) : ordered
-  // Keep connected accounts grouped and always visible; only the unconnected
-  // providers hide behind the disclosure, so the page leads with what's set up.
-  // Both lists preserve `sortProviders` order (curated priority, then name).
-  const connected = rest.filter(isConnected)
-  const others = rest.filter(p => !isConnected(p))
-  const collapsible = others.length > 0
+  const connected = ordered.filter(isConnected)
+  const others = ordered.filter(p => !isConnected(p))
+  const collapsible = connected.length > 0 && others.length > 0
   const showOthers = !collapsible || showAll
 
   if (redesign) {
@@ -366,7 +350,6 @@ function OAuthPicker({
         connected={connected}
         disconnecting={disconnecting}
         embedded={embedded}
-        featured={featured}
         onOpenKeys={onOpenKeys}
         onRemove={onRemove}
         onTerminalDisconnect={onTerminalDisconnect}
@@ -398,9 +381,6 @@ function OAuthPicker({
       <p className="-mt-2 mb-1 text-[length:var(--conversation-caption-font-size)] leading-(--conversation-caption-line-height) text-(--ui-text-tertiary)">
         {p.intro}
       </p>
-      {featured && <FeaturedProviderRow onSelect={select} provider={featured} />}
-      {/* Slot #2 — the no-account path, matching onboarding. Behind the
-          --local launch flag like every local-models surface. */}
       {$localModelsEnabled.get() && <LocalModelsProviderRow onClick={onWantLocalModels} />}
       {connected.length > 0 && (
         <>

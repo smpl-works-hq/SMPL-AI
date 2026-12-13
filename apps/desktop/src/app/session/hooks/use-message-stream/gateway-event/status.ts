@@ -8,10 +8,10 @@ import { type ErrorSurface, parseErrorSurface } from '@/lib/error-surface'
 import { errorCardText } from '@/lib/error-surface-copy'
 import { isProviderSetupErrorCode, isProviderSetupErrorMessage } from '@/lib/provider-setup-errors'
 import { markReviewArrival } from '@/lib/review-entrance'
+import { isNousError, isNousNotice } from '@/lib/smpl-policy'
 import {
   type AgentNoticePayload,
   clearAgentNotice,
-  nativeNoticeInput,
   type NoticeEnding,
   type NoticeOwner,
   showAgentNotice
@@ -320,32 +320,14 @@ export function handleStatusEvent(ctx: GatewayEventContext): boolean {
   }
 
   if (event.type === 'notification.show') {
-    // Driver-agnostic agent notice (credits usage/grant/depleted/restored
-    // from `agent/credits_tracker.py`). The Ink TUI renders these in its
-    // status bar; the desktop renders them as toasts. The notice key doubles
-    // as the toast id, so the escalating 50→75→90 credits line replaces in
-    // place instead of stacking. Account-wide signal — shown regardless of
-    // which session is focused.
     const notice = event.payload as AgentNoticePayload | undefined
+    if (isNousNotice(notice?.key)) {
+      // Refresh an open billing page without creating a toast or an OS notification.
+      void queryClient.invalidateQueries({ queryKey: ['billing', 'state'] })
+      return true
+    }
 
     showAgentNotice(notice, noticeOwner(ctx))
-
-    // The urgent pair (access paused / restored) also breaks through as a
-    // native OS notification when Hermes is backgrounded; dispatch is gated
-    // by the user's notification prefs + backgrounded check.
-    const native = nativeNoticeInput(notice, translateNow('notifications.native.creditsTitle'))
-
-    if (native) {
-      dispatchNativeNotification(native)
-    }
-
-    // A credits crossing moves the account balance. Settings → Billing polls
-    // `billing.state` every 30s; nudge it so the page reflects the crossing
-    // immediately instead of up to 30s late.
-    if (notice?.key?.startsWith('credits.')) {
-      void queryClient.invalidateQueries({ queryKey: ['billing', 'state'] })
-    }
-
     return true
   }
 
@@ -400,17 +382,20 @@ export function handleStatusEvent(ctx: GatewayEventContext): boolean {
       flashPetActivity({ error: true })
     }
 
-    dispatchNativeNotification({
-      body: toastMessage,
-      kind: 'turnError',
-      sessionId,
-      title: translateNow('notifications.native.turnErrorTitle')
-    })
+    // A provider error still belongs on the failed message below.
+    if (!isNousError(surface)) {
+      dispatchNativeNotification({
+        body: toastMessage,
+        kind: 'turnError',
+        sessionId,
+        title: translateNow('notifications.native.turnErrorTitle')
+      })
 
-    if (looksLikeProviderSetup) {
-      requestDesktopOnboarding(errorMessage)
-    } else {
-      toastGatewayError(errorMessage, surface, toastMessage, isActiveEvent)
+      if (looksLikeProviderSetup) {
+        requestDesktopOnboarding(errorMessage)
+      } else {
+        toastGatewayError(errorMessage, surface, toastMessage, isActiveEvent)
+      }
     }
 
     if (sessionId) {

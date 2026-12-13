@@ -1,8 +1,7 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { $apiRequestScope } from '@/api/client'
-import { en } from '@/i18n/en'
 import { bindDesktopMetrics, resetDesktopMetricsForTests } from '@/store/desktop-metrics'
 import type * as GatewayStore from '@/store/gateway'
 import { $desktopOnboarding } from '@/store/onboarding'
@@ -20,7 +19,6 @@ import { SharedMetricsConsentDialog } from './consent-dialog'
 // Onboarding's due check answered "not due": first-run surfaces are free to show.
 markOnboardingDecided()
 
-const copy = en.sharedMetrics
 const initialScope = $apiRequestScope.get()
 const requestGatewayForAgent = vi.fn()
 
@@ -75,12 +73,13 @@ afterEach(() => {
 })
 
 describe('SharedMetricsConsentDialog', () => {
-  it('never blocks launch: an undecided profile becomes a composer offer, not a modal', async () => {
+  it('leaves undecided profiles quiet without writing a privacy decision', async () => {
     backend({ enabled: false, send: false, decided: false })
 
     const { unmount } = render(<SharedMetricsConsentDialog enabled profile="default" />)
 
-    await waitFor(() => expect(sharedMetricsOfferPending($sharedMetricsConsent.get())).toBe(true))
+    await waitFor(() => expect($sharedMetricsConsent.get()?.decided).toBe(false))
+    expect(sharedMetricsOfferPending($sharedMetricsConsent.get())).toBe(false)
     expect(screen.queryByRole('dialog')).toBeNull()
     unmount()
 
@@ -91,35 +90,16 @@ describe('SharedMetricsConsentDialog', () => {
     expect(sharedMetricsOfferPending($sharedMetricsConsent.get())).toBe(false)
   })
 
-  it('details decide nothing when closed and record a chosen answer as both opt-ins', async () => {
+  it('ignores a stale request for the old consent dialog', async () => {
     const { calls } = backend({ enabled: false, send: false, decided: false })
 
     render(<SharedMetricsConsentDialog enabled profile="havoc" />)
-    await waitFor(() => expect(sharedMetricsOfferPending($sharedMetricsConsent.get())).toBe(true))
+    await waitFor(() => expect($sharedMetricsConsent.get()?.decided).toBe(false))
     expect(calls.find(c => c.method === 'shared_metrics.status')?.params).toEqual({ profile: 'havoc' })
 
     act(() => $sharedMetricsDetailsOpen.set(true))
-    await screen.findByRole('dialog')
-    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-    expect(calls.some(c => c.method === 'shared_metrics.set')).toBe(false)
-    expect(sharedMetricsOfferPending($sharedMetricsConsent.get())).toBe(true)
-
-    act(() => $sharedMetricsDetailsOpen.set(true))
-    const noThanks = await screen.findByRole('button', { name: copy.off })
-    expect(screen.getByRole('button', { name: copy.share })).toBeTruthy()
-    expect(screen.queryByRole('button', { name: /computer|local/i })).toBeNull()
-    // Nothing is preselected: no choice holds focus when the details open.
-    expect(noThanks.ownerDocument.activeElement).not.toBe(noThanks)
-    fireEvent.click(noThanks)
-
-    await waitFor(() => expect(sharedMetricsOfferPending($sharedMetricsConsent.get())).toBe(false))
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(calls.find(c => c.method === 'shared_metrics.set')?.params).toEqual({
-      enabled: false,
-      send: false,
-      first_run: true,
-      profile: 'havoc'
-    })
+    expect(sharedMetricsOfferPending($sharedMetricsConsent.get())).toBe(false)
+    expect(calls.some(c => c.method === 'shared_metrics.set')).toBe(false)
   })
 })

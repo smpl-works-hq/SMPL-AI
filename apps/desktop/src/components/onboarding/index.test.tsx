@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { GatewayServiceStatus, HermesConnection } from '@/global'
 import { en } from '@/i18n/en'
 import { resetGatewayAutostartOffer } from '@/store/gateway-autostart'
+import { $localModelsEnabled } from '@/store/local-models-flag'
 import { $desktopOnboarding, type DesktopOnboardingState, type OnboardingContext } from '@/store/onboarding'
 import { $connection } from '@/store/session'
 import { makeOAuthProvider } from '@/test/oauth-provider'
@@ -52,22 +53,21 @@ afterEach(() => {
 })
 
 describe('onboarding Picker', () => {
-  it('features Nous Portal and hides other providers behind a disclosure', () => {
-    setProviders([makeOAuthProvider('anthropic', 'Anthropic Claude'), makeOAuthProvider('nous', 'Nous Portal')])
-    render(<Picker ctx={ctx} />)
-
-    expect(screen.getByText('Nous Portal')).toBeTruthy()
-    expect(screen.getByText('Recommended')).toBeTruthy()
-    // Fireworks stays behind the disclosure with the other alternatives; only
-    // Nous Portal is visible before the user expands the list.
-    expect(screen.queryByText('Fireworks AI')).toBeNull()
-    expect(screen.queryByText('Anthropic Account')).toBeNull()
-
-    fireEvent.click(screen.getByRole('button', { name: 'Other providers' }))
-
-    expect(screen.getByText('Fireworks AI')).toBeTruthy()
-    expect(screen.getByText('Anthropic Account')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Collapse' })).toBeTruthy()
+  it('puts local models and endpoints before ordinary cloud providers without a sponsored row', () => {
+    const initial = $localModelsEnabled.get()
+    $localModelsEnabled.set(true)
+    try {
+      setProviders([makeOAuthProvider('nous', 'Nous Portal'), makeOAuthProvider('anthropic', 'Anthropic Claude')])
+      render(<Picker ctx={ctx} />)
+      const choices = screen.getAllByRole('button')
+      expect(choices[0].textContent).toContain(en.onboarding.localModelsTitle)
+      expect(choices[1].textContent).toContain(en.settings.nav.providerCustomEndpoints)
+      expect(screen.queryByText('Recommended')).toBeNull()
+      expect(screen.getByText('Anthropic Account')).toBeTruthy()
+      expect(screen.getByText('Nous Portal')).toBeTruthy()
+    } finally {
+      $localModelsEnabled.set(initial)
+    }
   })
 
   it('shows every provider directly when Nous Portal is absent', () => {
@@ -96,14 +96,13 @@ describe('onboarding Picker', () => {
     expect(window.localStorage.getItem('hermes-onboarding-skipped-v1')).toBe('1')
   })
 
-  it('keeps Nous Portal on top of the key form when the provider list failed to load', () => {
-    // A failed/empty OAuth list drops the picker onto the key form with no way back.
+  it('keeps the key form neutral even when the provider list failed to load', () => {
     setProviders([])
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), mode: 'apikey' })
     render(<Picker ctx={ctx} />)
 
-    expect(screen.getByText('Nous Portal')).toBeTruthy()
-    expect(screen.getByText('Recommended')).toBeTruthy()
+    expect(screen.queryByText('Nous Portal')).toBeNull()
+    expect(screen.queryByText('Recommended')).toBeNull()
     expect(screen.getByText('Fireworks AI')).toBeTruthy()
     cleanup()
 

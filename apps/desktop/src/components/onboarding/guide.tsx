@@ -7,7 +7,7 @@ import { useI18n } from '@/i18n'
 import { X } from '@/lib/icons'
 import { evaluateRuntimeReadiness, type RuntimeReadinessResult } from '@/lib/runtime-readiness'
 import { applyAppearance, THEME_MODES } from '@/store/appearance-apply'
-import { freeTierSetupFailure } from '@/store/free-tier'
+import { $localModelsEnabled } from '@/store/local-models-flag'
 import {
   $desktopOnboarding,
   completeDesktopOnboarding,
@@ -15,7 +15,6 @@ import {
   startManualOnboarding
 } from '@/store/onboarding'
 import { captureOnboardingScope, requestOnboardingGateway } from '@/store/onboarding-scope'
-import { normalizeProfileKey } from '@/store/profile'
 import {
   $guideOfferDismissed,
   $guideRecovery,
@@ -25,14 +24,12 @@ import {
   finishOnboarding,
   reconcileOnboarding,
   resumeOnboarding,
-  saveGuideStep
+  saveGuideStep,
+  suspendOnboarding
 } from '@/store/setup-guide'
-import { answerSharedMetricsOffer, type SharedMetricsChoice, type SharedMetricsConsent } from '@/store/shared-metrics'
 import { $setupGuideOnboarding } from '@/store/shell-policy'
 import { useTheme } from '@/themes/context'
-import type { FreeTierStatus } from '@/types/hermes'
 
-import { setupFailureCopy } from './free-tier-setup-notice'
 import { GatewayAutostartCheckbox, useGatewayAutostartOffer } from './gateway-autostart-offer'
 
 /** A standing offer, not a modal: settings must stay usable during recovery or handoff. */
@@ -117,8 +114,6 @@ export function SetupGuide({ ctx }: { ctx: OnboardingContext }) {
   )
 
   const [runtime, setRuntime] = useState<RuntimeReadinessResult | null>(null)
-  const [free, setFree] = useState<FreeTierStatus | null>(null)
-  const [consent, setConsent] = useState<SharedMetricsConsent | null>(null)
   const [busy, setBusy] = useState(false)
   const [checking, setChecking] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -129,21 +124,8 @@ export function SetupGuide({ ctx }: { ctx: OnboardingContext }) {
     setChecking(true)
 
     try {
-      const [readiness, status] = await Promise.allSettled([
-        evaluateRuntimeReadiness(request, { defaultReason: copy.providerNeeded }),
-        request<FreeTierStatus>('free_tier.status')
-      ])
-
-      setRuntime(readiness.status === 'fulfilled' ? readiness.value : null)
-      setFree(status.status === 'fulfilled' ? status.value : null)
-
-      const failures = [readiness, status].flatMap(result =>
-        result.status === 'rejected'
-          ? [result.reason instanceof Error ? result.reason.message : String(result.reason)]
-          : []
-      )
-
-      setError(failures.join('\n') || null)
+      setRuntime(await evaluateRuntimeReadiness(request, { defaultReason: copy.providerNeeded }))
+      setError(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
     } finally {
@@ -165,11 +147,6 @@ export function SetupGuide({ ctx }: { ctx: OnboardingContext }) {
   }
 
   useEffect(() => {
-    void request<SharedMetricsConsent>('shared_metrics.status')
-      .then(setConsent)
-      .catch(err => setError(err instanceof Error ? err.message : String(err)))
-  }, [request])
-  useEffect(() => {
     if (step === 'model' && !manual) {
       void check()
     }
@@ -188,31 +165,11 @@ export function SetupGuide({ ctx }: { ctx: OnboardingContext }) {
     }
   }, [])
 
-  const chooseConsent = (choice: SharedMetricsChoice) =>
-    act(async () => {
-      // Pinned to the guide's owner: an answer that lands after a switch saves but opens no gate.
-      await answerSharedMetricsOffer(request, choice, `${scope.connectionId ?? ''}|${normalizeProfileKey(scope.profile)}`)
-      setConsent(await request<SharedMetricsConsent>('shared_metrics.status'))
-    })
-
   const ready = runtime?.ready === true && runtime.source === 'runtime_check'
-  const failure = freeTierSetupFailure(free)
-
-  const provision = () =>
-    act(async () => {
-      // Never provision over an already working provider, including a rerun.
-      const current = await evaluateRuntimeReadiness(request)
-
-      if (!$setupGuideOnboarding.get()) {
-        return
-      }
-
-      if (!current.ready) {
-        await request('free_tier.provision')
-      }
-
-      await check()
-    })
+  const openLocalModels = () => {
+    suspendOnboarding()
+    window.location.hash = '#/settings?tab=providers&pview=local'
+  }
 
   const finish = () =>
     act(async () => {
@@ -226,14 +183,6 @@ export function SetupGuide({ ctx }: { ctx: OnboardingContext }) {
 
       if (!current.ready || current.source !== 'runtime_check') {
         return
-      }
-
-      if (free?.notice_pending) {
-        const ack = await request<{ acked: boolean }>('free_tier.ack_notice')
-
-        if (!ack.acked) {
-          throw new Error(t.freeTier.setupFailed.generic)
-        }
       }
 
       const active = captureOnboardingScope()
@@ -283,40 +232,15 @@ export function SetupGuide({ ctx }: { ctx: OnboardingContext }) {
               </div>
             </div>
             <StartupPreferenceSection autostart={autostart} disabled={busy} />
-            <p className="text-sm text-muted-foreground">{copy.privacy}</p>
-            {consent?.decided === false && (
-              <div className="grid gap-3">
-                <h2 className="font-medium">{t.sharedMetrics.consentTitle}</h2>
-                <p className="text-sm text-muted-foreground">{t.sharedMetrics.stripBody}</p>
-                <div className="flex flex-wrap gap-2">
-                  {(['share', 'off'] as const).map(choice => (
-                    <Button disabled={busy} key={choice} onClick={() => void chooseConsent(choice)} variant="outline">
-                      {t.sharedMetrics.stripChoices[choice]}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         ) : (
           <div className="grid gap-4">
             <h2 className="font-medium">{copy.model}</h2>
             <ModelReadiness checking={checking} ready={ready} runtime={runtime} />
-            {failure && (
-              <p className="text-sm" role="alert">
-                {setupFailureCopy(failure, t.freeTier.setupFailed)}
-              </p>
-            )}
-            {!ready && free?.enabled === false && (
-              <p className="text-sm text-muted-foreground">{copy.freeUnavailable}</p>
-            )}
             <div className="flex flex-wrap gap-2">
-              {!ready && free?.enabled && (
-                <Button
-                  disabled={busy || checking || (failure !== null && !failure.retryable)}
-                  onClick={() => void provision()}
-                >
-                  {copy.freeModel}
+              {$localModelsEnabled.get() && (
+                <Button disabled={busy} onClick={openLocalModels}>
+                  {t.onboarding.localModelsTitle}
                 </Button>
               )}
               <Button disabled={busy} onClick={() => startManualOnboarding(null, scope)} variant="outline">
