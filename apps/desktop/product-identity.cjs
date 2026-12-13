@@ -9,16 +9,16 @@
 'use strict'
 
 const variants = {
-  '': { display: 'Hermes', kebab: 'hermes', pascal: 'Hermes' },
+  '': { display: 'SMPL AI', kebab: 'smpl-ai', pascal: 'SmplAI' },
   light: {
-    display: 'Hermes Light',
-    kebab: 'hermes-light',
-    pascal: 'HermesLight'
+    display: 'SMPL AI Light',
+    kebab: 'smpl-ai-light',
+    pascal: 'SmplAILight'
   },
   bundled: {
-    display: 'Hermes Agent',
-    kebab: 'hermes-bundled',
-    pascal: 'HermesBundled'
+    display: 'SMPL AI',
+    kebab: 'smpl-ai',
+    pascal: 'SmplAI'
   }
 }
 
@@ -51,15 +51,11 @@ const buildCommit = /^[a-f0-9]{40}$/.test(buildCommitEnv) ? buildCommitEnv.slice
 if (/^commit\./.test(process.env.HERMES_PAYLOAD_TAG || '') && !buildCommit) {
   throw new Error('A commit build tag requires HERMES_BUILD_COMMIT (the commit identity)')
 }
-const displayName = buildCommit
-  ? `${name.display} ${buildCommit}`
-  : canary
-    ? `${name.display} Canary`
-    : name.display
-
-const kebabSuffix = buildCommit ? `-${buildCommit}` : canary ? '-canary' : ''
-const pascalSuffix = buildCommit ? `Commit${buildCommit}` : canary ? 'Canary' : ''
-const cliName = `${light ? 'hermes-light' : 'hermes'}${kebabSuffix}`
+// SMPL portable releases use the same local identity for every build.
+const displayName = name.display
+const kebabSuffix = ''
+const pascalSuffix = ''
+const cliName = `${light ? 'smpl-ai-light' : 'smpl-ai'}${kebabSuffix}`
 // A canary builds the Store package too (the canary runs every stable lane), but only stable
 // releases ever submit one: canary publication never reaches the Store job.
 if (store && buildCommit) {
@@ -73,14 +69,14 @@ const identity = {
   store,
   light,
   displayName,
-  appId: `com.nousresearch.${name.kebab}${kebabSuffix}`,
+  appId: `com.smplworks.${name.kebab}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
   channel: store || buildCommit ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,
   artifactNamePascal: name.pascal,
   windowsExecutableName: kebabSuffix ? cliName : displayName,
   cliName,
-  msixAppIdWithOrg: `NousResearch.${name.pascal}${pascalSuffix}`,
+  msixAppIdWithOrg: `SMPLWorks.${name.pascal}${pascalSuffix}`,
   ...(store
     ? {
         storeMsix: {

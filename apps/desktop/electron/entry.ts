@@ -11,6 +11,15 @@ import { restoreUserProxyEnv } from './updater/system-proxy-env'
 import { hasNvidiaProprietaryDriver, wslgLaunchArgs } from './wslg-launch'
 import { spawnWslgLaunch } from './wslg-launch-process'
 
+// Isolate SMPL from existing Hermes installs before the backend or UI reads disk.
+if (process.platform === 'win32' && app.isPackaged) {
+  const root = path.join(app.getPath('appData'), 'SMPL AI')
+  process.env.HERMES_HOME = path.join(root, 'agent')
+  process.env.HERMES_DESKTOP_USER_DATA_DIR = path.join(root, 'desktop')
+  delete process.env.HERMES_DATA_DIR_SUFFIX
+  app.setName('SMPL AI')
+}
+
 // Resolve minified dev stack traces back to TypeScript source locations.
 // Packaged builds rely on keepNames without shipping 2+ MB of .map files.
 if (!app.isPackaged && !process.env.HERMES_DESKTOP_IS_PACKAGED) {

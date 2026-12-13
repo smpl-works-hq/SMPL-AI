@@ -477,6 +477,11 @@ def portrait_layer(art: IconArt, girl: str, bg: str, join_bottom: float) -> ET.E
 
 
 def compose_svg(art: IconArt, girl: str, bg: str, *, badge: bool = True) -> str:
+    """Use the same SMPL mark for every packaged size and theme."""
+    return (art.source / "smpl/mark.svg").read_text(encoding="utf-8")
+
+
+def upstream_portrait_svg(art: IconArt, girl: str, bg: str, *, badge: bool = True) -> str:
     """Full svg text: background + girl layer, in the background's native
     coordinate space (resvg scales to whatever output size is requested, so
     the composition is size-agnostic — no manual box scaling)."""
