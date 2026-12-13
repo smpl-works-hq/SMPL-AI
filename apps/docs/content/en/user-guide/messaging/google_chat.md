@@ -1,7 +1,7 @@
 ---
 sidebar_position: 12
 title: "Google Chat"
-description: "Set up Hermes Agent as a Google Chat bot using Cloud Pub/Sub"
+description: "Set up SMPL AI as a Google Chat bot using Cloud Pub/Sub"
 ---
 
 # Google Chat Setup
@@ -144,7 +144,7 @@ self-message filtering.
 
 ---
 
-## Step 9: Configure Hermes
+## Step 9: Configure SMPL AI
 
 Add the Google Chat section to `~/.hermes/.env`:
 

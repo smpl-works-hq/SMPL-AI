@@ -1,10 +1,10 @@
 ---
 sidebar_position: 7
 title: "Docker"
-description: "在 Docker 中运行 Hermes Agent 以及将 Docker 用作终端后端"
+description: "在 Docker 中运行 SMPL AI 以及将 Docker 用作终端后端"
 ---
 
-# Hermes Agent — Docker
+# SMPL AI — Docker
 
 Docker 与 Hermes Agent 的交集有两种截然不同的方式：
 

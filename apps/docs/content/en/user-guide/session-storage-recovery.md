@@ -1,6 +1,6 @@
 ---
 title: "Session Storage Recovery"
-description: "What to do when Hermes says another process holds an old copy of the session database's write-ahead log, and what the files beside state.db are"
+description: "What to do when SMPL AI says another process holds an old copy of the session database's write-ahead log, and what the files beside state.db are"
 ---
 
 # Session storage recovery

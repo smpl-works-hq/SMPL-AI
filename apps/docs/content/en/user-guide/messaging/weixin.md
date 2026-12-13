@@ -1,7 +1,7 @@
 ---
 sidebar_position: 15
 title: "Weixin (WeChat)"
-description: "Weixin (personal WeChat) moved out of Hermes core into the official weixin plugin, installed by default"
+description: "Weixin (personal WeChat) moved out of SMPL AI core into the official weixin plugin, installed by default"
 ---
 
 # Weixin (WeChat)

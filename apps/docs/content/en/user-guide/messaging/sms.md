@@ -2,7 +2,7 @@
 sidebar_position: 8
 sidebar_label: "SMS (Twilio)"
 title: "SMS (Twilio)"
-description: "Set up Hermes Agent as an SMS chatbot via Twilio"
+description: "Set up SMPL AI as an SMS chatbot via Twilio"
 ---
 
 # SMS Setup (Twilio)
@@ -36,7 +36,7 @@ The SMS gateway shares credentials with the optional [telephony skill](../../ref
 
 ---
 
-## Step 2: Configure Hermes
+## Step 2: Configure SMPL AI
 
 ### Interactive setup (recommended)
 

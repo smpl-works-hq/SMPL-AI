@@ -62,7 +62,7 @@ mcp_servers:
       AGENTMAIL_API_KEY: "am_your_key_here"
 ```
 
-### 3. 重启 Hermes
+### 3. 重启 SMPL AI
 ```bash
 hermes
 ```

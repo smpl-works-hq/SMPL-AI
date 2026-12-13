@@ -1,7 +1,7 @@
 ---
 sidebar_position: 15
 title: "WeCom Callback (Self-Built App)"
-description: "WeCom callback mode moved out of Hermes core into the wecom Hermes Labs plugin"
+description: "WeCom callback mode moved out of SMPL AI core into the wecom SMPL AI Labs plugin"
 ---
 
 # WeCom Callback (Self-Built App)

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: "Slack"
-description: "Set up Hermes Agent as a Slack bot using Socket Mode"
+description: "Set up SMPL AI as a Slack bot using Socket Mode"
 ---
 
 # Slack Setup
@@ -202,7 +202,7 @@ Member IDs look like `U01ABC2DEF3`. You need your own Member ID at minimum.
 
 ---
 
-## Step 8: Configure Hermes
+## Step 8: Configure SMPL AI
 
 Add the following to your `~/.hermes/.env` file:
 

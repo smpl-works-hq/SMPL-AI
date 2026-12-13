@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: "Telegram"
-description: "Set up Hermes Agent as a Telegram bot"
+description: "Set up SMPL AI as a Telegram bot"
 ---
 
 # Telegram Setup
@@ -315,7 +315,7 @@ Hermes Agent uses numeric Telegram user IDs to control access. Your user ID is *
 
 Save this number; you'll need it for the next step.
 
-## Step 5: Configure Hermes
+## Step 5: Configure SMPL AI
 
 ### Option A: Interactive Setup (Recommended)
 
@@ -628,7 +628,7 @@ curl "http://127.0.0.1:8081/bot<YOUR_BOT_TOKEN>/getMe"
 # expected response: {"ok":true,"result":{"id":...,"is_bot":true,...}}
 ```
 
-### Step 4: Point Hermes at the local server
+### Step 4: Point SMPL AI at the local server
 
 Add the URLs under `platforms.telegram.extra` in `~/.hermes/config.yaml`:
 
@@ -735,7 +735,7 @@ A bot that reads every group message can answer exactly `[SILENT]` (or another [
 
 A message still gets the notice while the bot's own identity is unknown, or when it replies to a message whose author is unknown or that was posted as a chat (a linked channel's post, an anonymous admin). A voice note, video note or audio file without a caption also gets the notice, because its words are not in the message text. A forum topic's root message is not a reply to another member.
 
-### Multiple Hermes bots in one group
+### Multiple SMPL AI bots in one group
 
 If you run several Hermes agents in the same Telegram group, create one Telegram bot token per agent and start one gateway per agent. Do not reuse the same bot token in multiple running gateways; Telegram will reject concurrent polling for the same token.
 
@@ -1108,7 +1108,7 @@ sqlite3 ~/.hermes/state.db \
      WHERE profile_name = 'default' AND chat_id = '<your_chat_id>';"
 ```
 
-### Downgrading Hermes
+### Downgrading SMPL AI
 
 If you downgrade to a Hermes version that predates `/topic`, the feature simply stops working — the `telegram_dm_topic_mode` and `telegram_dm_topic_bindings` tables remain in `state.db` but are ignored by older code. DMs revert to the native per-thread isolation (each `message_thread_id` still gets its own session via `build_session_key`), so your existing Telegram topics keep working as parallel sessions. The root DM is no longer a lobby — messages there go into the agent like they used to. Re-upgrading reactivates multi-session mode exactly where it was.
 

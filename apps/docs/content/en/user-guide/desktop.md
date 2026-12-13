@@ -1,11 +1,11 @@
 ---
 sidebar_position: 3
-title: "Hermes Desktop"
+title: "SMPL AI"
 sidebar_label: "Desktop & Webapp"
-description: "The native Hermes desktop app and browser Webapp — chat with streaming tool output, side-by-side previews, a file browser, voice, cron, agents, skills, and settings on macOS, Windows, and Linux."
+description: "The native SMPL AI desktop app and browser Webapp — chat with streaming tool output, side-by-side previews, a file browser, voice, cron, agents, skills, and settings on macOS, Windows, and Linux."
 ---
 
-# Hermes Desktop
+# SMPL AI
 
 The Hermes desktop app is a native app built around the **same** agent you get from the CLI and the gateway: same config, same API keys, same sessions, same skills, same memory. It drives the same Hermes Agent core through a graphical workspace. Everything you configure in the terminal carries over, and everything you do in the app shows up back in the CLI.
 

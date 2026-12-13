@@ -1,7 +1,7 @@
 ---
 title: Execution on This Computer
 sidebar_position: 17
-description: "Let a remote or Hermes Cloud agent run commands and read and edit files on the computer where the Hermes Desktop app is open."
+description: "Let a remote or Hermes Cloud agent run commands and read and edit files on the computer where the SMPL AI app is open."
 ---
 
 # Execution on This Computer

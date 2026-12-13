@@ -1,10 +1,10 @@
 ---
 sidebar_position: 30
-title: "Hermes Relay"
-description: "Connect Hermes to messaging platforms through a relay connector that owns the platform credentials — enrollment, capabilities, config, and troubleshooting"
+title: "SMPL AI Relay"
+description: "Connect SMPL AI to messaging platforms through a relay connector that owns the platform credentials — enrollment, capabilities, config, and troubleshooting"
 ---
 
-# Hermes Relay (Connector)
+# SMPL AI Relay (Connector)
 
 :::warning[Experimental]
 Relay is **experimental**. The wire contract, auth scheme, and configuration

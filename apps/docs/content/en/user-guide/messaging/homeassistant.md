@@ -1,6 +1,6 @@
 ---
 title: Home Assistant
-description: Control your smart home with Hermes Agent via the Home Assistant plugin from the plugin catalog.
+description: Control your smart home with SMPL AI via the Home Assistant plugin from the plugin catalog.
 sidebar_label: Home Assistant
 sidebar_position: 5
 ---

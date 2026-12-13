@@ -56,13 +56,13 @@ keys, `hermes secrets onepassword setup`) keep them; to run `op` with them yours
 
 ## Authentication Methods
 
-### Desktop App Integration (the Hermes terminal)
+### Desktop App Integration (the SMPL AI terminal)
 
 1. Enable in 1Password desktop app: Settings → Developer → Integrate with 1Password CLI
 2. Ensure app is unlocked
 3. Run `op signin` and approve the prompt in the app; it asks again once that approval expires
 
-### Service Account (Hermes's own secret resolution, or your own shell)
+### Service Account (SMPL AI's own secret resolution, or your own shell)
 
 A service-account token in `${HERMES_HOME:-~/.hermes}/.env` lets Hermes resolve `op://` references for
 its own provider keys at startup (`hermes secrets onepassword setup`). It is stripped from the processes the
@@ -107,7 +107,7 @@ op --version
 
 3. Choose an auth method above and configure it.
 
-## Hermes Execution Pattern (desktop app flow)
+## SMPL AI Execution Pattern (desktop app flow)
 
 Hermes terminal commands are non-interactive by default and can lose auth context between calls.
 For reliable `op` use with desktop app integration, run sign-in and secret operations inside a dedicated tmux session.

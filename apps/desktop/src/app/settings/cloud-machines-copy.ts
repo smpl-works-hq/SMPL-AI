@@ -95,15 +95,15 @@ const en: CloudMachinesCopy = {
   title: 'Hermes Cloud',
   desc: 'Machines your Nous account runs on Hermes Cloud. Each one is saved here, with its agents, as soon as it is ready.',
   editorSignedIn: 'Your Hermes Cloud machines are saved automatically and listed under Hermes Cloud on this page.',
-  accountProvider: "This Hermes's own Nous sign-in",
+  accountProvider: "This SMPL AI's own Nous sign-in",
   accountMenu: team => `Account options: ${team}`,
   refresh: 'Refresh',
   refreshFailed: 'Couldn’t refresh Hermes Cloud machines',
-  providerSignOutHint: 'This is the account Hermes uses for models. Sign it out from Model settings.',
+  providerSignOutHint: 'This is the account SMPL AI uses for models. Sign it out from Model settings.',
   loading: 'Loading Hermes Cloud machines',
   loadFailed: 'Couldn’t read your Hermes Cloud accounts.',
-  tooOld: 'This Hermes is too old to list your Cloud machines. Update it to see them here.',
-  noGateway: 'Hermes Cloud needs this computer’s Hermes running, and it did not answer.',
+  tooOld: 'This SMPL AI is too old to list your Cloud machines. Update it to see them here.',
+  noGateway: 'Hermes Cloud needs this computer’s SMPL AI running, and it did not answer.',
   retry: 'Try again',
   noMachines: 'No machines in this team yet.',
   listStale: error => `Couldn’t refresh (${error}). Showing the last list.`,
@@ -119,8 +119,8 @@ const en: CloudMachinesCopy = {
   disconnectConfirmTitle: 'Disconnect machine',
   disconnectConfirmDesc: (label, active) =>
     active
-      ? `“${label}” will be disconnected from this app and this window will switch back to This device. Hermes won’t add it back automatically, and you can reconnect it here anytime. Your Nous account stays signed in.`
-      : `“${label}” will be disconnected from this app. Hermes won’t add it back automatically, and you can reconnect it here anytime. Your Nous account stays signed in.`,
+      ? `“${label}” will be disconnected from this app and this window will switch back to This device. SMPL AI won’t add it back automatically, and you can reconnect it here anytime. Your Nous account stays signed in.`
+      : `“${label}” will be disconnected from this app. SMPL AI won’t add it back automatically, and you can reconnect it here anytime. Your Nous account stays signed in.`,
   disconnectHandSavedDesc: (label, active) =>
     active
       ? `“${label}” will be removed from this app and this window will switch back to This device. Your Nous account stays signed in.`
@@ -134,9 +134,9 @@ const en: CloudMachinesCopy = {
   waking: label => `Waking ${label}… this can take up to a minute.`,
   rowTeam: team => `Hermes Cloud · ${team}`,
   removeAutoDesc: (label, team) =>
-    `“${label}” will be disconnected from this app and Hermes won’t add it back automatically when listing ${team}’s machines. You can reconnect it from Hermes Cloud anytime.`,
+    `“${label}” will be disconnected from this app and SMPL AI won’t add it back automatically when listing ${team}’s machines. You can reconnect it from Hermes Cloud anytime.`,
   removeAutoLegacyDesc: (label, team) =>
-    `“${label}” is removed from this app, but Hermes adds it back the next time it lists ${team}’s machines.`,
+    `“${label}” is removed from this app, but SMPL AI adds it back the next time it lists ${team}’s machines.`,
   page: {
     savedTitle: 'Saved Cloud machines',
     savedDesc: 'Machines you saved by hand. Use one without changing your default.',
@@ -145,7 +145,7 @@ const en: CloudMachinesCopy = {
     thisDevice: 'This device',
     thisDeviceDesc: 'The machine you are using right now. It is not saved as a connection.',
     signInDesc:
-      'Sign Hermes in to Nous (Providers settings, or `hermes auth add nous`) and every machine on that account appears here.'
+      'Sign SMPL AI in to Nous (Providers settings, or `hermes auth add nous`) and every machine on that account appears here.'
   },
   errors: {
     account_deletion_pending:
@@ -176,7 +176,7 @@ const en: CloudMachinesCopy = {
     rate_limited: 'Too many requests to Hermes Cloud. Wait a moment, then try again.',
     temporarily_unavailable: 'Hermes Cloud is temporarily unavailable. Try again in a moment.',
     unknown: 'Something went wrong. Try again.',
-    unknown_account: 'This machine belongs to a Nous account Hermes is no longer signed in to. Refresh the list.'
+    unknown_account: 'This machine belongs to a Nous account SMPL AI is no longer signed in to. Refresh the list.'
   }
 }
 
@@ -185,15 +185,15 @@ const de: CloudMachinesCopy = {
   desc: 'Maschinen, die dein Nous-Konto in Hermes Cloud betreibt. Jede wird hier mit ihren Agenten gespeichert, sobald sie bereit ist.',
   editorSignedIn:
     'Deine Hermes-Cloud-Maschinen werden automatisch gespeichert und auf dieser Seite unter Hermes Cloud aufgeführt.',
-  accountProvider: 'Die eigene Nous-Anmeldung dieses Hermes',
+  accountProvider: 'Die eigene Nous-Anmeldung dieses SMPL AI',
   accountMenu: team => `Kontooptionen: ${team}`,
   refresh: 'Aktualisieren',
   refreshFailed: 'Hermes-Cloud-Maschinen konnten nicht aktualisiert werden',
-  providerSignOutHint: 'Dieses Konto nutzt Hermes für Modelle. Melde es in den Modelleinstellungen ab.',
+  providerSignOutHint: 'Dieses Konto nutzt SMPL AI für Modelle. Melde es in den Modelleinstellungen ab.',
   loading: 'Hermes-Cloud-Maschinen werden geladen',
   loadFailed: 'Deine Hermes-Cloud-Konten konnten nicht gelesen werden.',
-  tooOld: 'Dieses Hermes ist zu alt, um deine Cloud-Maschinen aufzulisten. Aktualisiere es, um sie hier zu sehen.',
-  noGateway: 'Hermes Cloud braucht das laufende Hermes dieses Computers, und es hat nicht geantwortet.',
+  tooOld: 'Dieses SMPL AI ist zu alt, um deine Cloud-Maschinen aufzulisten. Aktualisiere es, um sie hier zu sehen.',
+  noGateway: 'Hermes Cloud braucht das laufende SMPL AI dieses Computers, und es hat nicht geantwortet.',
   retry: 'Erneut versuchen',
   noMachines: 'Noch keine Maschinen in diesem Team.',
   listStale: error => `Aktualisierung fehlgeschlagen (${error}). Die letzte Liste wird angezeigt.`,
@@ -209,8 +209,8 @@ const de: CloudMachinesCopy = {
   disconnectConfirmTitle: 'Maschine trennen',
   disconnectConfirmDesc: (label, active) =>
     active
-      ? `„${label}“ wird von dieser App getrennt und dieses Fenster wechselt zurück zu Dieses Gerät. Hermes fügt sie nicht automatisch wieder hinzu, und du kannst sie hier jederzeit wieder verbinden. Dein Nous-Konto bleibt angemeldet.`
-      : `„${label}“ wird von dieser App getrennt. Hermes fügt sie nicht automatisch wieder hinzu, und du kannst sie hier jederzeit wieder verbinden. Dein Nous-Konto bleibt angemeldet.`,
+      ? `„${label}“ wird von dieser App getrennt und dieses Fenster wechselt zurück zu Dieses Gerät. SMPL AI fügt sie nicht automatisch wieder hinzu, und du kannst sie hier jederzeit wieder verbinden. Dein Nous-Konto bleibt angemeldet.`
+      : `„${label}“ wird von dieser App getrennt. SMPL AI fügt sie nicht automatisch wieder hinzu, und du kannst sie hier jederzeit wieder verbinden. Dein Nous-Konto bleibt angemeldet.`,
   disconnectHandSavedDesc: (label, active) =>
     active
       ? `„${label}“ wird aus dieser App entfernt und dieses Fenster wechselt zurück zu Dieses Gerät. Dein Nous-Konto bleibt angemeldet.`
@@ -224,9 +224,9 @@ const de: CloudMachinesCopy = {
   waking: label => `${label} wird aufgeweckt… das kann bis zu einer Minute dauern.`,
   rowTeam: team => `Hermes Cloud · ${team}`,
   removeAutoDesc: (label, team) =>
-    `„${label}“ wird von dieser App getrennt und Hermes fügt sie beim Abrufen der Maschinen von ${team} nicht automatisch wieder hinzu. Du kannst sie jederzeit unter Hermes Cloud wieder verbinden.`,
+    `„${label}“ wird von dieser App getrennt und SMPL AI fügt sie beim Abrufen der Maschinen von ${team} nicht automatisch wieder hinzu. Du kannst sie jederzeit unter Hermes Cloud wieder verbinden.`,
   removeAutoLegacyDesc: (label, team) =>
-    `„${label}“ wird aus dieser App entfernt, aber Hermes fügt es wieder hinzu, wenn es das nächste Mal die Maschinen von ${team} abruft.`,
+    `„${label}“ wird aus dieser App entfernt, aber SMPL AI fügt es wieder hinzu, wenn es das nächste Mal die Maschinen von ${team} abruft.`,
   page: {
     savedTitle: 'Gespeicherte Cloud-Maschinen',
     savedDesc: 'Maschinen, die du selbst gespeichert hast. Nutze eine, ohne deinen Standard zu ändern.',
@@ -235,7 +235,7 @@ const de: CloudMachinesCopy = {
     thisDevice: 'Dieses Gerät',
     thisDeviceDesc: 'Die Maschine, die du gerade nutzt. Sie wird nicht als Verbindung gespeichert.',
     signInDesc:
-      'Melde Hermes bei Nous an (Anbieter-Einstellungen oder `hermes auth add nous`), dann erscheint hier jede Maschine dieses Kontos.'
+      'Melde SMPL AI bei Nous an (Anbieter-Einstellungen oder `hermes auth add nous`), dann erscheint hier jede Maschine dieses Kontos.'
   },
   errors: {
     account_deletion_pending:
@@ -274,7 +274,7 @@ const de: CloudMachinesCopy = {
     temporarily_unavailable: 'Hermes Cloud ist vorübergehend nicht erreichbar. Versuche es gleich noch einmal.',
     unknown: 'Etwas ist schiefgelaufen. Versuche es erneut.',
     unknown_account:
-      'Diese Maschine gehört zu einem Nous-Konto, bei dem Hermes nicht mehr angemeldet ist. Aktualisiere die Liste.'
+      'Diese Maschine gehört zu einem Nous-Konto, bei dem SMPL AI nicht mehr angemeldet ist. Aktualisiere die Liste.'
   }
 }
 
@@ -282,15 +282,15 @@ const es: CloudMachinesCopy = {
   title: 'Hermes Cloud',
   desc: 'Las máquinas que tu cuenta de Nous ejecuta en Hermes Cloud. Cada una se guarda aquí, con sus agentes, en cuanto está lista.',
   editorSignedIn: 'Tus máquinas de Hermes Cloud se guardan automáticamente y aparecen en Hermes Cloud en esta página.',
-  accountProvider: 'El inicio de sesión de Nous de este Hermes',
+  accountProvider: 'El inicio de sesión de Nous de este SMPL AI',
   accountMenu: team => `Opciones de la cuenta: ${team}`,
   refresh: 'Actualizar',
   refreshFailed: 'No se pudieron actualizar las máquinas de Hermes Cloud',
-  providerSignOutHint: 'Hermes usa esta cuenta para los modelos. Cierra su sesión desde los ajustes de Modelo.',
+  providerSignOutHint: 'SMPL AI usa esta cuenta para los modelos. Cierra su sesión desde los ajustes de Modelo.',
   loading: 'Cargando máquinas de Hermes Cloud',
   loadFailed: 'No se pudieron leer tus cuentas de Hermes Cloud.',
-  tooOld: 'Este Hermes es demasiado antiguo para mostrar tus máquinas de Cloud. Actualízalo para verlas aquí.',
-  noGateway: 'Hermes Cloud necesita el Hermes de este equipo en marcha, y no respondió.',
+  tooOld: 'Este SMPL AI es demasiado antiguo para mostrar tus máquinas de Cloud. Actualízalo para verlas aquí.',
+  noGateway: 'Hermes Cloud necesita el SMPL AI de este equipo en marcha, y no respondió.',
   retry: 'Reintentar',
   noMachines: 'Todavía no hay máquinas en este equipo.',
   listStale: error => `No se pudo actualizar (${error}). Se muestra la última lista.`,
@@ -306,8 +306,8 @@ const es: CloudMachinesCopy = {
   disconnectConfirmTitle: 'Desconectar máquina',
   disconnectConfirmDesc: (label, active) =>
     active
-      ? `“${label}” se desconectará de esta app y esta ventana volverá a Este dispositivo. Hermes no la volverá a añadir automáticamente, y podrás reconectarla aquí en cualquier momento. Tu cuenta de Nous seguirá conectada.`
-      : `“${label}” se desconectará de esta app. Hermes no la volverá a añadir automáticamente, y podrás reconectarla aquí en cualquier momento. Tu cuenta de Nous seguirá conectada.`,
+      ? `“${label}” se desconectará de esta app y esta ventana volverá a Este dispositivo. SMPL AI no la volverá a añadir automáticamente, y podrás reconectarla aquí en cualquier momento. Tu cuenta de Nous seguirá conectada.`
+      : `“${label}” se desconectará de esta app. SMPL AI no la volverá a añadir automáticamente, y podrás reconectarla aquí en cualquier momento. Tu cuenta de Nous seguirá conectada.`,
   disconnectHandSavedDesc: (label, active) =>
     active
       ? `“${label}” se quitará de esta app y esta ventana volverá a Este dispositivo. Tu cuenta de Nous seguirá conectada.`
@@ -321,9 +321,9 @@ const es: CloudMachinesCopy = {
   waking: label => `Despertando ${label}… puede tardar hasta un minuto.`,
   rowTeam: team => `Hermes Cloud · ${team}`,
   removeAutoDesc: (label, team) =>
-    `“${label}” se desconectará de esta app y Hermes no la volverá a añadir automáticamente al listar las máquinas de ${team}. Puedes reconectarla desde Hermes Cloud en cualquier momento.`,
+    `“${label}” se desconectará de esta app y SMPL AI no la volverá a añadir automáticamente al listar las máquinas de ${team}. Puedes reconectarla desde Hermes Cloud en cualquier momento.`,
   removeAutoLegacyDesc: (label, team) =>
-    `“${label}” se quita de esta app, pero Hermes la vuelve a añadir la próxima vez que liste las máquinas de ${team}.`,
+    `“${label}” se quita de esta app, pero SMPL AI la vuelve a añadir la próxima vez que liste las máquinas de ${team}.`,
   page: {
     savedTitle: 'Máquinas Cloud guardadas',
     savedDesc: 'Máquinas que guardaste a mano. Usa una sin cambiar la predeterminada.',
@@ -332,7 +332,7 @@ const es: CloudMachinesCopy = {
     thisDevice: 'Este dispositivo',
     thisDeviceDesc: 'La máquina que estás usando ahora. No se guarda como conexión.',
     signInDesc:
-      'Inicia sesión de Hermes en Nous (ajustes de Proveedores o `hermes auth add nous`) y aquí aparecerán todas las máquinas de esa cuenta.'
+      'Inicia sesión de SMPL AI en Nous (ajustes de Proveedores o `hermes auth add nous`) y aquí aparecerán todas las máquinas de esa cuenta.'
   },
   errors: {
     account_deletion_pending:
@@ -370,7 +370,7 @@ const es: CloudMachinesCopy = {
     temporarily_unavailable: 'Hermes Cloud no está disponible temporalmente. Inténtalo en un momento.',
     unknown: 'Algo salió mal. Inténtalo de nuevo.',
     unknown_account:
-      'Esta máquina pertenece a una cuenta de Nous en la que Hermes ya no tiene sesión iniciada. Actualiza la lista.'
+      'Esta máquina pertenece a una cuenta de Nous en la que SMPL AI ya no tiene sesión iniciada. Actualiza la lista.'
   }
 }
 
@@ -379,15 +379,15 @@ const fr: CloudMachinesCopy = {
   desc: 'Les machines que votre compte Nous fait tourner sur Hermes Cloud. Chacune est enregistrée ici, avec ses agents, dès qu’elle est prête.',
   editorSignedIn:
     'Vos machines Hermes Cloud sont enregistrées automatiquement et listées sous Hermes Cloud sur cette page.',
-  accountProvider: 'La connexion Nous propre à ce Hermes',
+  accountProvider: 'La connexion Nous propre à ce SMPL AI',
   accountMenu: team => `Options du compte : ${team}`,
   refresh: 'Actualiser',
   refreshFailed: 'Impossible d’actualiser les machines Hermes Cloud',
-  providerSignOutHint: 'Hermes utilise ce compte pour les modèles. Déconnectez-le depuis les réglages du modèle.',
+  providerSignOutHint: 'SMPL AI utilise ce compte pour les modèles. Déconnectez-le depuis les réglages du modèle.',
   loading: 'Chargement des machines Hermes Cloud',
   loadFailed: 'Impossible de lire vos comptes Hermes Cloud.',
-  tooOld: 'Ce Hermes est trop ancien pour lister vos machines Cloud. Mettez-le à jour pour les voir ici.',
-  noGateway: 'Hermes Cloud a besoin du Hermes de cet ordinateur en marche, et il n’a pas répondu.',
+  tooOld: 'Ce SMPL AI est trop ancien pour lister vos machines Cloud. Mettez-le à jour pour les voir ici.',
+  noGateway: 'Hermes Cloud a besoin du SMPL AI de cet ordinateur en marche, et il n’a pas répondu.',
   retry: 'Réessayer',
   noMachines: 'Aucune machine dans cette équipe pour l’instant.',
   listStale: error => `Actualisation impossible (${error}). La dernière liste est affichée.`,
@@ -403,8 +403,8 @@ const fr: CloudMachinesCopy = {
   disconnectConfirmTitle: 'Déconnecter la machine',
   disconnectConfirmDesc: (label, active) =>
     active
-      ? `« ${label} » sera déconnectée de cette app et cette fenêtre reviendra sur Cet appareil. Hermes ne la rajoutera pas automatiquement et vous pourrez la reconnecter ici à tout moment. Votre compte Nous reste connecté.`
-      : `« ${label} » sera déconnectée de cette app. Hermes ne la rajoutera pas automatiquement et vous pourrez la reconnecter ici à tout moment. Votre compte Nous reste connecté.`,
+      ? `« ${label} » sera déconnectée de cette app et cette fenêtre reviendra sur Cet appareil. SMPL AI ne la rajoutera pas automatiquement et vous pourrez la reconnecter ici à tout moment. Votre compte Nous reste connecté.`
+      : `« ${label} » sera déconnectée de cette app. SMPL AI ne la rajoutera pas automatiquement et vous pourrez la reconnecter ici à tout moment. Votre compte Nous reste connecté.`,
   disconnectHandSavedDesc: (label, active) =>
     active
       ? `« ${label} » sera retirée de cette app et cette fenêtre reviendra sur Cet appareil. Votre compte Nous reste connecté.`
@@ -418,9 +418,9 @@ const fr: CloudMachinesCopy = {
   waking: label => `Réveil de ${label}… cela peut prendre jusqu’à une minute.`,
   rowTeam: team => `Hermes Cloud · ${team}`,
   removeAutoDesc: (label, team) =>
-    `« ${label} » sera déconnectée de cette app et Hermes ne la rajoutera pas automatiquement en listant les machines de ${team}. Vous pourrez la reconnecter depuis Hermes Cloud à tout moment.`,
+    `« ${label} » sera déconnectée de cette app et SMPL AI ne la rajoutera pas automatiquement en listant les machines de ${team}. Vous pourrez la reconnecter depuis Hermes Cloud à tout moment.`,
   removeAutoLegacyDesc: (label, team) =>
-    `« ${label} » est retirée de cette app, mais Hermes la rajoute la prochaine fois qu’il liste les machines de ${team}.`,
+    `« ${label} » est retirée de cette app, mais SMPL AI la rajoute la prochaine fois qu’il liste les machines de ${team}.`,
   page: {
     savedTitle: 'Machines Cloud enregistrées',
     savedDesc:
@@ -430,7 +430,7 @@ const fr: CloudMachinesCopy = {
     thisDevice: 'Cet appareil',
     thisDeviceDesc: 'La machine que vous utilisez en ce moment. Elle n’est pas enregistrée comme connexion.',
     signInDesc:
-      'Connectez Hermes à Nous (réglages Fournisseurs, ou `hermes auth add nous`) : chaque machine de ce compte apparaît ici.'
+      'Connectez SMPL AI à Nous (réglages Fournisseurs, ou `hermes auth add nous`) : chaque machine de ce compte apparaît ici.'
   },
   errors: {
     account_deletion_pending:
@@ -468,7 +468,7 @@ const fr: CloudMachinesCopy = {
     rate_limited: 'Trop de requêtes vers Hermes Cloud. Patientez un instant, puis réessayez.',
     temporarily_unavailable: 'Hermes Cloud est momentanément indisponible. Réessayez dans un instant.',
     unknown: 'Un problème est survenu. Réessayez.',
-    unknown_account: 'Cette machine appartient à un compte Nous auquel Hermes n’est plus connecté. Actualisez la liste.'
+    unknown_account: 'Cette machine appartient à un compte Nous auquel SMPL AI n’est plus connecté. Actualisez la liste.'
   }
 }
 
@@ -476,15 +476,15 @@ const ja: CloudMachinesCopy = {
   title: 'Hermes Cloud',
   desc: 'Nous アカウントが Hermes Cloud で動かしているマシンです。準備ができたマシンはエージェントごとここに自動で保存されます。',
   editorSignedIn: 'Hermes Cloud のマシンは自動で保存され、このページの Hermes Cloud に表示されます。',
-  accountProvider: 'この Hermes 自身の Nous サインイン',
+  accountProvider: 'この SMPL AI 自身の Nous サインイン',
   accountMenu: team => `アカウントのオプション: ${team}`,
   refresh: '更新',
   refreshFailed: 'Hermes Cloud のマシンを更新できませんでした',
-  providerSignOutHint: 'Hermes はこのアカウントをモデルに使っています。サインアウトはモデル設定から行ってください。',
+  providerSignOutHint: 'SMPL AI はこのアカウントをモデルに使っています。サインアウトはモデル設定から行ってください。',
   loading: 'Hermes Cloud のマシンを読み込み中',
   loadFailed: 'Hermes Cloud のアカウントを読み込めませんでした。',
-  tooOld: 'この Hermes は古いため、Cloud マシンを一覧表示できません。更新すると、ここに表示されます。',
-  noGateway: 'Hermes Cloud にはこのコンピューターで実行中の Hermes が必要ですが、応答しませんでした。',
+  tooOld: 'この SMPL AI は古いため、Cloud マシンを一覧表示できません。更新すると、ここに表示されます。',
+  noGateway: 'Hermes Cloud にはこのコンピューターで実行中の SMPL AI が必要ですが、応答しませんでした。',
   retry: '再試行',
   noMachines: 'このチームにはまだマシンがありません。',
   listStale: error => `更新できませんでした（${error}）。前回の一覧を表示しています。`,
@@ -500,8 +500,8 @@ const ja: CloudMachinesCopy = {
   disconnectConfirmTitle: 'マシンを切断',
   disconnectConfirmDesc: (label, active) =>
     active
-      ? `「${label}」をこのアプリから切断し、このウィンドウはこのデバイスに戻ります。Hermes が自動で再追加することはなく、いつでもここから再接続できます。Nous アカウントはサインインしたままです。`
-      : `「${label}」をこのアプリから切断します。Hermes が自動で再追加することはなく、いつでもここから再接続できます。Nous アカウントはサインインしたままです。`,
+      ? `「${label}」をこのアプリから切断し、このウィンドウはこのデバイスに戻ります。SMPL AI が自動で再追加することはなく、いつでもここから再接続できます。Nous アカウントはサインインしたままです。`
+      : `「${label}」をこのアプリから切断します。SMPL AI が自動で再追加することはなく、いつでもここから再接続できます。Nous アカウントはサインインしたままです。`,
   disconnectHandSavedDesc: (label, active) =>
     active
       ? `「${label}」をこのアプリから削除し、このウィンドウはこのデバイスに戻ります。Nous アカウントはサインインしたままです。`
@@ -515,9 +515,9 @@ const ja: CloudMachinesCopy = {
   waking: label => `${label} を起動しています… 最大 1 分かかることがあります。`,
   rowTeam: team => `Hermes Cloud · ${team}`,
   removeAutoDesc: (label, team) =>
-    `「${label}」はこのアプリから切断され、${team} のマシンを一覧しても Hermes が自動で再追加しなくなります。Hermes Cloud からいつでも再接続できます。`,
+    `「${label}」はこのアプリから切断され、${team} のマシンを一覧しても SMPL AI が自動で再追加しなくなります。Hermes Cloud からいつでも再接続できます。`,
   removeAutoLegacyDesc: (label, team) =>
-    `「${label}」はこのアプリから削除されますが、次に ${team} のマシンを一覧するときに Hermes が再び追加します。`,
+    `「${label}」はこのアプリから削除されますが、次に ${team} のマシンを一覧するときに SMPL AI が再び追加します。`,
   page: {
     savedTitle: '保存済みの Cloud マシン',
     savedDesc: '手動で保存したマシンです。既定を変えずに使えます。',
@@ -526,7 +526,7 @@ const ja: CloudMachinesCopy = {
     thisDevice: 'このデバイス',
     thisDeviceDesc: 'いま使っているマシンです。接続としては保存されません。',
     signInDesc:
-      'Hermes を Nous にサインインすると（プロバイダー設定、または `hermes auth add nous`）、そのアカウントのすべてのマシンがここに表示されます。'
+      'SMPL AI を Nous にサインインすると（プロバイダー設定、または `hermes auth add nous`）、そのアカウントのすべてのマシンがここに表示されます。'
   },
   errors: {
     account_deletion_pending:
@@ -561,7 +561,7 @@ const ja: CloudMachinesCopy = {
     rate_limited: 'Hermes Cloud へのリクエストが多すぎます。少し待ってから、もう一度お試しください。',
     temporarily_unavailable: 'Hermes Cloud は一時的に利用できません。少し待ってからお試しください。',
     unknown: '問題が発生しました。もう一度お試しください。',
-    unknown_account: 'このマシンは、Hermes がサインインしていない Nous アカウントのものです。一覧を更新してください。'
+    unknown_account: 'このマシンは、SMPL AI がサインインしていない Nous アカウントのものです。一覧を更新してください。'
   }
 }
 
@@ -569,15 +569,15 @@ const zh: CloudMachinesCopy = {
   title: 'Hermes Cloud',
   desc: '你的 Nous 账户在 Hermes Cloud 上运行的机器。每台机器准备就绪后，会连同其智能体自动保存在这里。',
   editorSignedIn: '你的 Hermes Cloud 机器会自动保存，并列在本页的 Hermes Cloud 下。',
-  accountProvider: '此 Hermes 自己的 Nous 登录',
+  accountProvider: '此 SMPL AI 自己的 Nous 登录',
   accountMenu: team => `账户选项：${team}`,
   refresh: '刷新',
   refreshFailed: '无法刷新 Hermes Cloud 机器',
-  providerSignOutHint: 'Hermes 用这个账户调用模型。请在模型设置中退出登录。',
+  providerSignOutHint: 'SMPL AI 用这个账户调用模型。请在模型设置中退出登录。',
   loading: '正在加载 Hermes Cloud 机器',
   loadFailed: '无法读取你的 Hermes Cloud 账户。',
-  tooOld: '此 Hermes 版本过旧，无法列出你的 Cloud 机器。更新后即可在这里看到它们。',
-  noGateway: 'Hermes Cloud 需要这台电脑上正在运行的 Hermes，但它没有响应。',
+  tooOld: '此 SMPL AI 版本过旧，无法列出你的 Cloud 机器。更新后即可在这里看到它们。',
+  noGateway: 'Hermes Cloud 需要这台电脑上正在运行的 SMPL AI，但它没有响应。',
   retry: '重试',
   noMachines: '这个团队还没有机器。',
   listStale: error => `无法刷新（${error}）。正在显示上次的列表。`,
@@ -593,8 +593,8 @@ const zh: CloudMachinesCopy = {
   disconnectConfirmTitle: '断开机器连接',
   disconnectConfirmDesc: (label, active) =>
     active
-      ? `“${label}”将从此应用断开连接，此窗口将切换回此设备。Hermes 不会自动重新添加它，你可以随时在此重新连接。你的 Nous 账户仍保持登录状态。`
-      : `“${label}”将从此应用断开连接。Hermes 不会自动重新添加它，你可以随时在此重新连接。你的 Nous 账户仍保持登录状态。`,
+      ? `“${label}”将从此应用断开连接，此窗口将切换回此设备。SMPL AI 不会自动重新添加它，你可以随时在此重新连接。你的 Nous 账户仍保持登录状态。`
+      : `“${label}”将从此应用断开连接。SMPL AI 不会自动重新添加它，你可以随时在此重新连接。你的 Nous 账户仍保持登录状态。`,
   disconnectHandSavedDesc: (label, active) =>
     active
       ? `“${label}”将从此应用中移除，此窗口将切换回此设备。你的 Nous 账户仍保持登录状态。`
@@ -608,8 +608,8 @@ const zh: CloudMachinesCopy = {
   waking: label => `正在唤醒 ${label}… 最多可能需要一分钟。`,
   rowTeam: team => `Hermes Cloud · ${team}`,
   removeAutoDesc: (label, team) =>
-    `“${label}”将从此应用断开连接，Hermes 在列出 ${team} 的机器时不会自动重新添加它。你可以随时在 Hermes Cloud 中重新连接。`,
-  removeAutoLegacyDesc: (label, team) => `“${label}”会从此应用中移除，但 Hermes 下次列出 ${team} 的机器时会再次添加它。`,
+    `“${label}”将从此应用断开连接，SMPL AI 在列出 ${team} 的机器时不会自动重新添加它。你可以随时在 Hermes Cloud 中重新连接。`,
+  removeAutoLegacyDesc: (label, team) => `“${label}”会从此应用中移除，但 SMPL AI 下次列出 ${team} 的机器时会再次添加它。`,
   page: {
     savedTitle: '已保存的 Cloud 机器',
     savedDesc: '你手动保存的机器。使用其中一台不会更改默认设置。',
@@ -618,7 +618,7 @@ const zh: CloudMachinesCopy = {
     thisDevice: '此设备',
     thisDeviceDesc: '你当前正在使用的机器。它不会保存为连接。',
     signInDesc:
-      '让 Hermes 登录 Nous（在提供商设置中，或运行 `hermes auth add nous`），该账户的所有机器都会显示在这里。'
+      '让 SMPL AI 登录 Nous（在提供商设置中，或运行 `hermes auth add nous`），该账户的所有机器都会显示在这里。'
   },
   errors: {
     account_deletion_pending: '你的 Nous 账户已安排删除。请在 Nous Portal 恢复账户后再启动机器。',
@@ -646,7 +646,7 @@ const zh: CloudMachinesCopy = {
     rate_limited: '对 Hermes Cloud 的请求过多。请稍候再试。',
     temporarily_unavailable: 'Hermes Cloud 暂时不可用。请稍后再试。',
     unknown: '出了点问题。请重试。',
-    unknown_account: '这台机器属于 Hermes 已不再登录的 Nous 账户。请刷新列表。'
+    unknown_account: '这台机器属于 SMPL AI 已不再登录的 Nous 账户。请刷新列表。'
   }
 }
 
@@ -654,15 +654,15 @@ const zhHant: CloudMachinesCopy = {
   title: 'Hermes Cloud',
   desc: '你的 Nous 帳戶在 Hermes Cloud 上執行的機器。每台機器準備就緒後，會連同其代理自動儲存在這裡。',
   editorSignedIn: '你的 Hermes Cloud 機器會自動儲存，並列在本頁的 Hermes Cloud 下。',
-  accountProvider: '此 Hermes 自己的 Nous 登入',
+  accountProvider: '此 SMPL AI 自己的 Nous 登入',
   accountMenu: team => `帳戶選項：${team}`,
   refresh: '重新整理',
   refreshFailed: '無法重新整理 Hermes Cloud 機器',
-  providerSignOutHint: 'Hermes 使用這個帳戶呼叫模型。請在模型設定中登出。',
+  providerSignOutHint: 'SMPL AI 使用這個帳戶呼叫模型。請在模型設定中登出。',
   loading: '正在載入 Hermes Cloud 機器',
   loadFailed: '無法讀取你的 Hermes Cloud 帳戶。',
-  tooOld: '此 Hermes 版本過舊，無法列出你的 Cloud 機器。更新後即可在這裡看到它們。',
-  noGateway: 'Hermes Cloud 需要這台電腦上正在執行的 Hermes，但它沒有回應。',
+  tooOld: '此 SMPL AI 版本過舊，無法列出你的 Cloud 機器。更新後即可在這裡看到它們。',
+  noGateway: 'Hermes Cloud 需要這台電腦上正在執行的 SMPL AI，但它沒有回應。',
   retry: '重試',
   noMachines: '這個團隊還沒有機器。',
   listStale: error => `無法重新整理（${error}）。正在顯示上次的清單。`,
@@ -678,8 +678,8 @@ const zhHant: CloudMachinesCopy = {
   disconnectConfirmTitle: '中斷機器連線',
   disconnectConfirmDesc: (label, active) =>
     active
-      ? `「${label}」將從此應用程式中斷連線，此視窗將切換回此裝置。Hermes 不會自動重新加入它，你可以隨時在此重新連線。你的 Nous 帳戶仍會保持登入狀態。`
-      : `「${label}」將從此應用程式中斷連線。Hermes 不會自動重新加入它，你可以隨時在此重新連線。你的 Nous 帳戶仍會保持登入狀態。`,
+      ? `「${label}」將從此應用程式中斷連線，此視窗將切換回此裝置。SMPL AI 不會自動重新加入它，你可以隨時在此重新連線。你的 Nous 帳戶仍會保持登入狀態。`
+      : `「${label}」將從此應用程式中斷連線。SMPL AI 不會自動重新加入它，你可以隨時在此重新連線。你的 Nous 帳戶仍會保持登入狀態。`,
   disconnectHandSavedDesc: (label, active) =>
     active
       ? `「${label}」將從此應用程式中移除，此視窗將切換回此裝置。你的 Nous 帳戶仍會保持登入狀態。`
@@ -693,8 +693,8 @@ const zhHant: CloudMachinesCopy = {
   waking: label => `正在喚醒 ${label}… 最多可能需要一分鐘。`,
   rowTeam: team => `Hermes Cloud · ${team}`,
   removeAutoDesc: (label, team) =>
-    `「${label}」將從此應用程式中斷連線，Hermes 在列出 ${team} 的機器時不會自動重新加入它。你可以隨時在 Hermes Cloud 中重新連線。`,
-  removeAutoLegacyDesc: (label, team) => `「${label}」會從此應用程式中移除，但 Hermes 下次列出 ${team} 的機器時會再次加入。`,
+    `「${label}」將從此應用程式中斷連線，SMPL AI 在列出 ${team} 的機器時不會自動重新加入它。你可以隨時在 Hermes Cloud 中重新連線。`,
+  removeAutoLegacyDesc: (label, team) => `「${label}」會從此應用程式中移除，但 SMPL AI 下次列出 ${team} 的機器時會再次加入。`,
   page: {
     savedTitle: '已儲存的 Cloud 機器',
     savedDesc: '你手動儲存的機器。使用其中一台不會變更預設設定。',
@@ -703,7 +703,7 @@ const zhHant: CloudMachinesCopy = {
     thisDevice: '此裝置',
     thisDeviceDesc: '你目前正在使用的機器。它不會儲存為連線。',
     signInDesc:
-      '讓 Hermes 登入 Nous（在提供者設定中，或執行 `hermes auth add nous`），該帳戶的所有機器都會顯示在這裡。'
+      '讓 SMPL AI 登入 Nous（在提供者設定中，或執行 `hermes auth add nous`），該帳戶的所有機器都會顯示在這裡。'
   },
   errors: {
     account_deletion_pending: '你的 Nous 帳戶已排定刪除。請在 Nous Portal 還原帳戶後再啟動機器。',
@@ -731,7 +731,7 @@ const zhHant: CloudMachinesCopy = {
     rate_limited: '對 Hermes Cloud 的請求過多。請稍候再試。',
     temporarily_unavailable: 'Hermes Cloud 暫時無法使用。請稍後再試。',
     unknown: '發生了問題。請重試。',
-    unknown_account: '這台機器屬於 Hermes 已不再登入的 Nous 帳戶。請重新整理清單。'
+    unknown_account: '這台機器屬於 SMPL AI 已不再登入的 Nous 帳戶。請重新整理清單。'
   }
 }
 
@@ -740,15 +740,15 @@ const ru: CloudMachinesCopy = {
   desc: 'Машины, которые ваш аккаунт Nous запускает в Hermes Cloud. Каждая сохраняется здесь вместе со своими агентами, как только будет готова.',
   editorSignedIn:
     'Ваши машины Hermes Cloud сохраняются автоматически и показаны в разделе Hermes Cloud на этой странице.',
-  accountProvider: 'Собственный вход Nous этого Hermes',
+  accountProvider: 'Собственный вход Nous этого SMPL AI',
   accountMenu: team => `Параметры аккаунта: ${team}`,
   refresh: 'Обновить',
   refreshFailed: 'Не удалось обновить машины Hermes Cloud',
-  providerSignOutHint: 'Hermes использует этот аккаунт для моделей. Выйти из него можно в настройках модели.',
+  providerSignOutHint: 'SMPL AI использует этот аккаунт для моделей. Выйти из него можно в настройках модели.',
   loading: 'Загрузка машин Hermes Cloud',
   loadFailed: 'Не удалось прочитать ваши аккаунты Hermes Cloud.',
-  tooOld: 'Эта версия Hermes слишком старая, чтобы показать ваши машины Cloud. Обновите её, чтобы увидеть их здесь.',
-  noGateway: 'Для Hermes Cloud нужен запущенный Hermes на этом компьютере, но он не ответил.',
+  tooOld: 'Эта версия SMPL AI слишком старая, чтобы показать ваши машины Cloud. Обновите её, чтобы увидеть их здесь.',
+  noGateway: 'Для Hermes Cloud нужен запущенный SMPL AI на этом компьютере, но он не ответил.',
   retry: 'Повторить',
   noMachines: 'В этой команде пока нет машин.',
   listStale: error => `Не удалось обновить (${error}). Показан последний список.`,
@@ -764,8 +764,8 @@ const ru: CloudMachinesCopy = {
   disconnectConfirmTitle: 'Отключить машину',
   disconnectConfirmDesc: (label, active) =>
     active
-      ? `«${label}» будет отключена от приложения, а это окно переключится обратно на Это устройство. Hermes не добавит её снова автоматически, и вы сможете подключить её обратно в любой момент. Ваш аккаунт Nous останется в системе.`
-      : `«${label}» будет отключена от приложения. Hermes не добавит её снова автоматически, и вы сможете подключить её обратно в любой момент. Ваш аккаунт Nous останется в системе.`,
+      ? `«${label}» будет отключена от приложения, а это окно переключится обратно на Это устройство. SMPL AI не добавит её снова автоматически, и вы сможете подключить её обратно в любой момент. Ваш аккаунт Nous останется в системе.`
+      : `«${label}» будет отключена от приложения. SMPL AI не добавит её снова автоматически, и вы сможете подключить её обратно в любой момент. Ваш аккаунт Nous останется в системе.`,
   disconnectHandSavedDesc: (label, active) =>
     active
       ? `«${label}» будет удалена из приложения, а это окно переключится обратно на Это устройство. Ваш аккаунт Nous останется в системе.`
@@ -779,9 +779,9 @@ const ru: CloudMachinesCopy = {
   waking: label => `Пробуждаем ${label}… это может занять до минуты.`,
   rowTeam: team => `Hermes Cloud · ${team}`,
   removeAutoDesc: (label, team) =>
-    `«${label}» будет отключена от приложения, и Hermes не добавит её автоматически при обновлении списка машин ${team}. Вы сможете подключить её снова в разделе Hermes Cloud в любой момент.`,
+    `«${label}» будет отключена от приложения, и SMPL AI не добавит её автоматически при обновлении списка машин ${team}. Вы сможете подключить её снова в разделе Hermes Cloud в любой момент.`,
   removeAutoLegacyDesc: (label, team) =>
-    `«${label}» будет удалена из приложения, но Hermes снова добавит её, когда в следующий раз получит список машин ${team}.`,
+    `«${label}» будет удалена из приложения, но SMPL AI снова добавит её, когда в следующий раз получит список машин ${team}.`,
   page: {
     savedTitle: 'Сохранённые машины Cloud',
     savedDesc: 'Машины, которые вы сохранили вручную. Используйте любую, не меняя основную.',
@@ -790,7 +790,7 @@ const ru: CloudMachinesCopy = {
     thisDevice: 'Это устройство',
     thisDeviceDesc: 'Машина, которой вы пользуетесь сейчас. Она не сохраняется как подключение.',
     signInDesc:
-      'Войдите в Nous в Hermes (настройки провайдеров или `hermes auth add nous`), и здесь появятся все машины этого аккаунта.'
+      'Войдите в Nous в SMPL AI (настройки провайдеров или `hermes auth add nous`), и здесь появятся все машины этого аккаунта.'
   },
   errors: {
     account_deletion_pending:
@@ -824,7 +824,7 @@ const ru: CloudMachinesCopy = {
     rate_limited: 'Слишком много запросов к Hermes Cloud. Подождите немного и попробуйте снова.',
     temporarily_unavailable: 'Hermes Cloud временно недоступен. Попробуйте через минуту.',
     unknown: 'Что-то пошло не так. Попробуйте снова.',
-    unknown_account: 'Машина принадлежит аккаунту Nous, в котором Hermes больше не авторизован. Обновите список.'
+    unknown_account: 'Машина принадлежит аккаунту Nous, в котором SMPL AI больше не авторизован. Обновите список.'
   }
 }
 
@@ -832,15 +832,15 @@ const ar: CloudMachinesCopy = {
   title: 'Hermes Cloud',
   desc: 'الأجهزة التي يشغّلها حساب Nous الخاص بك على Hermes Cloud. يُحفظ كل جهاز هنا مع وكلائه بمجرد أن يصبح جاهزًا.',
   editorSignedIn: 'تُحفظ أجهزة Hermes Cloud تلقائيًا وتظهر تحت Hermes Cloud في هذه الصفحة.',
-  accountProvider: 'تسجيل دخول Nous الخاص بـ Hermes هذا',
+  accountProvider: 'تسجيل دخول Nous الخاص بـ SMPL AI هذا',
   accountMenu: team => `خيارات الحساب: ${team}`,
   refresh: 'تحديث',
   refreshFailed: 'تعذّر تحديث أجهزة Hermes Cloud',
-  providerSignOutHint: 'يستخدم Hermes هذا الحساب للنماذج. سجّل الخروج منه من إعدادات النموذج.',
+  providerSignOutHint: 'يستخدم SMPL AI هذا الحساب للنماذج. سجّل الخروج منه من إعدادات النموذج.',
   loading: 'جارٍ تحميل أجهزة Hermes Cloud',
   loadFailed: 'تعذّرت قراءة حسابات Hermes Cloud الخاصة بك.',
-  tooOld: 'إصدار Hermes هذا أقدم من أن يعرض أجهزة Cloud الخاصة بك. حدّثه لتراها هنا.',
-  noGateway: 'يحتاج Hermes Cloud إلى تشغيل Hermes على هذا الكمبيوتر، ولم يستجب.',
+  tooOld: 'إصدار SMPL AI هذا أقدم من أن يعرض أجهزة Cloud الخاصة بك. حدّثه لتراها هنا.',
+  noGateway: 'يحتاج Hermes Cloud إلى تشغيل SMPL AI على هذا الكمبيوتر، ولم يستجب.',
   retry: 'إعادة المحاولة',
   noMachines: 'لا توجد أجهزة في هذا الفريق بعد.',
   listStale: error => `تعذّر التحديث (${error}). تُعرض آخر قائمة.`,
@@ -856,8 +856,8 @@ const ar: CloudMachinesCopy = {
   disconnectConfirmTitle: 'قطع الاتصال بالجهاز',
   disconnectConfirmDesc: (label, active) =>
     active
-      ? `سيُقطع اتصال «${label}» بهذا التطبيق وستعود هذه النافذة إلى هذا الجهاز. لن يعيد Hermes إضافته تلقائيًا، ويمكنك إعادة الاتصال به هنا في أي وقت. سيبقى حساب Nous الخاص بك مسجّل الدخول.`
-      : `سيُقطع اتصال «${label}» بهذا التطبيق. لن يعيد Hermes إضافته تلقائيًا، ويمكنك إعادة الاتصال به هنا في أي وقت. سيبقى حساب Nous الخاص بك مسجّل الدخول.`,
+      ? `سيُقطع اتصال «${label}» بهذا التطبيق وستعود هذه النافذة إلى هذا الجهاز. لن يعيد SMPL AI إضافته تلقائيًا، ويمكنك إعادة الاتصال به هنا في أي وقت. سيبقى حساب Nous الخاص بك مسجّل الدخول.`
+      : `سيُقطع اتصال «${label}» بهذا التطبيق. لن يعيد SMPL AI إضافته تلقائيًا، ويمكنك إعادة الاتصال به هنا في أي وقت. سيبقى حساب Nous الخاص بك مسجّل الدخول.`,
   disconnectHandSavedDesc: (label, active) =>
     active
       ? `سيُزال «${label}» من هذا التطبيق وستعود هذه النافذة إلى هذا الجهاز. سيبقى حساب Nous الخاص بك مسجّل الدخول.`
@@ -871,9 +871,9 @@ const ar: CloudMachinesCopy = {
   waking: label => `جارٍ إيقاظ ${label}… قد يستغرق ذلك حتى دقيقة.`,
   rowTeam: team => `Hermes Cloud · ${team}`,
   removeAutoDesc: (label, team) =>
-    `سيُقطع اتصال «${label}» بهذا التطبيق ولن يعيد Hermes إضافته تلقائيًا عند سرد أجهزة ${team}. يمكنك إعادة الاتصال به من Hermes Cloud في أي وقت.`,
+    `سيُقطع اتصال «${label}» بهذا التطبيق ولن يعيد SMPL AI إضافته تلقائيًا عند سرد أجهزة ${team}. يمكنك إعادة الاتصال به من Hermes Cloud في أي وقت.`,
   removeAutoLegacyDesc: (label, team) =>
-    `سيُزال «${label}» من هذا التطبيق، لكن Hermes يعيد إضافته في المرة التالية التي يسرد فيها أجهزة ${team}.`,
+    `سيُزال «${label}» من هذا التطبيق، لكن SMPL AI يعيد إضافته في المرة التالية التي يسرد فيها أجهزة ${team}.`,
   page: {
     savedTitle: 'أجهزة Cloud المحفوظة',
     savedDesc: 'الأجهزة التي حفظتها بنفسك. استخدم أيًّا منها دون تغيير الافتراضي.',
@@ -882,7 +882,7 @@ const ar: CloudMachinesCopy = {
     thisDevice: 'هذا الجهاز',
     thisDeviceDesc: 'الجهاز الذي تستخدمه الآن. لا يُحفظ كاتصال.',
     signInDesc:
-      'سجّل دخول Hermes إلى Nous (من إعدادات المزوّدين، أو `hermes auth add nous`) وستظهر هنا كل أجهزة ذلك الحساب.'
+      'سجّل دخول SMPL AI إلى Nous (من إعدادات المزوّدين، أو `hermes auth add nous`) وستظهر هنا كل أجهزة ذلك الحساب.'
   },
   errors: {
     account_deletion_pending: 'حساب Nous الخاص بك مجدول للحذف. استعده من Nous Portal لتشغيل الأجهزة.',
@@ -912,7 +912,7 @@ const ar: CloudMachinesCopy = {
     rate_limited: 'طلبات كثيرة جدًا إلى Hermes Cloud. انتظر قليلًا ثم حاول مجددًا.',
     temporarily_unavailable: 'Hermes Cloud غير متاح مؤقتًا. حاول بعد قليل.',
     unknown: 'حدث خطأ ما. حاول مجددًا.',
-    unknown_account: 'ينتمي هذا الجهاز إلى حساب Nous لم يعد Hermes مسجّل الدخول إليه. حدّث القائمة.'
+    unknown_account: 'ينتمي هذا الجهاز إلى حساب Nous لم يعد SMPL AI مسجّل الدخول إليه. حدّث القائمة.'
   }
 }
 

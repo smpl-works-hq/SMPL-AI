@@ -1,6 +1,6 @@
 ---
 title: "QQ Bot"
-description: "QQ Bot moved out of Hermes core into the official qqbot plugin, installed by default"
+description: "QQ Bot moved out of SMPL AI core into the official qqbot plugin, installed by default"
 ---
 
 # QQ Bot

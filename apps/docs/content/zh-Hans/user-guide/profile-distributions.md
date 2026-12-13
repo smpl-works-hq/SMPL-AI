@@ -248,7 +248,7 @@ hermes profile install github.com/acme/support-bot --name support-eu --alias
 安装后，agent 的目录中包含一个 `.env.EXAMPLE`：
 
 ```
-# Environment variables required by this Hermes distribution.
+# Environment variables required by this SMPL AI distribution.
 # Copy to `.env` and fill in your own values before running.
 
 # OpenAI API key (for model access)

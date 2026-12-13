@@ -1,7 +1,7 @@
 ---
 sidebar_position: 17
 title: "扩展 Dashboard"
-description: "为 Hermes Web Dashboard 构建主题和插件——调色板、字体排版、布局、自定义标签页、shell 插槽、页面级插槽以及后端 API 路由"
+description: "为 SMPL AI Web Dashboard 构建主题和插件——调色板、字体排版、布局、自定义标签页、shell 插槽、页面级插槽以及后端 API 路由"
 ---
 
 # 扩展 Dashboard
@@ -529,7 +529,7 @@ SDK.fetchJSON("/api/plugins/my-plugin/data")
 
 `fetchJSON` 会自动注入会话认证 token，将错误作为异常抛出，并自动解析 JSON。
 
-#### 调用内置 Hermes 端点
+#### 调用内置 SMPL AI 端点
 
 ```javascript
 // Agent status
@@ -729,7 +729,7 @@ async def do_action(body: dict):
 
 插件 API 路由绕过会话 token 认证，因为 dashboard 服务器默认绑定到 localhost。**如果运行不受信任的插件，请勿使用 `--host 0.0.0.0` 将 dashboard 暴露在公共接口上**——其路由也会变得可访问。
 
-#### 访问 Hermes 内部模块
+#### 访问 SMPL AI 内部模块
 
 后端路由在 dashboard 进程内运行，因此可以直接从 hermes-agent 代码库导入。会话历史通过存储接口（`persistence_assembly`，见[会话存储](../../developer-guide/session-storage.md#常用操作)）读取；只读句柄不会创建或迁移存储，普通 `def` 路由让读取不占用事件循环：
 

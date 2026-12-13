@@ -1,7 +1,7 @@
 ---
 sidebar_position: 17
 title: "LINE"
-description: "Set up Hermes Agent as a LINE Messaging API bot"
+description: "Set up SMPL AI as a LINE Messaging API bot"
 ---
 
 # LINE Setup
@@ -55,7 +55,7 @@ Copy the `https://...` URL — you'll set it as the webhook URL below. **Leave t
 
 ---
 
-## Step 3: Configure Hermes
+## Step 3: Configure SMPL AI
 
 Add to `~/.hermes/.env`:
 

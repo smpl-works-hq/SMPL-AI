@@ -1,5 +1,5 @@
 /**
- * The first-time splash ("Welcome to Hermes", Figma Onboarding 18695:17147): shown once to someone new
+ * The first-time splash ("Welcome to SMPL AI", Figma Onboarding 18695:17147): shown once to someone new
  * to Hermes, reopened from the notifications tray ("Meet Hermes") at will.
  *
  * - Newcomer: the existing-user verdict said `fresh` on its first settled look. That look is

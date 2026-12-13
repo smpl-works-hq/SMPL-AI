@@ -26,7 +26,7 @@ export interface MacStrategyDeps {
 
 const READ_ONLY_LOCATION =
   'Hermes can not install updates while it runs from this location (its disk image, or a temporary copy macOS made). ' +
-  'Quit Hermes, drag Hermes into the Applications folder in Finder (if it is already there, drag it out and back in), ' +
+  'Quit SMPL AI, drag Hermes into the Applications folder in Finder (if it is already there, drag it out and back in), ' +
   'then open it and install the update again.'
 
 /**

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: "飞书 / Lark"
-description: "飞书 / Lark 已从 Hermes 核心移出，成为官方 feishu 插件"
+description: "飞书 / Lark 已从 SMPL AI 核心移出，成为官方 feishu 插件"
 ---
 
 # 飞书 / Lark

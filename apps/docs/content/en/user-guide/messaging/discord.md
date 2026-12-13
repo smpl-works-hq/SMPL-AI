@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: "Discord"
-description: "Set up Hermes Agent as a Discord bot"
+description: "Set up SMPL AI as a Discord bot"
 ---
 
 # Discord Setup
@@ -10,7 +10,7 @@ Hermes Agent integrates with Discord as a bot, letting you chat with your AI ass
 
 Before setup, here's the part most people want to know: how Hermes behaves once it's in your server.
 
-## How Hermes Behaves
+## How SMPL AI Behaves
 
 | Context | Behavior |
 |---------|----------|
@@ -258,7 +258,7 @@ Your User ID is a long number like `284102345871466496`.
 Developer Mode also lets you copy **Channel IDs** and **Server IDs** the same way — right-click the channel or server name and select Copy ID. You'll need a Channel ID if you want to set a home channel manually.
 :::
 
-## Step 8: Configure Hermes Agent
+## Step 8: Configure SMPL AI
 
 ### Option A: Interactive Setup (Recommended)
 

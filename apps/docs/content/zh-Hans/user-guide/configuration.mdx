@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: "配置"
-description: "配置 Hermes Agent — config.yaml、providers、模型、API 密钥等"
+description: "配置 SMPL AI — config.yaml、providers、模型、API 密钥等"
 ---
 
 # 配置
@@ -58,7 +58,7 @@ hermes config set OPENROUTER_API_KEY sk-or-...  # 保存到 .env
 机密（API 密钥、bot token、密码）放入 `.env`。其他所有内容（模型、终端后端、压缩设置、内存限制、工具集）放入 `config.yaml`。当两者都设置时，`config.yaml` 对非机密设置优先。
 :::
 
-### Hermes 写入的凭据
+### SMPL AI 写入的凭据
 
 当 Hermes 自身为某个配置字段写入凭据时，值保存到当前智能体的 `.env`，`config.yaml` 中只写入对它的引用。适用于对下列字段执行的 `hermes config set`、dashboard / 桌面端的模型与辅助模型选择器，以及 `hermes model` 的自定义端点和辅助模型流程：
 

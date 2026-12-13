@@ -1,18 +1,130 @@
 name: SMPL AI
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
 permissions:
   contents: read
+concurrency:
+  group: smpl-stable
+  cancel-in-progress: false
+
 jobs:
-  windows:
-    runs-on: windows-2025
-    timeout-minutes: 90
+  sync:
+    if: github.repository == 'smpl-works-hq/SMPL-AI' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      base: ${{ steps.import.outputs.base }}
+      sha: ${{ steps.import.outputs.sha }}
+      engine: ${{ steps.import.outputs.engine }}
+      release: ${{ steps.import.outputs.release }}
+      branch: ${{ steps.import.outputs.branch }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          fetch-depth: 0
+          filter: blob:none
+      - id: import
+        name: Resolve stable tags and isolate SMPL changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 smpl/sync.py
+
+  windows:
+    needs: sync
+    if: needs.sync.outputs.sha != ''
+    runs-on: windows-2025
+    timeout-minutes: 110
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Allow long package paths
+        shell: pwsh
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.sync.outputs.sha }}
           persist-credentials: false
-      - name: Prepare Windows x64 runtime
+      - name: Compatibility checks
         shell: pwsh
         run: |
-          $env:PYTHONUTF8 = '1'
-          python scripts/bundles/desktop.py --commit "$(git rev-parse HEAD)" --variant bundled --prepare-only --work "$env:RUNNER_TEMP/desktop-job"
+          python -m unittest discover -s smpl -p "test_*.py" -v
+          if ($LASTEXITCODE) {exit $LASTEXITCODE}
+          $tokens = $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path smpl/swap.ps1),[ref]$tokens,[ref]$errors) | Out-Null
+          if ($errors) {throw $errors}
+      - name: Build Windows x64 desktop and embedded agent
+        shell: pwsh
+        run: |
+          python scripts/bundles/desktop.py --commit "$(git rev-parse HEAD)" --variant bundled --work "$env:RUNNER_TEMP/desktop-job"
+      - name: Check packaged runtime and assemble release
+        shell: pwsh
+        run: |
+          python smpl/pack.py apps/desktop/release/win-unpacked "$env:RUNNER_TEMP/packages"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-portable
+          path: ${{ runner.temp }}/packages/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  publish:
+    needs: [sync, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      id-token: write
+      issues: write
+    env:
+      RELEASE: ${{ needs.sync.outputs.release }}
+      BASE: ${{ needs.sync.outputs.base }}
+      CANDIDATE: ${{ needs.sync.outputs.sha }}
+      BRANCH: ${{ needs.sync.outputs.branch }}
+      ENGINE: ${{ needs.sync.outputs.engine }}
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: smpl
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-portable
+          path: packages
+      - name: Sign, promote and publish the verified candidate
+        run: python3 -I smpl/publish.py
+
+  report:
+    needs: [sync, windows, publish]
+    if: failure() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      contents: read
+    env:
+      ENGINE: ${{ needs.sync.outputs.engine }}
+      BRANCH: ${{ needs.sync.outputs.branch }}
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Record a blocked update once
+        run: |
+          set -euo pipefail
+          gh label create upstream-blocked --color D48620 --force
+          title="SMPL compatibility check for $ENGINE"
+          existing=$(gh issue list --label upstream-blocked --state open --json number,title | jq -r --arg title "$title" '.[] | select(.title==$title) | .number')
+          if [ -z "$existing" ]; then
+            compare="https://github.com/$GH_REPO/compare/main...${BRANCH:-upstream}"
+            gh issue create --label upstream-blocked --title "$title" --body "Review [the run](https://github.com/$GH_REPO/actions/runs/$GITHUB_RUN_ID) and [the candidate changes]($compare). Keep the last published version installed until verification succeeds."
+          fi

@@ -469,7 +469,7 @@ For a source checkout, you can also check the module after
 whose web configuration you intend to inspect:
 
 ```bash
-# From the Hermes source checkout, in a clean shell
+# From the SMPL AI source checkout, in a clean shell
 source ./activate
 python -m tools.web_tools
 ```

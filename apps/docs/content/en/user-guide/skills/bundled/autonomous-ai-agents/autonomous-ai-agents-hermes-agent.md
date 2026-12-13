@@ -1,12 +1,12 @@
 ---
-title: "Hermes Agent — Use, configure, theme, extend, and orchestrate Hermes Agent"
+title: "SMPL AI — Use, configure, theme, extend, and orchestrate SMPL AI"
 sidebar_label: "Hermes Agent"
-description: "Use, configure, theme, extend, and orchestrate Hermes Agent"
+description: "Use, configure, theme, extend, and orchestrate SMPL AI"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
-# Hermes Agent
+# SMPL AI
 
 Use, configure, theme, extend, and orchestrate Hermes Agent.
 
@@ -29,7 +29,7 @@ Use, configure, theme, extend, and orchestrate Hermes Agent.
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
-# Hermes Agent
+# SMPL AI
 
 Hermes Agent is an open-source AI agent framework by Nous Research that runs in your terminal, a native desktop app, messaging platforms, and IDEs. It's in the same category as Claude Code (Anthropic), Codex (OpenAI), and OpenClaw — autonomous coding and task-execution agents that use tool calling to interact with your system. Hermes works with any LLM provider (OpenRouter, Anthropic, OpenAI, Google, DeepSeek, xAI, local models, and 20+ others) and runs on Linux, macOS, Windows, and WSL.
 
@@ -135,7 +135,7 @@ need more than their docs page. For everything else Hermes ships, fetch
 
 Two theming rules that hold even without loading the reference: **you apply skins yourself** (`hermes config set display.skin <name>` — every surface repaints live within ~a second; don't tell the user to run `/skin`), and **to tweak one color, edit the ACTIVE skin** (`hermes skin set <key> <hex>`) — never fork `default`, which drops the palette and resets the background.
 
-## Spawning Additional Hermes Instances
+## Spawning Additional SMPL AI Instances
 
 Run additional Hermes processes as fully independent subprocesses — separate sessions, tools, and environments.
 

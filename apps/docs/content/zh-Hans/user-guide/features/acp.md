@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: "ACP 宿主集成"
-description: "在兼容 ACP 的编辑器和协作平台中使用 Hermes Agent"
+description: "在兼容 ACP 的编辑器和协作平台中使用 SMPL AI"
 ---
 
 # ACP 宿主集成
@@ -20,7 +20,7 @@ Hermes Agent 可作为 ACP 服务器运行，让兼容 ACP 的编辑器通过 st
 
 当你希望 Hermes 表现得像编辑器原生的编码 agent，而非独立 CLI 或消息机器人时，ACP 是合适的选择。
 
-## Hermes 在 ACP 模式下暴露的内容
+## SMPL AI 在 ACP 模式下暴露的内容
 
 Hermes 使用专为编辑器工作流设计的精选 `hermes-acp` 工具集运行，包括：
 

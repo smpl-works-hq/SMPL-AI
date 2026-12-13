@@ -1,7 +1,7 @@
 ---
 sidebar_position: 14
 title: "WeCom (Enterprise WeChat)"
-description: "WeCom moved out of Hermes core into the wecom Hermes Labs plugin"
+description: "WeCom moved out of SMPL AI core into the wecom SMPL AI Labs plugin"
 ---
 
 # WeCom (Enterprise WeChat)

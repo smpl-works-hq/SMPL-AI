@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: "WhatsApp"
-description: "Set up Hermes Agent as a WhatsApp bot via the built-in Baileys bridge"
+description: "Set up SMPL AI as a WhatsApp bot via the built-in Baileys bridge"
 ---
 
 # WhatsApp Setup
@@ -200,7 +200,7 @@ After getting the number:
 
 ---
 
-## Step 3: Configure Hermes
+## Step 3: Configure SMPL AI
 
 Add the following to your `~/.hermes/.env` file:
 

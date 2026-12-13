@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: "Feishu / Lark"
-description: "Feishu / Lark moved out of Hermes core into the official feishu plugin"
+description: "Feishu / Lark moved out of SMPL AI core into the official feishu plugin"
 ---
 
 # Feishu / Lark

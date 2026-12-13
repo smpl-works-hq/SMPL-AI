@@ -29,7 +29,7 @@ description: "将编码任务委托给 Claude Code CLI（功能、PR）"
 以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
 :::
 
-# Claude Code — Hermes 编排指南
+# Claude Code — SMPL AI 编排指南
 
 通过 Hermes 终端将编码任务委托给 [Claude Code](https://code.claude.com/docs/en/cli-reference)（Anthropic 的自主编码 agent CLI）。Claude Code v2.x 可以自主读取文件、编写代码、运行 shell 命令、派生子 agent 并管理 git 工作流。
 
@@ -749,7 +749,7 @@ terminal(command="tmux capture-pane -t dev -p -S -10")
 11. **`--bare` 跳过 OAuth** — 需要 `ANTHROPIC_API_KEY` 环境变量或设置中的 `apiKeyHelper`。
 12. **上下文退化是真实存在的** — 上下文窗口使用率超过 70% 时，AI 输出质量会明显下降。使用 `/context` 监控并主动使用 `/compact`。
 
-## Hermes Agent 规则
+## SMPL AI 规则
 
 1. **单一任务优先使用 print 模式（`-p`）** — 更简洁，无需处理对话框，输出结构化
 2. **多轮交互工作使用 tmux** — 编排 TUI 的唯一可靠方式

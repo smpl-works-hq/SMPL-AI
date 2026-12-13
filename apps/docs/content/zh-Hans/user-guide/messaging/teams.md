@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: "Microsoft Teams"
-description: "将 Hermes Agent 设置为 Microsoft Teams 机器人"
+description: "将 SMPL AI 设置为 Microsoft Teams 机器人"
 ---
 
 # Microsoft Teams 设置

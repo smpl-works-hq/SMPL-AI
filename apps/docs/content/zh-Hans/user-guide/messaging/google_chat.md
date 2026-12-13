@@ -1,7 +1,7 @@
 ---
 sidebar_position: 12
 title: "Google Chat"
-description: "使用 Cloud Pub/Sub 将 Hermes Agent 设置为 Google Chat 机器人"
+description: "使用 Cloud Pub/Sub 将 SMPL AI 设置为 Google Chat 机器人"
 ---
 
 # Google Chat 设置
@@ -117,7 +117,7 @@ Google Chat 是 Google Workspace 的一部分。你可以在个人 Workspace（�
 
 ---
 
-## 第九步：配置 Hermes
+## 第九步：配置 SMPL AI
 
 在 `~/.hermes/.env` 中添加 Google Chat 配置段：
 

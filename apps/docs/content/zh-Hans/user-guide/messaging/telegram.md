@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: "Telegram"
-description: "将 Hermes Agent 设置为 Telegram 机器人"
+description: "将 SMPL AI 设置为 Telegram 机器人"
 ---
 
 # Telegram 设置
@@ -111,7 +111,7 @@ Hermes Agent 使用 Telegram 数字用户 ID 来控制访问权限。你的用�
 
 保存这个数字，下一步会用到。
 
-## 第五步：配置 Hermes
+## 第五步：配置 SMPL AI
 
 ### 方式 A：交互式设置（推荐）
 
@@ -402,7 +402,7 @@ curl "http://127.0.0.1:8081/bot<YOUR_BOT_TOKEN>/getMe"
 # 预期响应：{"ok":true,"result":{"id":...,"is_bot":true,...}}
 ```
 
-### 第四步：将 Hermes 指向本地服务器
+### 第四步：将 SMPL AI 指向本地服务器
 
 在 `~/.hermes/config.yaml` 的 `platforms.telegram.extra` 下添加 URL：
 
@@ -480,7 +480,7 @@ Hermes Agent 在 Telegram 群聊中工作时有几点注意事项：
 - 使用 `telegram.ignored_threads` 使 Hermes 在特定 Telegram 论坛话题中保持沉默，即使群组本来允许自由响应或提及触发的回复
 - 如果 `telegram.require_mention` 未设置或为 false，Hermes 保持之前的开放群组行为，响应它能看到的普通群组消息
 
-### 同一群组中的多个 Hermes 机器人
+### 同一群组中的多个 SMPL AI 机器人
 
 如果你在同一个 Telegram 群组中运行多个 Hermes 智能体，请为每个智能体创建一个 Telegram 机器人 token，并为每个智能体启动一个 gateway。不要在多个运行中的 gateway 中重用同一个机器人 token；Telegram 会拒绝对同一 token 的并发轮询。
 
@@ -772,7 +772,7 @@ sqlite3 ~/.hermes/state.db \
    DELETE FROM telegram_dm_topic_bindings WHERE chat_id = '<your_chat_id>';"
 ```
 
-### 降级 Hermes
+### 降级 SMPL AI
 
 如果你降级到早于 `/topic` 的 Hermes 版本，该功能会停止工作——`telegram_dm_topic_mode` 和 `telegram_dm_topic_bindings` 表保留在 `state.db` 中，但被旧代码忽略。私聊恢复为原生的每线程隔离（每个 `message_thread_id` 仍通过 `build_session_key` 获得自己的会话），因此你现有的 Telegram 话题继续作为并行会话工作。根私聊不再是大厅——消息像以前一样进入 Agent。重新升级会在原来的位置精确恢复多会话模式。
 

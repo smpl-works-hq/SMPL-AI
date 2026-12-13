@@ -1,7 +1,7 @@
 ---
 sidebar_position: 16
 title: "Persistent Goals"
-description: "Set a standing goal and let Hermes keep working across turns until it's done. Our take on the Ralph loop."
+description: "Set a standing goal and let SMPL AI keep working across turns until it's done. Our take on the Ralph loop."
 ---
 
 # Persistent Goals (`/goal`)

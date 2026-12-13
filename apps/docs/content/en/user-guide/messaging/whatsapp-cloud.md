@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: "WhatsApp Business (Cloud API)"
-description: "Set up Hermes Agent as a WhatsApp bot via Meta's official Business Cloud API"
+description: "Set up SMPL AI as a WhatsApp bot via Meta's official Business Cloud API"
 ---
 
 # WhatsApp Business Cloud API Setup
@@ -90,7 +90,7 @@ System User tokens don't expire unless you explicitly revoke them.
 
 ---
 
-## Exposing Hermes to the internet
+## Exposing SMPL AI to the internet
 
 The Cloud API delivers inbound messages by HTTPS POST to your webhook URL — that means the Hermes gateway has to be reachable from Meta's servers.  Three common ways:
 

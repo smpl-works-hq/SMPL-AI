@@ -29,7 +29,7 @@ Delegate coding to xAI Grok Build CLI (features, PRs).
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
-# Grok Build CLI — Hermes Orchestration Guide
+# Grok Build CLI — SMPL AI Orchestration Guide
 
 Delegate coding tasks to [Grok Build](https://docs.x.ai/build/overview) (xAI's
 autonomous coding agent CLI, the `grok` command) via the Hermes terminal. Grok
@@ -308,7 +308,7 @@ Put global preferences in `~/.grok/config.toml` (not project-scoped
    `mktemp -d && git init` for scratch commit tasks.
 9. **Clean up tmux sessions** with `tmux kill-session -t <name>` when done.
 
-## Rules for Hermes Agents
+## Rules for SMPL AI Agents
 
 1. **Prefer headless `-p`** for single tasks — cleanest integration, structured
    output via `--output-format json`.

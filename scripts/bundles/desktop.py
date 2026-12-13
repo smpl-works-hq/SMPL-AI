@@ -143,9 +143,10 @@ def _build_prepared(prepared, builder_args: list[str], variant: str | None,
     if request.release_epoch is not None:
         env["HERMES_RELEASE_EPOCH"] = str(request.release_epoch)
     desktop = repo / "apps/desktop"
-    targets = {"win32": ["--win", "dir"], "darwin": ["--mac", "dmg", "zip"], "linux": ["--linux", "AppImage"]}[sys.platform]
+    targets = {"win32": ["--win", "--dir"], "darwin": ["--mac", "dmg", "zip"], "linux": ["--linux", "AppImage"]}[sys.platform]
+    package_version = json.loads((repo / "smpl/version.json").read_bytes())["version"] if sys.platform == "win32" else request.version
     package_args = ["--prepared", str(prepared.packager), "--native-deps", str(prepared.native),
-                    *targets, f"-c.extraMetadata.version={request.version}"]
+                    *targets, f"-c.extraMetadata.version={package_version}"]
     run([node, "scripts/run-electron-builder.mjs", "--validate-only", *package_args, *builder_args],
         cwd=desktop, env=env)
     products = repo / "apps/desktop/build/products"

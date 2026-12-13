@@ -10,7 +10,7 @@ export const deErrorCodes: Partial<ThreadCopy['errorCodes']> = {
   },
   session_read_only: {
     title: 'Dieser Chat ist schreibgeschützt',
-    body: 'Er ist gespeicherter Verlauf, den Hermes anzeigen, aber nicht fortsetzen kann, daher wurde Ihre Nachricht nicht ausgeführt. Starten Sie einen neuen Chat, um sie zu senden.'
+    body: 'Er ist gespeicherter Verlauf, den SMPL AI anzeigen, aber nicht fortsetzen kann, daher wurde Ihre Nachricht nicht ausgeführt. Starten Sie einen neuen Chat, um sie zu senden.'
   },
   workspace_unavailable: {
     title: 'Der Ordner dieses Chats fehlt',
@@ -29,6 +29,6 @@ export const deErrorCodes: Partial<ThreadCopy['errorCodes']> = {
   data_policy_denied: {
     title: 'Dieser Chat braucht ein Modell, das nicht mit Ihren Daten trainiert',
     body: (provider, model) =>
-      `Dieser Chat enthält ein Ergebnis aus einer verbundenen App. ${model || 'Dieses Modell'} bei ${provider} trainiert möglicherweise mit Ihren Daten, daher hat Hermes den Chat nicht gesendet. Wählen Sie ein Modell, das das nicht tut, oder starten Sie einen neuen Chat.`
+      `Dieser Chat enthält ein Ergebnis aus einer verbundenen App. ${model || 'Dieses Modell'} bei ${provider} trainiert möglicherweise mit Ihren Daten, daher hat SMPL AI den Chat nicht gesendet. Wählen Sie ein Modell, das das nicht tut, oder starten Sie einen neuen Chat.`
   }
 }

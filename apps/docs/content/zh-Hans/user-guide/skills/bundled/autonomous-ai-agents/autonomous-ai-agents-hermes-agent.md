@@ -1,12 +1,12 @@
 ---
-title: "Hermes Agent — 使用、配置与扩展 Hermes Agent"
+title: "SMPL AI — 使用、配置与扩展 SMPL AI"
 sidebar_label: "Hermes Agent"
-description: "Use, configure, theme, extend, and orchestrate Hermes Agent"
+description: "Use, configure, theme, extend, and orchestrate SMPL AI"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
-# Hermes Agent
+# SMPL AI
 
 Use, configure, theme, extend, and orchestrate Hermes Agent.
 
@@ -29,7 +29,7 @@ Use, configure, theme, extend, and orchestrate Hermes Agent.
 以下定义由当前 SKILL.md 生成，保留英文原文以与 agent 实际加载的指令一致。旧版译文中的 pip 安装和 Windows 测试绕过方案已移除；开发与测试请按原文链接读取当前 contributor-guide 和 windows-quirks 参考。
 :::
 
-# Hermes Agent
+# SMPL AI
 
 Hermes Agent is an open-source AI agent framework by Nous Research that runs in your terminal, a native desktop app, messaging platforms, and IDEs. It's in the same category as Claude Code (Anthropic), Codex (OpenAI), and OpenClaw — autonomous coding and task-execution agents that use tool calling to interact with your system. Hermes works with any LLM provider (OpenRouter, Anthropic, OpenAI, Google, DeepSeek, xAI, local models, and 20+ others) and runs on Linux, macOS, Windows, and WSL.
 
@@ -134,7 +134,7 @@ need more than their docs page. For everything else Hermes ships, fetch
 
 Two theming rules that hold even without loading the reference: **you apply skins yourself** (`hermes config set display.skin <name>` — every surface repaints live within ~a second; don't tell the user to run `/skin`), and **to tweak one color, edit the ACTIVE skin** (`hermes skin set <key> <hex>`) — never fork `default`, which drops the palette and resets the background.
 
-## Spawning Additional Hermes Instances
+## Spawning Additional SMPL AI Instances
 
 Run additional Hermes processes as fully independent subprocesses — separate sessions, tools, and environments.
 

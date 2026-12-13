@@ -1,7 +1,7 @@
 ---
 sidebar_position: 14
 title: "WeCom（企业微信）"
-description: "WeCom 已从 Hermes 核心移出，改为 wecom Hermes Labs 插件"
+description: "WeCom 已从 SMPL AI 核心移出，改为 wecom SMPL AI Labs 插件"
 ---
 
 # WeCom（企业微信）

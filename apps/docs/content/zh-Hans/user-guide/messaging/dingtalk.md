@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: "DingTalk"
-description: "钉钉（DingTalk）已移出 Hermes 核心，改为 dingtalk Hermes Labs 插件"
+description: "钉钉（DingTalk）已移出 SMPL AI 核心，改为 dingtalk SMPL AI Labs 插件"
 ---
 
 # DingTalk

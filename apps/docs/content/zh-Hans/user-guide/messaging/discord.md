@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: "Discord"
-description: "将 Hermes Agent 设置为 Discord 机器人"
+description: "将 SMPL AI 设置为 Discord 机器人"
 ---
 
 # Discord 设置
@@ -10,7 +10,7 @@ Hermes Agent 以机器人形式与 Discord 集成，让你可以通过私信或�
 
 在开始设置之前，先介绍大多数人最想了解的内容：Hermes 进入服务器后的行为方式。
 
-## Hermes 的行为方式
+## SMPL AI 的行为方式
 
 | 上下文 | 行为 |
 |---------|----------|
@@ -245,7 +245,7 @@ Hermes Agent 使用你的 Discord 用户 ID 来控制谁可以与机器人交互
 开发者模式还允许你以相同方式复制**频道 ID** 和**服务器 ID**——右键点击频道或服务器名称并选择 Copy ID。如果你想手动设置主频道，将需要频道 ID。
 :::
 
-## 第八步：配置 Hermes Agent
+## 第八步：配置 SMPL AI
 
 ### 方式 A：交互式设置（推荐）
 

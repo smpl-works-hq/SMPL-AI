@@ -1,5 +1,5 @@
 /**
- * Foreground default-plugins preflight before spawning a local Hermes backend.
+ * Foreground default-plugins preflight before spawning a local SMPL AI backend.
  *
  * Runs `<backend python/runtime> -m hermes_cli.default_plugins ensure --json --timeout <secs>`
  * (or `<launcher> --run-module hermes_cli.default_plugins ensure --json --timeout <secs>` for

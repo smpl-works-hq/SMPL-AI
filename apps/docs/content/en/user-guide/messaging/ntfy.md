@@ -14,7 +14,7 @@ ntfy makes a great lightweight push channel for Hermes: subscribe to a topic fro
 
 That's it. No SDK, no daemon, no Node.js. The adapter uses `httpx` which is already a Hermes dependency.
 
-## Configure Hermes
+## Configure SMPL AI
 
 ### Via setup wizard
 

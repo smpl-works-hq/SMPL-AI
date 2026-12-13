@@ -1,5 +1,5 @@
 /**
- * Join a Hermes backend base URL with a renderer-supplied API path.
+ * Join a SMPL AI backend base URL with a renderer-supplied API path.
  *
  * Callers previously did `connection.baseUrl + path`. A path that does not
  * start with `/` (notably `@host/...`, including whitespace-prefixed forms)
@@ -21,7 +21,7 @@ export function joinBackendApiUrl(baseUrl: string, path: unknown): string {
   const baseRaw = String(baseUrl || '').replace(/\/+$/, '')
 
   if (!baseRaw) {
-    throw new Error('Hermes backend base URL is required.')
+    throw new Error('SMPL AI backend base URL is required.')
   }
 
   let base: URL
@@ -31,11 +31,11 @@ export function joinBackendApiUrl(baseUrl: string, path: unknown): string {
     base = new URL(baseRaw)
     joined = new URL(`${baseRaw}${path}`)
   } catch (error: any) {
-    throw new Error(`Invalid Hermes backend API URL: ${error?.message || error}`)
+    throw new Error(`Invalid SMPL AI backend API URL: ${error?.message || error}`)
   }
 
   if (joined.protocol !== 'http:' && joined.protocol !== 'https:') {
-    throw new Error(`Unsupported Hermes backend URL protocol: ${joined.protocol}`)
+    throw new Error(`Unsupported SMPL AI backend URL protocol: ${joined.protocol}`)
   }
 
   if (joined.origin !== base.origin) {

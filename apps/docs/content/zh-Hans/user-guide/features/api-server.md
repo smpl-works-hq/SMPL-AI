@@ -23,7 +23,7 @@ Hermes 本身需要配置好 provider（提供商）和工具后端，API 服务
 ```bash
 API_SERVER_ENABLED=true
 API_SERVER_KEY=change-me-local-dev
-# 可选：仅当浏览器需要直接调用 Hermes 时
+# 可选：仅当浏览器需要直接调用 SMPL AI 时
 # API_SERVER_CORS_ORIGINS=http://localhost:3000
 ```
 

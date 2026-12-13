@@ -1,5 +1,5 @@
 /**
- * Live skin sync from the Hermes backend.
+ * Live skin sync from the SMPL AI backend.
  *
  * The backend resolves the active skin (built-in or `$HERMES_HOME/skins/*.yaml`)
  * and announces it on `gateway.ready` / `skin.changed`, and answers `config.get

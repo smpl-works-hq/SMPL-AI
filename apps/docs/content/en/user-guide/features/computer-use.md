@@ -599,7 +599,7 @@ cua-driver --version                 # local builds report 0.0.0-local-release
 # macOS/Linux:  which cua-driver
 ```
 
-### Option B — point Hermes straight at the built binary (fastest loop)
+### Option B — point SMPL AI straight at the built binary (fastest loop)
 
 Skip the install ceremony entirely: `cargo build` and set
 `HERMES_CUA_DRIVER_CMD` to the resulting binary. Best for rapid
@@ -616,7 +616,7 @@ HERMES_CUA_DRIVER_CMD=C:\path\to\cua\libs\cua-driver\rust\target\debug\cua-drive
 HERMES_CUA_DRIVER_CMD=/path/to/cua/libs/cua-driver/rust/target/debug/cua-driver
 ```
 
-### Confirm Hermes is using your build
+### Confirm SMPL AI is using your build
 
 - `hermes computer-use status` prints the resolved binary path and
   version.

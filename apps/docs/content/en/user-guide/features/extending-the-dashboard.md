@@ -2,7 +2,7 @@
 sidebar_position: 17
 title: "Extending the Dashboard"
 sidebar_label: "Extending the Dashboard (Deprecated)"
-description: "Deprecated — build themes and plugins for the legacy Hermes web dashboard; new extensions should target the Desktop Plugin SDK"
+description: "Deprecated — build themes and plugins for the legacy SMPL AI web dashboard; new extensions should target the Desktop Plugin SDK"
 ---
 
 # Extending the Dashboard
@@ -557,7 +557,7 @@ SDK.fetchJSON("/api/plugins/my-plugin/data")
 
 `fetchJSON` injects the session auth token, surfaces errors as thrown exceptions, and parses JSON automatically. `fetchJSON` and `authedFetch` only call this dashboard's own origin: an absolute URL to another host is rejected rather than sent the session token, so fetch third-party URLs (CDN assets, a game server) with plain `fetch`.
 
-#### Calling built-in Hermes endpoints
+#### Calling built-in SMPL AI endpoints
 
 ```javascript
 // Agent status
@@ -768,7 +768,7 @@ also runs in a worker thread). `plugins.isolation: host` runs the handlers in a 
 ([plugin host](plugins.md#running-plugins-out-of-process-pluginsisolation)): a slow handler there
 delays only that agent's hosted plugin requests, and one with no answer after 60 s gets HTTP 504.
 
-#### Accessing Hermes internals
+#### Accessing SMPL AI internals
 
 Backend routes run inside the dashboard process, so they can import from the hermes-agent codebase directly. Session history is read through the storage interface (`persistence_assembly`, see [Session Storage](../../developer-guide/session-storage.md#common-operations)); a reader handle never creates or migrates the store, and a plain `def` route keeps the read off the event loop:
 

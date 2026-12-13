@@ -1,12 +1,12 @@
 ---
-title: "Hermes S6 Container Supervision — Modify or debug s6 services in the Hermes Docker image"
+title: "SMPL AI S6 Container Supervision — Modify or debug s6 services in the SMPL AI Docker image"
 sidebar_label: "Hermes S6 Container Supervision"
-description: "Modify or debug s6 services in the Hermes Docker image"
+description: "Modify or debug s6 services in the SMPL AI Docker image"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
-# Hermes S6 Container Supervision
+# SMPL AI S6 Container Supervision
 
 Modify or debug s6 services in the Hermes Docker image.
 
@@ -29,7 +29,7 @@ Modify or debug s6 services in the Hermes Docker image.
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
-# Hermes s6-overlay Container Supervision
+# SMPL AI s6-overlay Container Supervision
 
 ## When to use this skill
 

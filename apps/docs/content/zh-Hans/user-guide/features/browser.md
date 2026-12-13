@@ -1,6 +1,6 @@
 ---
 title: 浏览器自动化
-description: 使用 browser_exec 驱动真实浏览器——Hermes 启动的 Chromium、云端浏览器、Lightpanda，或通过 CDP 连接您自己的 Chrome——用于网页交互、表单填写、数据抓取等场景。
+description: 使用 browser_exec 驱动真实浏览器——SMPL AI 启动的 Chromium、云端浏览器、Lightpanda，或通过 CDP 连接您自己的 Chrome——用于网页交互、表单填写、数据抓取等场景。
 sidebar_label: Browser
 sidebar_position: 5
 ---

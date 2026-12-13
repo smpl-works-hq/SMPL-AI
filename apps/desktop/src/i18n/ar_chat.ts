@@ -7,11 +7,11 @@ export const arChat = {
     switchingProfileSlow: 'لا يزال الاتصال جاريًا. الرسائل التي ترسلها الآن ستنتظر ثم تُرسل إلى هذا الوكيل.',
     switchProfileFailed: profile => `تعذّر التبديل إلى ${profile}`,
     willSendTo: profile => `سيُرسل إلى ${profile}`,
-    placeholderStarting: 'جار بدء Hermes...',
+    placeholderStarting: 'جار بدء SMPL AI...',
     placeholderReconnecting: 'جار إعادة الاتصال...',
     placeholderFollowUp: 'اكتب متابعة...',
     browseAllSessions: 'تصفح كل الجلسات…',
-    newSessionPlaceholders: ['اسأل Hermes عن شيء...', 'اطلب من Hermes تنفيذ مهمة...', 'ابدأ محادثة جديدة...'],
+    newSessionPlaceholders: ['اسأل SMPL AI عن شيء...', 'اطلب من SMPL AI تنفيذ مهمة...', 'ابدأ محادثة جديدة...'],
     followUpPlaceholders: ['اكتب متابعة...', 'أضف توجيها...', 'اسأل سؤالا آخر...'],
     startVoice: 'بدء الصوت',
     openDirective: 'فتح',
@@ -34,10 +34,10 @@ export const arChat = {
     transcribingDictation: 'جار تفريغ الإملاء',
     voiceControls: 'صوت',
     sessionControls: 'عناصر تحكم الجلسة',
-    voiceEngineGeminiLive: 'Gemini Live (ثنائي الاتجاه، يفوّض إلى Hermes)',
+    voiceEngineGeminiLive: 'Gemini Live (ثنائي الاتجاه، يفوّض إلى SMPL AI)',
     voiceEngineLiveNeedsKey: 'GPT-Live: سجّل الدخول أو أضف مفتاح OpenAI API',
     voiceEngineGeminiLiveNeedsKey: 'Gemini Live: أضف مفتاح Gemini API',
-    voiceEngineNotInNous: 'تعمل الأصوات المباشرة عبر حسابك الخاص في OpenAI أو xAI أو Google أو ElevenLabs، وليس عبر اشتراك Nous. تحويل الكلام إلى نص + صوت Hermes يعمل مع Nous.',
+    voiceEngineNotInNous: 'تعمل الأصوات المباشرة عبر حسابك الخاص في OpenAI أو xAI أو Google أو ElevenLabs، وليس عبر اشتراك Nous. تحويل الكلام إلى نص + صوت SMPL AI يعمل مع Nous.',
     voiceAccessDescription: 'تعمل الأصوات المباشرة عبر تسجيل الدخول إلى اشتراكك أو عبر مفتاح API الخاص بك. عند توفر الاثنين يُستخدم الاشتراك أولاً، ثم يتولى مفتاح API عندما تنفد حصة الصوت في الخطة.',
     voiceAccessUse: engine => `يعمل ${engine} عبر`,
     voiceAccessAuto: 'الاشتراك أولاً، ثم مفتاح API',
@@ -56,16 +56,16 @@ export const arChat = {
     voiceAccessNextPinned: 'المكالمة التالية: غير متاحة مع هذا الاختيار. سجّل الدخول أو اختر خيارًا آخر أعلاه.',
     voiceEngineGeminiLiveShort: 'Gemini Live',
     voiceEngine: 'محرك المحادثة الصوتية',
-    voiceEngineChained: 'تحويل الكلام إلى نص + صوت Hermes',
+    voiceEngineChained: 'تحويل الكلام إلى نص + صوت SMPL AI',
     voiceEngineChainedShort: 'تحويل الكلام إلى نص',
     voiceEngineChangeFailed: 'تعذّر تغيير محرك المحادثة الصوتية',
-    voiceEngineLive: 'GPT-Live (ثنائي الاتجاه، يفوّض إلى Hermes)',
+    voiceEngineLive: 'GPT-Live (ثنائي الاتجاه، يفوّض إلى SMPL AI)',
     voiceEngineLiveShort: 'GPT-Live',
     voiceEngineAuto: 'تلقائي (أفضل صوت مباشر له مفتاح)',
     voiceEngineAutoPicked: name => `تلقائي — ${name}`,
-    voiceEngineGrokLive: 'Grok Voice (ثنائي الاتجاه، يفوّض إلى Hermes)',
+    voiceEngineGrokLive: 'Grok Voice (ثنائي الاتجاه، يفوّض إلى SMPL AI)',
     voiceEngineGrokLiveNeedsKey: 'Grok Voice: سجّل الدخول أو أضف مفتاح xAI API',
-    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (ثنائي الاتجاه، يفوّض إلى Hermes)',
+    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (ثنائي الاتجاه، يفوّض إلى SMPL AI)',
     voiceEngineElevenLabsLiveNeedsKey: 'ElevenLabs Realtime: أضف مفتاح ElevenLabs API',
     voiceEngineElevenLabsLiveShort: 'ElevenLabs',
     voiceEngineGrokLiveShort: 'Grok Voice',
@@ -112,7 +112,7 @@ export const arChat = {
       '/journey': 'فتح رسم الذاكرة لعرض المهارات والذكريات عبر الزمن',
       '/queue': 'إضافة طلبات للدور التالي أو عرضها أو تعديلها أو حذفها أو نقلها أو مسحها',
       '/steer': 'إدراج رسالة بعد استدعاء الأداة التالي دون مقاطعة العمل',
-      '/goal': 'تحديد هدف مستمر يعمل عليه Hermes حتى إنجازه',
+      '/goal': 'تحديد هدف مستمر يعمل عليه SMPL AI حتى إنجازه',
       '/refine': 'مراجعة هذه المحادثة وحفظ الدروس في الذاكرة أو المهارات',
       '/review': 'تشغيل وكيل فرعي مستقل لمراجعة العمل الذي نوقش',
       '/loop': 'تكرار طلب على فترات منتظمة في هذه الجلسة',
@@ -121,7 +121,7 @@ export const arChat = {
       '/status': 'عرض حالة الجلسة الحالية',
       '/context': 'عرض استخدام السياق وتفاصيله وإحصاءات الضغط ومعدل المعالجة',
       '/whoami': 'عرض صلاحية الوصول إلى أوامر الشرطة المائلة',
-      '/profile': 'تبديل ملف Hermes الشخصي النشط',
+      '/profile': 'تبديل ملف SMPL AI الشخصي النشط',
       '/personality': 'اختيار شخصية محددة مسبقًا',
       '/timestamps': 'تبديل الطوابع الزمنية في الرسائل و /history',
       '/diff': 'عرض تغييرات Git في مجلد العمل',
@@ -143,7 +143,7 @@ export const arChat = {
       '/palette': 'فتح لوحة الأوامر',
       '/usage': 'عرض استخدام الرموز وحدود الطلبات؛ reset يسترد إعادة ضبط محفوظة لحدود Codex',
       '/platform': 'إيقاف منصة بوابة متعثرة مؤقتًا أو استئنافها أو عرضها',
-      '/version': 'عرض إصدار Hermes Agent',
+      '/version': 'عرض إصدار SMPL AI',
       '/debug': 'تقرير تصحيح الأخطاء (الإصدارات وأسماء مفاتيح الإعداد وأعداد الأخطاء؛ دون نص السجلات): يعرض إشعار الخصوصية أولًا؛ /debug upload يشارك الروابط',
       '/model': 'تبديل نموذج هذه الجلسة'
     },
@@ -160,7 +160,7 @@ export const arChat = {
     attachUrlTitle: 'إرفاق رابط',
     attachUrlDesc: 'أضف رابطا إلى الرسالة.',
     urlPlaceholder: 'https://example.com',
-    urlHintPre: 'سيقرأ Hermes الرابط ضمن السياق.',
+    urlHintPre: 'سيقرأ SMPL AI الرابط ضمن السياق.',
     attach: 'إرفاق',
     queued: count => `${count} في الطابور`,
     attachmentOnly: 'إرفاق فقط',
@@ -378,7 +378,7 @@ export const arChat = {
       createPr: 'إنشاء PR',
       openPr: 'فتح PR',
       ghMissing: 'ثبّت GitHub CLI (gh) وسجّل الدخول لفتح طلبات السحب',
-      agentShip: 'اطلب من Hermes فتح PR',
+      agentShip: 'اطلب من SMPL AI فتح PR',
       agentShipUnavailable: 'المحادثة التي تملك هذه التغييرات ليست على الشاشة.',
       agentShipPrompt: 'راجع التغييرات الحالية، وأودعها برسالة إيداع تقليدية واضحة، وادفع الفرع، وافتح طلب سحب.',
       newBranch: 'فرع جديد',
@@ -399,10 +399,10 @@ export const arChat = {
     secretSendFailed: 'فشل إرسال السر',
     sudoTitle: 'مطلوب sudo',
     sudoDesc:
-      'راجع الأمر قبل إدخال كلمة مرور sudo. يحتفظ بها Hermes في الذاكرة ويمرّرها إلى sudo، لا إلى النموذج، لهذا الأمر ولأي أمر sudo لاحق في هذه الجلسة. لا يزال ناتج الأمر يُرسل إلى النموذج.',
+      'راجع الأمر قبل إدخال كلمة مرور sudo. يحتفظ بها SMPL AI في الذاكرة ويمرّرها إلى sudo، لا إلى النموذج، لهذا الأمر ولأي أمر sudo لاحق في هذه الجلسة. لا يزال ناتج الأمر يُرسل إلى النموذج.',
     sudoCommandUnavailable: 'لم يقدّم هذا الوكيل الأمر. ألغِ الطلب إذا لم تتمكن من التحقق منه في المحادثة.',
     sudoInstallDesc:
-      'يحتاج Hermes إلى كلمة مرور sudo لتثبيت حزم Bot Screen (TigerVNC + Xfce) على مضيف البوابة. تُرسل إلى ذلك المضيف فقط.',
+      'يحتاج SMPL AI إلى كلمة مرور sudo لتثبيت حزم Bot Screen (TigerVNC + Xfce) على مضيف البوابة. تُرسل إلى ذلك المضيف فقط.',
     sudoPlaceholder: 'كلمة المرور',
     secretTitle: 'مطلوب سر',
     secretDesc: 'أدخل القيمة المطلوبة لمتابعة المهمة.',
@@ -417,7 +417,7 @@ export const arChat = {
     vaultSaveSendFailed: 'تعذر حفظ بيانات الدخول',
     vaultSaveTitle: site => `حفظ بيانات الدخول إلى ${site}؟`,
     vaultSaveDesc: origin =>
-      `وصل Hermes إلى صفحة تسجيل الدخول في ${origin} ولا توجد بيانات دخول محفوظة لها. أدخلها هنا مرة واحدة؛ تُشفَّر على هذا الجهاز وتُملأ في الصفحة مباشرة، ولا يرى النموذج كلمة المرور أبدًا.`,
+      `وصل SMPL AI إلى صفحة تسجيل الدخول في ${origin} ولا توجد بيانات دخول محفوظة لها. أدخلها هنا مرة واحدة؛ تُشفَّر على هذا الجهاز وتُملأ في الصفحة مباشرة، ولا يرى النموذج كلمة المرور أبدًا.`,
     vaultSaveIdentifierLabel: 'البريد الإلكتروني أو اسم المستخدم',
     vaultSaveIdentifierPlaceholder: 'you@example.com',
     vaultSavePasswordPlaceholder: 'كلمة المرور',
@@ -427,10 +427,10 @@ export const arChat = {
     vaultCodeSendFailed: 'تعذر إرسال الرمز',
     vaultCodeTitle: site => `رمز التحقق لـ ${site}`,
     vaultCodeDesc: site =>
-      `يطلب ${site} رمزًا لمرة واحدة (رسالة نصية أو بريد إلكتروني أو تطبيق مصادقة). أدخله هنا وسيكتبه Hermes في الصفحة؛ لا يراه النموذج أبدًا.`,
+      `يطلب ${site} رمزًا لمرة واحدة (رسالة نصية أو بريد إلكتروني أو تطبيق مصادقة). أدخله هنا وسيكتبه SMPL AI في الصفحة؛ لا يراه النموذج أبدًا.`,
     vaultCodeLabel: 'الرمز',
     vaultCodeFootnote:
-      'تلميح: احفظ مفتاح المصادقة مع بيانات الدخول هذه في الإعدادات ← كلمات المرور وتسجيلات الدخول وسيُدخل Hermes الرموز نيابةً عنك.',
+      'تلميح: احفظ مفتاح المصادقة مع بيانات الدخول هذه في الإعدادات ← كلمات المرور وتسجيلات الدخول وسيُدخل SMPL AI الرموز نيابةً عنك.',
     vaultCodeSkip: 'تخطٍ',
     vaultCodeConfirm: 'إدخال الرمز'
   },
@@ -549,14 +549,14 @@ export const arChat = {
       },
       skills: {
         title: 'علّمه مرة واحدة',
-        text: 'المهارات مجلدات من التعليمات يحمّلها Hermes عندما يقتضي العمل ذلك.'
+        text: 'المهارات مجلدات من التعليمات يحمّلها SMPL AI عندما يقتضي العمل ذلك.'
       },
       messaging: {
-        title: 'Hermes بعيدًا عن مكتبك',
+        title: 'SMPL AI بعيدًا عن مكتبك',
         text: 'اربطه بـ Telegram وDiscord وSlack وغيرها — الوكيل نفسه والذاكرة نفسها.'
       },
       artifacts: {
-        title: 'كل ما صنعه Hermes',
+        title: 'كل ما صنعه SMPL AI',
         text: 'الصور والملفات والروابط من كل الجلسات، مفهرسة في مكان واحد.'
       },
       cron: {
@@ -569,7 +569,7 @@ export const arChat = {
       },
       profiles: {
         title: 'الملفات الشخصية منفصلة',
-        text: 'كل واحد منها Hermes مستقل — مفاتيحه وذاكرته وجلساته الخاصة.'
+        text: 'كل واحد منها SMPL AI مستقل — مفاتيحه وذاكرته وجلساته الخاصة.'
       },
       'composer-mentions': {
         title: 'المرفقات والأوامر',

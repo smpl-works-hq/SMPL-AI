@@ -1,12 +1,12 @@
 ---
-title: "Inspecting Hermes Desktop Dom — Read the live Hermes desktop DOM/CSS over CDP"
+title: "Inspecting SMPL AI Dom — Read the live SMPL AI desktop DOM/CSS over CDP"
 sidebar_label: "Inspecting Hermes Desktop Dom"
-description: "Read the live Hermes desktop DOM/CSS over CDP"
+description: "Read the live SMPL AI desktop DOM/CSS over CDP"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
-# Inspecting Hermes Desktop Dom
+# Inspecting SMPL AI Dom
 
 Read the live Hermes desktop DOM/CSS over CDP.
 
@@ -29,7 +29,7 @@ Read the live Hermes desktop DOM/CSS over CDP.
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
-# Inspecting the live Hermes desktop DOM
+# Inspecting the live SMPL AI desktop DOM
 
 ## Overview
 

@@ -23,7 +23,7 @@ import path from 'node:path'
 import type { ShortcutDetails } from 'electron'
 
 export const SOURCE_SHORTCUT_NAME = 'Hermes.lnk'
-export const SHORTCUT_DESCRIPTION = 'Hermes Agent'
+export const SHORTCUT_DESCRIPTION = 'SMPL AI'
 
 const win = path.win32
 
@@ -86,7 +86,7 @@ const INSTALLER_UNPACKED_DIRS = ['win-unpacked', 'win-ia32-unpacked', 'win-arm64
  * description and AUMID, so accept those official values alongside the
  * installer's (measured live on Windows x64).
  */
-const OFFICIAL_DESCRIPTIONS = new Set(['', 'Hermes', SHORTCUT_DESCRIPTION])
+const OFFICIAL_DESCRIPTIONS = new Set(['', 'SMPL AI', SHORTCUT_DESCRIPTION])
 const OFFICIAL_APP_USER_MODEL_IDS = new Set(['', 'com.nousresearch.hermes'])
 
 function acceptedSourceRoot(root: string | null): string | null {

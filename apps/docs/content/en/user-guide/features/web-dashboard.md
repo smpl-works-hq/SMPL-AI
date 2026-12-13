@@ -1,11 +1,11 @@
 ---
 sidebar_position: 15
-title: "Hermes Web Dashboard"
+title: "SMPL AI Web Dashboard"
 sidebar_label: "Web Dashboard (Deprecated)"
-description: "Deprecated browser-based administration panel — replaced by the gateway Webapp (hermes webapp) and Hermes Desktop"
+description: "Deprecated browser-based administration panel — replaced by the gateway Webapp (hermes webapp) and SMPL AI"
 ---
 
-# Hermes Web Dashboard
+# SMPL AI Web Dashboard
 
 :::warning[Deprecated — slated for removal]
 The standalone web dashboard (`hermes dashboard`) is **deprecated and being removed**. Use the gateway's
@@ -192,7 +192,7 @@ Close the browser tab and the PTY is reaped cleanly on the server. Re-opening sp
 
 To point [Hermes Desktop](#connecting-hermes-desktop-to-a-remote-backend) at a dashboard running on another machine instead of its own bundled backend, see the remote-backend section below.
 
-### Connecting Hermes Desktop to a remote backend
+### Connecting SMPL AI to a remote backend
 
 Hermes Desktop normally launches its own local backend, but it can also attach to a dashboard running on a remote machine (a VM, a homelab box, etc.) via **Settings → Machines → Remote machine**. This is the most common source of "Desktop says the backend is ready but chat never works" reports, because Desktop's readiness check verifies less than the live chat connection actually needs.
 

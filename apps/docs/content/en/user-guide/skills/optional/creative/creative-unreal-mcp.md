@@ -74,7 +74,7 @@ Two halves, in this order: the editor side must be up before Hermes connects.
    To start manually instead, run `ModelContextProtocol.StartServer` in the
    editor console (backtick key).
 
-### One-time, Hermes side
+### One-time, SMPL AI side
 
     hermes mcp add unreal-engine --url http://127.0.0.1:8000/mcp
 

@@ -21,7 +21,7 @@
 - **Server URL**（例如 `http://192.168.1.10:1234`）
 - **Server Password**
 
-### 3. 配置 Hermes
+### 3. 配置 SMPL AI
 
 运行设置向导：
 

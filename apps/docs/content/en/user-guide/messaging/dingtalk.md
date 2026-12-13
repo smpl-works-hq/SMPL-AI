@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: "DingTalk"
-description: "DingTalk moved out of Hermes core into the dingtalk Hermes Labs plugin"
+description: "DingTalk moved out of SMPL AI core into the dingtalk SMPL AI Labs plugin"
 ---
 
 # DingTalk

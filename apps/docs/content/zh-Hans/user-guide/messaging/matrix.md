@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: "Matrix"
-description: "将 Hermes Agent 设置为 Matrix 机器人"
+description: "将 SMPL AI 设置为 Matrix 机器人"
 ---
 
 # Matrix 设置
@@ -15,7 +15,7 @@ Hermes 兼容任何 Matrix homeserver——Synapse、Conduit、Dendrite 或 matr
 
 在开始设置之前，先了解大多数人最想知道的：Hermes 连接后的行为方式。
 
-## Hermes 的行为方式
+## SMPL AI 的行为方式
 
 | 场景 | 行为 |
 |---------|----------|
@@ -170,7 +170,7 @@ Hermes Agent 使用你的 Matrix 用户 ID 来控制谁可以与机器人交互�
 Matrix 用户 ID 始终以 `@` 开头，并包含 `:` 后跟服务器名称。例如：`@alice:matrix.org`、`@bob:your-server.com`。
 :::
 
-## 第四步：配置 Hermes Agent
+## 第四步：配置 SMPL AI
 
 ### 方式 A：交互式设置（推荐）
 

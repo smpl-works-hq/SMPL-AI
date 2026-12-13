@@ -42,7 +42,7 @@ stuck at 100% with an empty destination file. If you set
 same path in `config.yaml` (see below).
 :::
 
-## Configure Hermes
+## Configure SMPL AI
 
 ### Via setup wizard
 

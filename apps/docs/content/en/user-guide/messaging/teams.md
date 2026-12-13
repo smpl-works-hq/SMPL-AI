@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: "Microsoft Teams"
-description: "Set up Hermes Agent as a Microsoft Teams bot"
+description: "Set up SMPL AI as a Microsoft Teams bot"
 ---
 
 # Microsoft Teams Setup

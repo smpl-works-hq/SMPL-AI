@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: "MCP (Model Context Protocol)"
-description: "Connect Hermes Agent to external tool servers via MCP — and control exactly which MCP tools Hermes loads"
+description: "Connect SMPL AI to external tool servers via MCP — and control exactly which MCP tools SMPL AI loads"
 ---
 
 # MCP (Model Context Protocol)
@@ -477,7 +477,7 @@ mcp_servers:
 
 You can pick any local name (`hermes mcp add my-codex --preset codex` is fine); the preset only provides the `command`/`args` defaults.
 
-## How Hermes registers MCP tools
+## How SMPL AI registers MCP tools
 
 Hermes prefixes MCP tools so they do not collide with built-in names:
 
@@ -1015,7 +1015,7 @@ rejected delivery.
 Not supported yet: the `poll` and `push` delivery modes, and subscriptions made from a secondary
 agent under `gateway.multiplex_profiles`.
 
-## Running Hermes as an MCP server
+## Running SMPL AI as an MCP server
 
 Hermes can also **be** an MCP server, so Claude Code, Claude Desktop, Cursor, Codex or any MCP client can list and read your messaging conversations, wait for new messages and send messages across every platform Hermes is connected to, and optionally call Hermes' own web, browser, vision, image generation, skills and TTS tools. This ships as the official **mcp-serve** plugin:
 

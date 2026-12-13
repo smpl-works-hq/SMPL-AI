@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: "ACP Host Integration"
-description: "Use Hermes Agent inside ACP-compatible editors and collaboration platforms"
+description: "Use SMPL AI inside ACP-compatible editors and collaboration platforms"
 ---
 
 # ACP Host Integration
@@ -25,7 +25,7 @@ Hermes. ACP is a good fit when you want Hermes to keep its existing identity,
 provider setup, memory, skills, and tools while another application owns the
 conversation transport.
 
-## What Hermes exposes in ACP mode
+## What SMPL AI exposes in ACP mode
 
 Hermes runs with a curated `hermes-acp` toolset designed for editor workflows. It includes:
 

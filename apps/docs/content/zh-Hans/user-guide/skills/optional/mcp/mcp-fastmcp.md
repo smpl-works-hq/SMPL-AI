@@ -306,7 +306,7 @@ fastmcp call server.py your_tool_name --json
 
 这通常会暴露命名不匹配、缺少必填参数或返回值无法序列化等问题。
 
-### Hermes 无法看到已部署的服务器
+### SMPL AI 无法看到已部署的服务器
 
 服务器构建部分可能正确，但 Hermes 配置有误。加载 `native-mcp` skill 并在 `~/.hermes/config.yaml` 中配置服务器，然后重启 Hermes。
 

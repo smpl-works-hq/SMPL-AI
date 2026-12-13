@@ -2,7 +2,7 @@
 sidebar_position: 13
 sidebar_label: "Plugin Catalog"
 title: "Plugin Catalog"
-description: "Give Hermes new powers with reviewed plugins you can install in one click"
+description: "Give SMPL AI new powers with reviewed plugins you can install in one click"
 ---
 
 # Plugin Catalog

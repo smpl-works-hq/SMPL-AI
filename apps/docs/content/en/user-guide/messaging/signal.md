@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: "Signal"
-description: "Set up Hermes Agent as a Signal messenger bot via signal-cli daemon"
+description: "Set up SMPL AI as a Signal messenger bot via signal-cli daemon"
 ---
 
 # Signal Setup
@@ -78,7 +78,7 @@ curl http://127.0.0.1:8080/api/v1/check
 
 ---
 
-## Step 3: Configure Hermes
+## Step 3: Configure SMPL AI
 
 The easiest way:
 

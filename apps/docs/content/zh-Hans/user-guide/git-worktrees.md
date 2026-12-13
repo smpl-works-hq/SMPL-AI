@@ -2,7 +2,7 @@
 sidebar_position: 3
 sidebar_label: "Git Worktrees"
 title: "Git Worktrees"
-description: "使用 git worktrees 和隔离检出在同一仓库中安全运行多个 Hermes agent"
+description: "使用 git worktrees 和隔离检出在同一仓库中安全运行多个 SMPL AI agent"
 ---
 
 # Git Worktrees
@@ -16,7 +16,7 @@ Git **worktrees** 是为每个 agent 提供独立检出（checkout）而无需�
 
 本页介绍如何将 worktrees 与 Hermes 结合使用，使每个会话拥有干净、隔离的工作目录。
 
-## 为什么在 Hermes 中使用 Worktrees？
+## 为什么在 SMPL AI 中使用 Worktrees？
 
 Hermes 将**当前工作目录**视为项目根目录：
 
@@ -57,7 +57,7 @@ git worktree add ../repo-feature feature/hermes-experiment
 ```bash
 cd ../repo-feature
 
-# 在 worktree 中启动 Hermes
+# 在 worktree 中启动 SMPL AI
 hermes
 ```
 

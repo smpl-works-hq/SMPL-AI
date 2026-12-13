@@ -434,7 +434,7 @@ def redact_auth(headers: dict) -> dict:
 - [ ] **Token 被回显。** 部分 API 会在错误详情中包含认证 token。请验证其不会如此。
 - [ ] **冗余的 `Server` / `X-Powered-By`。** 技术栈信息泄露。记录以供安全审查。
 
-## Hermes 工具使用模式
+## SMPL AI 工具使用模式
 
 ### terminal — 用于 curl、dig、openssl
 

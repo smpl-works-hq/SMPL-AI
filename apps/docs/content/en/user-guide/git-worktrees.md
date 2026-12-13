@@ -2,7 +2,7 @@
 sidebar_position: 3
 sidebar_label: "Git Worktrees"
 title: "Git Worktrees"
-description: "Run multiple Hermes agents safely on the same repository using git worktrees and isolated checkouts"
+description: "Run multiple SMPL AI agents safely on the same repository using git worktrees and isolated checkouts"
 ---
 
 # Git Worktrees
@@ -16,7 +16,7 @@ Git **worktrees** are the safest way to give each agent its own checkout without
 
 This page shows how to combine worktrees with Hermes so each session has a clean, isolated working directory.
 
-## Why Use Worktrees with Hermes?
+## Why Use Worktrees with SMPL AI?
 
 Hermes treats the **current working directory** as the project root:
 
@@ -77,7 +77,7 @@ Now you can `cd` into the new worktree and run Hermes there:
 ```bash
 cd ../repo-feature
 
-# Start Hermes in the worktree
+# Start SMPL AI in the worktree
 hermes
 ```
 

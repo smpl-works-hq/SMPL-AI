@@ -1,7 +1,7 @@
 ---
 sidebar_position: 23
 title: "Microsoft Graph Webhook Listener"
-description: "Receive Microsoft Graph change notifications (meetings, calendar, chat, etc.) in Hermes"
+description: "Receive Microsoft Graph change notifications (meetings, calendar, chat, etc.) in SMPL AI"
 ---
 
 # Microsoft Graph Webhook Listener

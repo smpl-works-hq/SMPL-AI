@@ -1,7 +1,7 @@
 ---
 sidebar_position: 12
 title: "Kanban（多 Agent 看板）"
-description: "基于 SQLite 的持久化任务看板，用于协调多个 Hermes 智能体"
+description: "基于 SQLite 的持久化任务看板，用于协调多个 SMPL AI 智能体"
 ---
 
 # Kanban — 多智能体协作 [#kanban--多-agent-配置文件协作]

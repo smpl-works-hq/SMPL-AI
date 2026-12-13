@@ -148,7 +148,7 @@ docker cp searxng:/etc/searxng/settings.yml ~/searxng/searxng/settings.yml
 formats:
   - html
 
-# 修改后（为 Hermes 启用 JSON）：
+# 修改后（为 SMPL AI 启用 JSON）：
 formats:
   - html
   - json
@@ -362,7 +362,7 @@ xAI Web Search **不在**自动检测链中——设置了 `XAI_API_KEY`（或�
 使用你打算检查网页配置的 Hermes 数据目录：
 
 ```bash
-# 从 Hermes 源码目录的干净 shell 运行
+# 从 SMPL AI 源码目录的干净 shell 运行
 source ./activate
 python -m tools.web_tools
 ```

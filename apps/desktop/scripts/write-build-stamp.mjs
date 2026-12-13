@@ -244,6 +244,9 @@ export function buildStampPayload(stamp, env = process.env, platform = process.p
     distance: stamp.distance ?? null
   }
 
+  if (platform === 'win32' && variant === 'bundled') {
+    base.displayVersion = JSON.parse(readFileSync(join(REPO_ROOT, 'smpl/version.json'), 'utf8')).version
+  }
   if (channelBuild) base.channelBuild = channelBuild
   // Rehearsal receivers use the real stable update path, never preview resolution.
   if (channelBuild?.receiverCandidate) {

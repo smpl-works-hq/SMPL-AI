@@ -86,9 +86,9 @@ async function stampExeIdentity(
   const options = {
     icon,
     'version-string': {
-      ProductName: 'Hermes',
-      FileDescription: 'Hermes',
-      CompanyName: 'Nous Research',
+      ProductName: 'SMPL AI',
+      FileDescription: 'SMPL AI',
+      CompanyName: 'SMPL Works',
       LegalCopyright: 'Copyright (c) 2026 Nous Research'
     }
   }

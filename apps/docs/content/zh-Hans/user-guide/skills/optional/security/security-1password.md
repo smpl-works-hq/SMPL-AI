@@ -55,13 +55,13 @@ description: "设置并使用 1Password CLI (op)"
 
 ## 认证方式
 
-### 桌面应用集成（Hermes 终端）
+### 桌面应用集成（SMPL AI 终端）
 
 1. 在 1Password 桌面应用中启用：设置 → 开发者 → 与 1Password CLI 集成
 2. 确保应用已解锁
 3. 运行 `op signin` 并在应用中批准提示；授权过期后会再次询问
 
-### 服务账户（Hermes 自身的密钥解析，或你自己的 shell）
+### 服务账户（SMPL AI 自身的密钥解析，或你自己的 shell）
 
 `${HERMES_HOME:-~/.hermes}/.env` 中的服务账户令牌让 Hermes 在启动时为其提供商密钥解析 `op://` 引用
 （`hermes secrets onepassword setup`）。它会从 agent 启动的进程中移除，因此通过 Hermes 终端运行的 `op`
@@ -104,7 +104,7 @@ op --version
 
 3. 选择上述认证方式之一并进行配置。
 
-## Hermes 执行模式（桌面应用流程）
+## SMPL AI 执行模式（桌面应用流程）
 
 Hermes 终端命令默认为非交互式，且在多次调用之间可能丢失认证上下文。
 若要在桌面应用集成下可靠使用 `op`，请在专用 tmux 会话中执行登录和密钥操作。

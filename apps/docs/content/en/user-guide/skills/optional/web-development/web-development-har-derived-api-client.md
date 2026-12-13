@@ -91,7 +91,7 @@ Then, for either path:
 Resolve paths against this skill's directory. Canonical loop:
 
 ```bash
-# 1a. Capture, LOCAL browser (Hermes launched it)
+# 1a. Capture, LOCAL browser (SMPL AI launched it)
 python3 scripts/har_capture.py "https://SITE/" out.har \
   --action "fill:input[name=search]:my query" --action "sleep:3" --wait 2
 

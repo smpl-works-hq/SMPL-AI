@@ -1,6 +1,6 @@
 ---
 title: "Agents"
-description: "Turn your Hermes agents into a roster of named teammates — each with its own chat, role, model, memory, skills, and avatar. Agents run routines, share group chats, and message each other."
+description: "Turn your SMPL AI agents into a roster of named teammates — each with its own chat, role, model, memory, skills, and avatar. Agents run routines, share group chats, and message each other."
 ---
 
 # Agents [#bot-mode]

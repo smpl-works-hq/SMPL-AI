@@ -1,6 +1,6 @@
 ---
 title: "QQ Bot"
-description: "QQ Bot 已移出 Hermes 核心，改为默认安装的官方 qqbot 插件"
+description: "QQ Bot 已移出 SMPL AI 核心，改为默认安装的官方 qqbot 插件"
 ---
 
 # QQ Bot

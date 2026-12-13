@@ -25,7 +25,7 @@ export const arDiagnostics = {
   },
   notifications: {
     sharedProfileWarning:
-      'تستخدم نسخة أخرى من Hermes هذا الملف الشخصي. تتشارك النسختان إعداداته وبياناته، لذا قد تتعارض التغييرات. يمكنك المتابعة أو إغلاق النسخة الأخرى قبل إجراء تغييرات.',
+      'تستخدم نسخة أخرى من SMPL AI هذا الملف الشخصي. تتشارك النسختان إعداداته وبياناته، لذا قد تتعارض التغييرات. يمكنك المتابعة أو إغلاق النسخة الأخرى قبل إجراء تغييرات.',
     region: 'الإشعارات',
     hide: 'إخفاء',
     show: 'إظهار',
@@ -36,11 +36,11 @@ export const arDiagnostics = {
     copyDetail: 'نسخ التفاصيل',
     copyDetailFailed: 'تعذر نسخ تفاصيل الإشعار',
     backendOutOfDateTitle: 'الخلفية قديمة',
-    backendOutOfDateMessage: 'خلفية Hermes أقدم من إصدار سطح المكتب الحالي وقد لا تعمل كما يجب. حدثهما ليتوافقا.',
+    backendOutOfDateMessage: 'خلفية SMPL AI أقدم من إصدار سطح المكتب الحالي وقد لا تعمل كما يجب. حدثهما ليتوافقا.',
     desktopOutOfDateTitle: 'التطبيق قديم',
-    desktopOutOfDateMessage: 'تطبيق Hermes أقدم من الخلفية المتصل بها وقد لا يعمل كما يجب. حدّث التطبيق ليتوافقا.',
+    desktopOutOfDateMessage: 'تطبيق SMPL AI أقدم من الخلفية المتصل بها وقد لا يعمل كما يجب. حدّث التطبيق ليتوافقا.',
     updateDesktopApp: 'تحديث التطبيق',
-    updateHermes: 'تحديث Hermes',
+    updateHermes: 'تحديث SMPL AI',
     updateReadyTitle: 'التحديث جاهز',
     updateReadyMessage: count => `${count} تغيير جديد متاح.`,
     updateReadyMessageUnknown: 'يتوفر تحديث جديد.',
@@ -58,14 +58,14 @@ export const arDiagnostics = {
     },
     configIssues: {
       title: 'مشكلات في config.yaml',
-      message: (count: number) => `عثر Hermes على ${count} من المشكلات في config.yaml. قد يتم تجاهل هذه الإعدادات حتى يتم إصلاحها.`
+      message: (count: number) => `عثر SMPL AI على ${count} من المشكلات في config.yaml. قد يتم تجاهل هذه الإعدادات حتى يتم إصلاحها.`
     },
     errors: {
       elevenLabsNeedsKey: 'يتطلب ElevenLabs STT المفتاح ELEVENLABS_API_KEY.',
       noSttProvider: 'لا يوجد مزود جاهز لتحويل الكلام إلى نص لهذا الوكيل. اختر واحدًا من الإعدادات ← الصوت.',
       elevenLabsRejectedKey: 'رفض ElevenLabs مفتاح API (401).',
       diskFull: 'القرص ممتلئ — حرّر مساحة ثم أعد المحاولة.',
-      methodNotAllowed: 'رفضت خلفية سطح المكتب هذا الطلب (405 Method Not Allowed). جرب إعادة تشغيل Hermes Desktop.',
+      methodNotAllowed: 'رفضت خلفية سطح المكتب هذا الطلب (405 Method Not Allowed). جرب إعادة تشغيل SMPL AI.',
       microphonePermission: 'تم رفض إذن الميكروفون.',
       errorPage: (status: null | number) =>
         status === null ? 'أعاد الخادم خطأً. حاول مرة أخرى.' : `أعاد الخادم خطأً (${status}). حاول مرة أخرى.`,
@@ -96,7 +96,7 @@ export const arDiagnostics = {
       ackDefault: 'لحظة واحدة.',
       ackSteer: 'حسنًا، سأضيف ذلك.',
       ackWeb: 'سأتحقق من ذلك الآن.',
-      promptApproval: what => `يريد Hermes ${what}. هل يتابع؟ قل نعم أو لا.`,
+      promptApproval: what => `يريد SMPL AI ${what}. هل يتابع؟ قل نعم أو لا.`,
       promptChoices: list => `خياراتك: ${list}.`,
       fullAnswerInChat: 'الإجابة الكاملة في المحادثة.',
       progressCode: 'ما زلت أعمل، أراجع التفاصيل الآن.',
@@ -122,7 +122,7 @@ export const arDiagnostics = {
       liveEndedSessionLimit: 'بلغت المكالمة الصوتية المباشرة حد الخدمة البالغ 10 دقائق.',
       liveCallAgain: 'اتصل مجددًا',
       liveError: 'الصوت المباشر',
-      liveDelegationFailed: 'تعذّر تسليم الطلب إلى Hermes',
+      liveDelegationFailed: 'تعذّر تسليم الطلب إلى SMPL AI',
       liveUnavailable: reason => `المحادثة الصوتية المباشرة غير متاحة: ${reason}. يُستخدم تحويل الكلام إلى نص بدلًا منها.`
     },
     native: {
@@ -140,8 +140,8 @@ export const arDiagnostics = {
       denyAction: 'رفض',
       inputTitle: 'مطلوب إدخال',
       inputTitleNamed: session => `مطلوب إدخال — ${session}`,
-      inputBody: 'ينتظر Hermes ردّك.',
-      turnDoneTitle: 'أنهى Hermes',
+      inputBody: 'ينتظر SMPL AI ردّك.',
+      turnDoneTitle: 'أنهى SMPL AI',
       turnDoneBody: 'اكتملت الرسالة.',
       turnErrorTitle: 'فشلت الجولة',
       backgroundDoneTitle: 'انتهت المهمة في الخلفية',

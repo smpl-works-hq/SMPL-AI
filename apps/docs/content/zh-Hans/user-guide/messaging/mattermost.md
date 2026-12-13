@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: "Mattermost"
-description: "将 Hermes Agent 配置为 Mattermost 机器人"
+description: "将 SMPL AI 配置为 Mattermost 机器人"
 ---
 
 # Mattermost 配置
@@ -12,7 +12,7 @@ Hermes Agent 以机器人身份集成到 Mattermost，让你可以通过私信�
 
 在开始配置之前，先了解大多数人最关心的部分：Hermes 进入你的 Mattermost 实例后的行为方式。
 
-## Hermes 的行为方式
+## SMPL AI 的行为方式
 
 | 场景 | 行为 |
 |---------|----------|
@@ -126,7 +126,7 @@ Hermes Agent 使用你的 Mattermost 用户 ID 来控制谁可以与机器人交
 要获取**频道 ID**：点击频道名称 → **查看信息**。频道 ID 显示在信息面板中。如果你想手动设置主频道，需要用到它。
 :::
 
-## 第五步：配置 Hermes Agent
+## 第五步：配置 SMPL AI
 
 ### 方式 A：交互式配置（推荐）
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 15
 title: "Weixin（微信）"
-description: "Weixin（个人微信）已移出 Hermes 核心，改为默认安装的官方 weixin 插件"
+description: "Weixin（个人微信）已移出 SMPL AI 核心，改为默认安装的官方 weixin 插件"
 ---
 
 # Weixin（微信）

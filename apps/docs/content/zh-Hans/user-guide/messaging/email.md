@@ -1,7 +1,7 @@
 ---
 sidebar_position: 7
 title: "电子邮件"
-description: "通过 IMAP/SMTP 将 Hermes Agent 设置为电子邮件助手"
+description: "通过 IMAP/SMTP 将 SMPL AI 设置为电子邮件助手"
 ---
 
 # 电子邮件设置
@@ -43,7 +43,7 @@ Email 适配器使用 Python 内置的 `imaplib`、`smtplib` 和 `email` 模块�
 
 ---
 
-## 第一步：配置 Hermes
+## 第一步：配置 SMPL AI
 
 最简便的方式：
 

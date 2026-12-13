@@ -1,7 +1,7 @@
 ---
 sidebar_position: 12
 title: "Kanban (Multi-Agent Board)"
-description: "Durable SQLite-backed task board for coordinating multiple Hermes agents"
+description: "Durable SQLite-backed task board for coordinating multiple SMPL AI agents"
 ---
 
 # Kanban — Multi-Agent Collaboration [#kanban--multi-agent-profile-collaboration]

@@ -2,7 +2,7 @@
 sidebar_position: 11
 sidebar_label: "Plugins"
 title: "Plugins"
-description: "通过插件系统为 Hermes 添加自定义工具、hook 和集成"
+description: "通过插件系统为 SMPL AI 添加自定义工具、hook 和集成"
 ---
 
 # Plugins

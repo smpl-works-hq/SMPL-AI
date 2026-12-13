@@ -1,10 +1,10 @@
 ---
 sidebar_position: 7
-title: "Hermes Docker Setup"
-description: "Running Hermes Agent in Docker and using Docker as a terminal backend"
+title: "SMPL AI Docker Setup"
+description: "Running SMPL AI in Docker and using Docker as a terminal backend"
 ---
 
-# Hermes Docker Setup
+# SMPL AI Docker Setup
 
 There are two distinct ways Docker intersects with Hermes Agent:
 

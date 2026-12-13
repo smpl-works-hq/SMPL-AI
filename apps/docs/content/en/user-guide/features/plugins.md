@@ -2,7 +2,7 @@
 sidebar_position: 11
 sidebar_label: "Plugins"
 title: "Plugins"
-description: "Extend Hermes with custom tools, hooks, and integrations via the plugin system"
+description: "Extend SMPL AI with custom tools, hooks, and integrations via the plugin system"
 ---
 
 # Plugins
@@ -714,7 +714,7 @@ capability (`gateway.raw_events`) with a "no stability guarantee" label and a
 separate design, and has not shipped.
 :::
 
-### Discovering plugins — the Hermes plugin catalog
+### Discovering plugins — the SMPL AI plugin catalog
 
 `hermes plugins search <term>` searches the **Hermes plugin catalog** — the
 curated, SHA-pinned catalog maintained in the hermes-agent repository

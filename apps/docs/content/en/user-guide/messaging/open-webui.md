@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: "Open WebUI"
-description: "Connect Open WebUI to Hermes Agent via the OpenAI-compatible API server"
+description: "Connect Open WebUI to SMPL AI via the OpenAI-compatible API server"
 ---
 
 # Open WebUI Integration
@@ -43,7 +43,7 @@ hermes config set API_SERVER_KEY your-secret-key
 hermes gateway stop && hermes gateway
 ```
 
-### 2. Start Hermes Agent gateway
+### 2. Start SMPL AI gateway
 
 ```bash
 hermes gateway
@@ -189,7 +189,7 @@ With streaming enabled (the default), you'll see brief inline indicators as tool
 
 ## Configuration Reference
 
-### Hermes Agent (API server)
+### SMPL AI (API server)
 
 | Variable | Default | Description |
 |----------|---------|-------------|

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 17
 title: "LINE"
-description: "将 Hermes Agent 设置为 LINE Messaging API 机器人"
+description: "将 SMPL AI 设置为 LINE Messaging API 机器人"
 ---
 
 # LINE 配置
@@ -53,7 +53,7 @@ devtunnel host hermes-line
 
 ---
 
-## 第三步：配置 Hermes
+## 第三步：配置 SMPL AI
 
 在 `~/.hermes/.env` 中添加：
 

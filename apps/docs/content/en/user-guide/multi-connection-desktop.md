@@ -2,7 +2,7 @@
 sidebar_position: 5
 ---
 
-# Connecting Desktop to Many Hermes Instances
+# Connecting Desktop to Many SMPL AI Instances
 
 Register every Hermes backend you own — the local runtime, remote machines on
 your LAN or VPS, SSH hosts, and Hermes Cloud instances — in one desktop app,

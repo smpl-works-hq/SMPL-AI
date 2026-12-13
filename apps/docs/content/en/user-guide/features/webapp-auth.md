@@ -88,7 +88,7 @@ hermes webapp --host 0.0.0.0
 
 See the full [Keycloak worked example](#worked-example-keycloak) below.
 
-## One owner per Hermes [#one-owner-per-hermes]
+## One owner per SMPL AI [#one-owner-per-hermes]
 
 Hermes is a personal agent with one owner. Sign-in only decides whether a browser or remote app may open the Webapp; it never creates a second identity. **Everyone who signs in acts as you**: they see and resume the same chats, share the same memory, drive the same agent with the same tools, and get the same terminal on this machine. There are no per-user chat lists, memories, or permissions inside one profile, and none are planned.
 

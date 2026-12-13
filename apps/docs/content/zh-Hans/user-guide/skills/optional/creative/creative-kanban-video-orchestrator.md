@@ -1,7 +1,7 @@
 ---
-title: "Kanban Video Orchestrator — 规划、搭建并监控由 Hermes Kanban 支撑的多智能体视频制作流水线"
+title: "Kanban Video Orchestrator — 规划、搭建并监控由 SMPL AI Kanban 支撑的多智能体视频制作流水线"
 sidebar_label: "Kanban Video Orchestrator"
-description: "规划、搭建并监控由 Hermes Kanban 支撑的多智能体视频制作流水线"
+description: "规划、搭建并监控由 SMPL AI Kanban 支撑的多智能体视频制作流水线"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->

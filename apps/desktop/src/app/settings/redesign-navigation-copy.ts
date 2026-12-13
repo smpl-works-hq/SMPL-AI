@@ -18,7 +18,7 @@ const COPY: Record<BundledLocale, RedesignNavigationCopy> = {
     models: 'Models',
     gateways: 'Machines',
     sessions: 'Chats & History',
-    about: 'About & Updates',
+    about: 'Software Updates',
     agentSettings: 'Agent settings',
     agentSettingsDescription: 'Model, safety, memory and more, per agent'
   },

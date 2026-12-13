@@ -48,6 +48,8 @@ import { UninstallSection } from './uninstall-section'
 import { UpdateChannelRow } from './update-channel-row'
 import { useSettingDeepLink } from './use-setting-deep-link'
 
+import { SmplUpdates } from './smpl-updates'
+
 interface AboutSettingsProps {
   subpage?: string
 }
@@ -64,6 +66,8 @@ export function AboutSettings({ subpage }: AboutSettingsProps = {}): ReactElemen
       </SettingsContent>
     )
   }
+
+  if (window.hermesDesktop && navigator.userAgent.includes('Windows')) return <SmplUpdates />
 
   return <AppUpdatesSettings includeUninstall={redesign || subpage === undefined} />
 }

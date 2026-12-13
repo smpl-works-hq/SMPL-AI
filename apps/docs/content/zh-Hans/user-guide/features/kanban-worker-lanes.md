@@ -81,7 +81,7 @@ kanban 内核强制要求每次运行恰好由其中一项终止。既未调用�
 
 ## 现有通道形态
 
-### Hermes 智能体通道（默认） [#hermes-profile-通道默认]
+### SMPL AI 智能体通道（默认） [#hermes-profile-通道默认]
 
 当前所有 kanban worker 采用的形态：assignee 是智能体名称，调度器生成 `hermes -p <profile>`，worker 会自动获得注入的 `KANBAN_GUIDANCE` 系统提示块，并使用 `kanban_*` 工具终止运行。除定义智能体外无需任何额外配置。
 

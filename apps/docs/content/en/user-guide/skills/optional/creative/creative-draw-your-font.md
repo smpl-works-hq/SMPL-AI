@@ -35,7 +35,7 @@ Photo of handwritten letters in → installable font out. You do the seeing
 (find and label letters, judge quality); the CLI does all geometry (trace,
 metrics, font assembly). Never edit SVG paths or coordinates yourself.
 
-## Setup in Hermes (once per session)
+## Setup in SMPL AI (once per session)
 
 The CLI is the pinned npm package `draw-your-font@0.1.0` — run it via npx (Node ≥ 18 required, no global install needed):
 

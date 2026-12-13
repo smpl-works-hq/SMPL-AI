@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: "WhatsApp"
-description: "通过内置 Baileys 桥接将 Hermes Agent 设置为 WhatsApp 机器人"
+description: "通过内置 Baileys 桥接将 SMPL AI 设置为 WhatsApp 机器人"
 ---
 
 # WhatsApp 配置
@@ -86,7 +86,7 @@ hermes whatsapp
 
 ---
 
-## 第三步：配置 Hermes
+## 第三步：配置 SMPL AI
 
 在 `~/.hermes/.env` 文件中添加以下内容：
 

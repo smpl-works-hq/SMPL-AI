@@ -31,12 +31,12 @@ export class McpOAuthCancelled extends Error {
 }
 
 const defaultSleep = (milliseconds: number) => new Promise<void>(resolve => window.setTimeout(resolve, milliseconds))
-const UPDATE_BACKEND = 'Update the Hermes backend to support Desktop MCP OAuth callbacks.'
+const UPDATE_BACKEND = 'Update the SMPL AI backend to support Desktop MCP OAuth callbacks.'
 
 export function pinnedCallbackOnBackendHost(serverName: string, redirectUri: string | null, profile?: string): string {
   const flag = profile && profile !== 'default' ? `--profile ${profile} ` : ''
 
-  return `${serverName} signs in through its fixed callback ${redirectUri}, which only the machine running the Hermes backend can receive. Run \`hermes ${flag}mcp login ${serverName}\` on that machine, or update the Hermes backend if it predates Desktop MCP OAuth callbacks.`
+  return `${serverName} signs in through its fixed callback ${redirectUri}, which only the machine running the SMPL AI backend can receive. Run \`hermes ${flag}mcp login ${serverName}\` on that machine, or update the SMPL AI backend if it predates Desktop MCP OAuth callbacks.`
 }
 
 /** The 'local' connection still routes a profile with its own remote/SSH override to that

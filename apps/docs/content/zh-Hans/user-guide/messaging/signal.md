@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: "Signal"
-description: "通过 signal-cli 守护进程将 Hermes Agent 设置为 Signal 机器人"
+description: "通过 signal-cli 守护进程将 SMPL AI 设置为 Signal 机器人"
 ---
 
 # Signal 配置
@@ -78,7 +78,7 @@ curl http://127.0.0.1:8080/api/v1/check
 
 ---
 
-## 第三步：配置 Hermes
+## 第三步：配置 SMPL AI
 
 最简单的方式：
 

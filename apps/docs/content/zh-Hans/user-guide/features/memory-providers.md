@@ -283,12 +283,12 @@ hermes honcho sync
 
 **安装：**
 ```bash
-# 使用独立部署的 OpenViking 服务器，不要安装到 Hermes 的依赖环境
+# 使用独立部署的 OpenViking 服务器，不要安装到 SMPL AI 的依赖环境
 openviking-server init
 openviking-server doctor
 openviking-server
 
-# 然后配置 Hermes
+# 然后配置 SMPL AI
 hermes memory setup    # 选择 "openviking"
 # 或手动配置：
 hermes config set memory.provider openviking
@@ -417,7 +417,7 @@ hermes config set memory.provider holographic
 
 ---
 
-### ByteRover 与 RetainDB（Hermes Labs）
+### ByteRover 与 RetainDB（SMPL AI Labs）
 
 :::caution[Hermes Labs 插件：不提供支持]
 ByteRover 和 RetainDB 曾内置于 Hermes，现在作为 [Hermes Labs](https://github.com/NousResearch/hermes-labs-plugins) 插件从插件目录安装：由 Nous Research 构建，**不提供支持**，今后很可能不再维护，欢迎社区修复。已配置 `memory.provider: byterover` 或 `retaindb` 的智能体会自动安装该插件，并收到一次性提示。

@@ -47,7 +47,7 @@ the whisper/STT tooling, ffmpeg for everything deterministic).
 > kept substantively verbatim in `references/`; Hermes adaptations live in
 > this hub file. Scripts are deterministic (no network, no credentials).
 
-## Hermes adaptations (read first)
+## SMPL AI adaptations (read first)
 
 - **Skill dir resolution** — upstream hardcoded its own agent's skills path.
   In Hermes the loader expands `${HERMES_SKILL_DIR}` to this skill's installed

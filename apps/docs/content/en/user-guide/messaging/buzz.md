@@ -16,7 +16,7 @@ Inbound messages arrive over a persistent NIP-42-authenticated Nostr WebSocket s
 - A Buzz community relay URL (e.g. `https://mycommunity.communities.buzz.xyz`)
 - A Nostr private key (nsec or hex) whose identity is already a **member** of that community
 
-## Configure Hermes
+## Configure SMPL AI
 
 You can configure Buzz two ways — the `gateway` block in `config.yaml` (canonical) or environment variables (which override it). The private key is a **secret** and always belongs in `~/.hermes/.env`.
 

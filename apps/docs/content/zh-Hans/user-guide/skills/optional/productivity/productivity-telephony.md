@@ -1,7 +1,7 @@
 ---
-title: "电话功能 — 无需修改核心工具即可赋予 Hermes 电话能力"
+title: "电话功能 — 无需修改核心工具即可赋予 SMPL AI 电话能力"
 sidebar_label: "Telephony"
-description: "无需修改核心工具即可赋予 Hermes 电话能力"
+description: "无需修改核心工具即可赋予 SMPL AI 电话能力"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
@@ -70,7 +70,7 @@ description: "无需修改核心工具即可赋予 Hermes 电话能力"
 
 使用以下逻辑，而非硬编码的服务商路由：
 
-### 1）"我希望 Hermes 拥有一个真实的电话号码"
+### 1）"我希望 SMPL AI 拥有一个真实的电话号码"
 使用 **Twilio**。
 
 原因：

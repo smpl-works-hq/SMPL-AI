@@ -1,6 +1,6 @@
 ---
 title: "Windows（原生）指南"
-description: "在 Windows 10 / 11 上原生运行 Hermes Agent — 安装、功能矩阵、UTF-8 控制台、Git Bash、将 gateway 作为计划任务、编辑器处理、PATH、卸载及常见问题"
+description: "在 Windows 10 / 11 上原生运行 SMPL AI — 安装、功能矩阵、UTF-8 控制台、Git Bash、将 gateway 作为计划任务、编辑器处理、PATH、卸载及常见问题"
 sidebar_label: "Windows（原生）"
 sidebar_position: 3
 ---
@@ -100,7 +100,7 @@ Windows 支持取决于功能和架构。部分可选 SDK 不支持所有 Window
 
 Dashboard 已有 Windows ConPTY 实现，依赖 `pywinpty`。SDK 缺失或损坏时终端仍可能不可用。原生 Windows ARM64 不包含 Mem0/Google Chat SDK、Faster-Whisper 或 openWakeWord。Sherpa 支持原生 Windows ARM64，且是该平台自动选择的唤醒词引擎。
 
-## Hermes 在 Windows 上如何运行 shell 命令
+## SMPL AI 在 Windows 上如何运行 shell 命令
 
 Hermes 的终端工具通过 **Git Bash** 运行命令，与 Claude Code 采用相同策略。这在不重写每个工具的情况下绕过了 POSIX 与 Windows 的差异。
 
@@ -211,7 +211,7 @@ hermes gateway uninstall   # 移除 schtasks 条目、Startup 快捷方式、pid
 ARM64 Windows 上固定的 Chromium 是 x64 构建，通过 Windows 的 x64 模拟运行，这与原生 Python 不同。
 详见 [浏览器自动化](./features/browser.md)。
 
-## 在 Windows 上运行 Hermes — 实用说明
+## 在 Windows 上运行 SMPL AI — 实用说明
 
 ### 安装后的 PATH
 

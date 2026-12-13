@@ -349,7 +349,7 @@ hermes profile install github.com/acme/support-bot --name support-eu --alias
 After install, the agent's directory contains a `.env.EXAMPLE`:
 
 ```
-# Environment variables required by this Hermes distribution.
+# Environment variables required by this SMPL AI distribution.
 # Copy to `.env` and fill in your own values before running.
 
 # OpenAI API key (for model access)

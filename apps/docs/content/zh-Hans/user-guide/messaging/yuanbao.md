@@ -1,7 +1,7 @@
 ---
 sidebar_position: 16
 title: "Yuanbao"
-description: "元宝（Yuanbao）已移出 Hermes 核心，改为 yuanbao Hermes Labs 插件"
+description: "元宝（Yuanbao）已移出 SMPL AI 核心，改为 yuanbao SMPL AI Labs 插件"
 ---
 
 # Yuanbao

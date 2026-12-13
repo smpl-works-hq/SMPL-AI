@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: "Matrix"
-description: "Set up Hermes Agent as a Matrix bot"
+description: "Set up SMPL AI as a Matrix bot"
 ---
 
 # Matrix Setup
@@ -16,7 +16,7 @@ Hermes works with any Matrix homeserver — Synapse, Conduit, Dendrite, or matri
 
 Before setup, here's the part most people want to know: how Hermes behaves once it's connected.
 
-## How Hermes Behaves
+## How SMPL AI Behaves
 
 | Context | Behavior |
 |---------|----------|
@@ -246,7 +246,7 @@ To find yours:
 Matrix User IDs always start with `@` and contain a `:` followed by the server name. For example: `@alice:matrix.org`, `@bob:your-server.com`.
 :::
 
-## Step 4: Configure Hermes Agent
+## Step 4: Configure SMPL AI
 
 ### Option A: Interactive Setup (Recommended)
 

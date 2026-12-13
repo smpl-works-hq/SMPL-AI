@@ -35,7 +35,7 @@ This skill builds figures that work like a small instrument on a bench: a heavy 
 
 Output is a standalone HTML page (SVG plus optional WebGL layers), a lone `.svg`, or React/Next.js components. The kit uses only Node built-ins, so there is nothing to `npm install`.
 
-## Running it in Hermes
+## Running it in SMPL AI
 
 **Skill directory.** Hermes expands `${HERMES_SKILL_DIR}` to this skill's installed directory. Shell variables don't carry over between terminal calls, so repeat the assignment in every call that uses it:
 

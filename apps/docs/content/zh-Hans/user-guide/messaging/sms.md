@@ -2,7 +2,7 @@
 sidebar_position: 8
 sidebar_label: "SMS (Twilio)"
 title: "SMS (Twilio)"
-description: "通过 Twilio 将 Hermes Agent 设置为 SMS 聊天机器人"
+description: "通过 Twilio 将 SMPL AI 设置为 SMS 聊天机器人"
 ---
 
 # SMS 设置（Twilio）
@@ -35,7 +35,7 @@ SMS gateway（网关）与可选的 [telephony skill](../../reference/skills-cat
 
 ---
 
-## 第二步：配置 Hermes
+## 第二步：配置 SMPL AI
 
 ### 交互式设置（推荐）
 

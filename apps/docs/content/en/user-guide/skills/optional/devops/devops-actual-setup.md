@@ -1,7 +1,7 @@
 ---
-title: "Actual Setup — Set up Actual Computer (actual.inc) inference in Hermes"
+title: "Actual Setup — Set up Actual Computer (actual.inc) inference in SMPL AI"
 sidebar_label: "Actual Setup"
-description: "Set up Actual Computer (actual.inc) inference in Hermes"
+description: "Set up Actual Computer (actual.inc) inference in SMPL AI"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->

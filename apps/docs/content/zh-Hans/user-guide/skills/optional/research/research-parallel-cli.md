@@ -344,7 +344,7 @@ parallel-cli monitor create --help
 
 当用户希望对某个页面或来源进行周期性跟踪而非一次性抓取时使用。
 
-## 推荐的 Hermes 使用模式
+## 推荐的 SMPL AI 使用模式
 
 ### 快速答案与引用
 1. 运行 `parallel-cli search ... --json`

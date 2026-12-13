@@ -1,6 +1,6 @@
 ---
 title: Home Assistant
-description: 通过插件目录中的 Home Assistant 插件，使用 Hermes Agent 控制您的智能家居。
+description: 通过插件目录中的 Home Assistant 插件，使用 SMPL AI 控制您的智能家居。
 sidebar_label: Home Assistant
 sidebar_position: 5
 ---

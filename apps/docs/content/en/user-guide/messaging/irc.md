@@ -13,7 +13,7 @@ IRC is plain text: there is no voice, image, file, thread, reaction, typing, or 
 - A nickname for the bot (default: `hermes-bot`)
 - Optional: a registered nick + NickServ password if your network requires identification
 
-## Configure Hermes
+## Configure SMPL AI
 
 You can configure IRC two ways — environment variables (for a quick env-only setup) or the `gateway` block in `~/.hermes/config.yaml`.
 

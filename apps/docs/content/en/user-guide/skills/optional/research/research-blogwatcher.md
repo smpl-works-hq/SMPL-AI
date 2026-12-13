@@ -32,7 +32,7 @@ The following is the complete skill definition that Hermes loads when this skill
 
 Track blog and RSS/Atom feed updates with the `blogwatcher-cli` tool. Supports automatic feed discovery, HTML scraping fallback, OPML import, and read/unread article management.
 
-## Working with Hermes tools (read this first)
+## Working with SMPL AI tools (read this first)
 
 `blogwatcher-cli` is the feed database; Hermes tools do the automation around it:
 

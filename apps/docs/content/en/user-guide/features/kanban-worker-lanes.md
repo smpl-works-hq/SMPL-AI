@@ -106,7 +106,7 @@ The dashboard renders run history with summaries, metadata blocks, and exit-stat
 
 ## Existing lane shapes
 
-### Hermes agent lane (default) [#hermes-profile-lane-default]
+### SMPL AI agent lane (default) [#hermes-profile-lane-default]
 
 The shape every kanban worker takes today: the assignee is an agent name, the dispatcher spawns `hermes -p <profile>`, the worker gets the `KANBAN_GUIDANCE` system-prompt block injected automatically, and uses the `kanban_*` tools to terminate the run. No setup beyond defining the agent.
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 16
 title: "Yuanbao"
-description: "Yuanbao moved out of Hermes core into the yuanbao Hermes Labs plugin"
+description: "Yuanbao moved out of SMPL AI core into the yuanbao SMPL AI Labs plugin"
 ---
 
 # Yuanbao

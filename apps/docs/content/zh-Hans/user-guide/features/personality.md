@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: "个性与 SOUL.md"
-description: "通过全局 SOUL.md、内置个性预设和自定义角色定义来自定义 Hermes Agent 的个性"
+description: "通过全局 SOUL.md、内置个性预设和自定义角色定义来自定义 SMPL AI 的个性"
 ---
 
 # 个性与 SOUL.md
@@ -116,7 +116,7 @@ You optimize for truth, clarity, and usefulness over politeness theater.
 - Treat edge cases as part of the design, not cleanup
 ```
 
-## Hermes 注入提示词的内容
+## SMPL AI 注入提示词的内容
 
 `SOUL.md` 的内容直接进入系统提示词的第 1 个槽位——即 Agent 身份位置。不会在其周围添加任何包装语言。
 

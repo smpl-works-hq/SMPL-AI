@@ -1,7 +1,7 @@
 ---
 sidebar_position: 15
 title: "WeCom 回调（自建应用）"
-description: "WeCom 回调模式已从 Hermes 核心移出，改为 wecom Hermes Labs 插件"
+description: "WeCom 回调模式已从 SMPL AI 核心移出，改为 wecom SMPL AI Labs 插件"
 ---
 
 # WeCom 回调（自建应用）

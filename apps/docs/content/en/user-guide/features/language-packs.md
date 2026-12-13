@@ -65,7 +65,7 @@ hermes-lang-pl/
 ```yaml
 name: hermes-lang-pl
 version: 1.0.0
-description: Polish language pack for Hermes
+description: Polish language pack for SMPL AI
 provides_locales:
   - id: pl            # lowercase BCP-47-style tag: pl, pt-br, zh-hant
     endonym: Polski   # shown in language switchers

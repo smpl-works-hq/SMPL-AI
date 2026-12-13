@@ -49,6 +49,9 @@ export type PrestageState = 'idle' | 'staging' | 'ready' | 'failed'
 
 /** The status shape main.ts already sends over `hermes:updates:check`. */
 export interface UpdaterStatusWire {
+  smplState?: 'current' | 'ready' | 'preparing' | 'blocked'
+  smplEngine?: string
+  smplLatestEngine?: string
   supported: boolean
   mechanism?: UpdaterMechanism
   updateAvailable?: boolean

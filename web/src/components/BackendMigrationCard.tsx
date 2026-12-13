@@ -193,7 +193,7 @@ export function BackendMigrationCard({ initial }: { initial?: BackendMigrationPl
         <div className="flex items-start gap-2">
           <ArrowRightLeft className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="flex flex-col gap-1">
-            <span className="font-medium">Move to a single Hermes</span>
+            <span className="font-medium">Move to a single SMPL AI</span>
             {p && foundBackend(p) && <span>{findingSentence(p)}</span>}
           </div>
         </div>
@@ -213,7 +213,7 @@ export function BackendMigrationCard({ initial }: { initial?: BackendMigrationPl
         open={confirm !== null}
         onCancel={() => setConfirm(null)}
         onConfirm={() => void move(confirm?.force ?? false)}
-        title="Move to a single Hermes?"
+        title="Move to a single SMPL AI?"
         description={confirmText(p, confirm?.force ?? false, profile, commands)}
         confirmLabel="Move now"
       />
@@ -249,9 +249,9 @@ function confirmText(
     ? p.old_address && p.old_address === p.new_address
       ? `Afterwards the web app stays on ${address} and this dashboard's pages are not served there.`
       : "Afterwards this address stops answering and the web app stays where it is; this dashboard's pages are not part of the web app."
-    : `Afterwards ${address} serves the Hermes web app instead of this dashboard, and this dashboard's pages are not part of it.`;
+    : `Afterwards ${address} serves the SMPL AI web app instead of this dashboard, and this dashboard's pages are not part of it.`;
   return (
-    `This page stops working while Hermes takes over ${address}. ${after} ` +
+    `This page stops working while SMPL AI takes over ${address}. ${after} ` +
     wayIn(p, webappCommand(profile, commands)) + forced + stops +
     " If anything goes wrong during the move, everything is put back." +
     ` To undo a finished move, run ${migrateCommand(profile, "--restore", commands)} on this computer.`
@@ -401,7 +401,7 @@ function Progress({ view, plan, profile, commands, onCheckAgain, onTryAgain }: {
     case "done":
       return (
         <div className="text-success" data-slot="backend-migration-done">
-          Done. Hermes now answers {view.address ? `at ${view.address}` : "at the same address"} with the Hermes web
+          Done. SMPL AI now answers {view.address ? `at ${view.address}` : "at the same address"} with the SMPL AI web
           app, not this dashboard. {wayIn(plan, webapp)} To undo it, run{" "}
           <Cmd>{migrateCommand(profile, "--restore", commands)}</Cmd> on this computer.
         </div>
@@ -455,7 +455,7 @@ function SignInAgain({ plan, webapp }: { plan: BackendMigrationPlan | null | und
         </span>
       ) : access === "stays" ? (
         <span>
-          This address restarted, so this page's access ended. If the move worked, the Hermes web app opens at its
+          This address restarted, so this page's access ended. If the move worked, the SMPL AI web app opens at its
           address the way it does today. Reload to see how the move ended.
         </span>
       ) : (

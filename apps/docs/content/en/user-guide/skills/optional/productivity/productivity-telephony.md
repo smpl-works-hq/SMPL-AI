@@ -70,7 +70,7 @@ It does **not** turn Hermes into a real-time inbound phone gateway. Inbound SMS 
 
 Use this logic instead of hardcoded provider routing:
 
-### 1) "I want Hermes to own a real phone number"
+### 1) "I want SMPL AI to own a real phone number"
 Use **Twilio**.
 
 Why:

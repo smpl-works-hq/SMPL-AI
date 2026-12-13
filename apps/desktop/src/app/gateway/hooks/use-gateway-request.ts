@@ -53,7 +53,7 @@ async function recoverUnregisteredPrimaryGateway(existing: HermesGateway): Promi
     const conn = await withTimeout(
       desktop.getConnection(),
       RECONNECT_ATTEMPT_TIMEOUT_MS,
-      'Timed out reconnecting to Hermes backend'
+      'Timed out reconnecting to SMPL AI backend'
     )
 
     if (!ownsForeground()) {

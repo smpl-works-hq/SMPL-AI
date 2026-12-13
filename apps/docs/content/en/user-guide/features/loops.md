@@ -1,7 +1,7 @@
 ---
 sidebar_position: 17
 title: "Recurring Loops"
-description: "Re-run a prompt on a recurring interval inside your session — Hermes' take on Claude Code's /loop."
+description: "Re-run a prompt on a recurring interval inside your session — SMPL AI' take on Claude Code's /loop."
 ---
 
 # Recurring Loops (`/loop`)

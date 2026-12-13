@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: "皮肤与主题"
-description: "使用内置和用户自定义皮肤定制 Hermes CLI 的外观"
+description: "使用内置和用户自定义皮肤定制 SMPL AI CLI 的外观"
 ---
 
 # 皮肤与主题
@@ -212,7 +212,7 @@ branding:
 tool_prefix: "▏"
 ```
 
-## Hermes Mod — 可视化皮肤编辑器
+## SMPL AI Mod — 可视化皮肤编辑器
 
 [Hermes Mod](https://github.com/cocktailpeanut/hermes-mod) 是一个社区构建的 Web UI，用于可视化创建和管理皮肤。无需手写 YAML，提供带实时预览的点击式编辑器。
 

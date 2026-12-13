@@ -561,7 +561,7 @@ export function useGatewayBoot({
         let conn = await withTimeout(
           fetchPrimaryConnection(),
           budget(),
-          'Timed out reconnecting to Hermes backend'
+          'Timed out reconnecting to SMPL AI backend'
         )
 
         // A boot/connection apply that recorded a newer primary route during
@@ -995,7 +995,7 @@ export function useGatewayBoot({
         const conn = await withTimeout(
           getWindowBackend(),
           BACKEND_BOOT_WAIT_TIMEOUT_MS,
-          'Timed out reconnecting to Hermes backend'
+          'Timed out reconnecting to SMPL AI backend'
         )
 
         if (!ownsSwitch()) {
@@ -1682,7 +1682,7 @@ export function useGatewayBoot({
         const conn = await withPausableTimeout(
           first.dial,
           first.budgetMs,
-          'Timed out connecting to Hermes backend',
+          'Timed out connecting to SMPL AI backend',
           onChange => $desktopBoot.subscribe(onChange),
           () => $desktopBoot.get().phase === 'backend.default-plugins',
           undefined,

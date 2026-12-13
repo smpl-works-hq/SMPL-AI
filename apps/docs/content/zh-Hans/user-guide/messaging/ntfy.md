@@ -12,7 +12,7 @@ ntfy 是 Hermes 的轻量级推送渠道的理想选择：通过 [ntfy 移动应
 
 仅此而已。无需 SDK、无需守护进程、无需 Node.js。适配器使用 `httpx`，该库已是 Hermes 的依赖项。
 
-## 配置 Hermes
+## 配置 SMPL AI
 
 ### 通过设置向导
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: "Persistent Memory"
-description: "How Hermes Agent remembers across sessions — MEMORY.md, USER.md, and session search"
+description: "How SMPL AI remembers across sessions — MEMORY.md, USER.md, and session search"
 ---
 
 # Persistent Memory

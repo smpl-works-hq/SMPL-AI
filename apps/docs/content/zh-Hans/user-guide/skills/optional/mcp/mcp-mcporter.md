@@ -86,7 +86,7 @@ mcporter call --stdio "bun run ./server.ts" scrape url=https://example.com
 # JSON 载荷
 mcporter call <server.tool> --args '{"limit": 5}'
 
-# 机器可读输出（推荐用于 Hermes）
+# 机器可读输出（推荐用于 SMPL AI）
 mcporter call <server.tool> key=value --output json
 ```
 

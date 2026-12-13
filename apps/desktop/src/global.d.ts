@@ -1084,6 +1084,9 @@ export interface DesktopUpdateStatusPatch {
 }
 
 export interface DesktopUpdateStatus {
+  smplState?: 'current' | 'ready' | 'preparing' | 'blocked'
+  smplEngine?: string
+  smplLatestEngine?: string
   supported: boolean
   retirement?: {
     state: 'discontinued'
