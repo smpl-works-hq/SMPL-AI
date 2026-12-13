@@ -72,12 +72,22 @@ def _session_owner(rid, owner):
     return session, None
 
 
-def _account_gate_closed(rid):
+def _account_gate_closed(rid, *, public_read=False):
     from tools.connectors import connectors_available
+    from tools.connectors.gateway.config import load_config
+    from tools.managed_tool_gateway import peek_nous_access_token
     from tui_gateway.contracts.connectors import ConnectorErrorReason
 
-    if connectors_available():
-        return None
+    if load_config().enabled:
+        # Browsing the public directory must not depend on creating a guest account.
+        has_token = bool(peek_nous_access_token())
+        if (public_read and not has_token) or connectors_available():
+            return None
+        if not has_token:
+            return _connector_rpc_error(
+                rid, 4032, ConnectorErrorReason.needs_nous_auth,
+                "Sign in to use hosted connectors.",
+            )
     return _connector_rpc_error(rid, 4031, ConnectorErrorReason.connectors_unavailable, "Connectors are not available.")
 
 
@@ -243,7 +253,7 @@ def _connector_rpc(rid, params, action):
         return error
     if request.owner.type == "account":
         with _account_scope(request):
-            if closed := _account_gate_closed(rid):
+            if closed := _account_gate_closed(rid, public_read=action == "status"):
                 return _ok(rid, {"available": False, "connectors": []}) if action == "status" else closed
             if _ACCOUNT_CREATES_GUEST[action] and (setup_error := _account_identity_error(rid)):
                 return setup_error

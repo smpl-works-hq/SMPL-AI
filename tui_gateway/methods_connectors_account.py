@@ -15,7 +15,7 @@ _profile_scoped = _registry.profile_scoped
 
 
 def _account_method(params_model=None, *, creates_guest, invalid="", invalid_reason=ConnectorErrorReason.invalid_params,
-                    unavailable, unavailable_message):
+                    unavailable, unavailable_message, public_read=False):
     """``creates_guest``: whether this entry point may create the guest identity when the user has
     none. The page's reads never do; they answer from what a caller without a token can see."""
     def decorate(fn):
@@ -24,7 +24,7 @@ def _account_method(params_model=None, *, creates_guest, invalid="", invalid_rea
             from tools.connectors.gateway.errors import GatewayAuthError
 
             with _desktop_page_vars():
-                if gate_error := _account_gate_closed(rid):
+                if gate_error := _account_gate_closed(rid, public_read=public_read):
                     return gate_error
                 try:
                     request = params if params_model is None else params_model.model_validate(params)
@@ -77,6 +77,7 @@ def _(rid, request):
 @_profile_scoped
 @_account_method(
     creates_guest=False,
+    public_read=True,
     unavailable=ConnectorErrorReason.catalog_unavailable,
     unavailable_message="Connector catalog is unavailable.",
 )
@@ -95,6 +96,7 @@ def _(rid, _params):
 @_account_method(
     ConnectorAccountsParams,
     creates_guest=False,
+    public_read=True,
     invalid="connector must be a slug.",
     unavailable=ConnectorErrorReason.accounts_unavailable,
     unavailable_message="Connector accounts are unavailable.",
