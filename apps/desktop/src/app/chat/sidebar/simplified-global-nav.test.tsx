@@ -22,7 +22,7 @@ import {
 } from '@/store/global-nav'
 import { $inboxAvailable, $inboxUnreadCount } from '@/store/inbox'
 import { $sidebarOpen, setSidebarOpen } from '@/store/layout'
-import { $selectedStoredSessionId } from '@/store/session'
+import { $selectedStoredSessionId, $sessions } from '@/store/session'
 import {
   $updateApply,
   $updateOverlayOpen,
@@ -36,6 +36,9 @@ import { $widthClass } from '../../redesign/breakpoints'
 import { sessionRoute } from '../../routes'
 import { $routineSelection, selectRoutine } from '../../routines/routines-store'
 
+import { makeSessionInfo } from '@/test/session-info'
+
+import { GlobalNavChats } from './global-nav-chats'
 import { SimplifiedGlobalNav } from './simplified-global-nav'
 const CONNECTIONS = connectionsCopy('en').page.title
 
@@ -77,6 +80,42 @@ function mount(route = '/', page?: ReactNode) {
 
   return navigate
 }
+
+it('lists chats below Inbox and opens the stored conversation with its owner', () => {
+  const local = makeSessionInfo({ id: 'one', title: 'Local chat', profile: 'default' })
+  const other = makeSessionInfo({ id: 'one', title: 'Remote chat', profile: 'research', connection_id: 'lab' })
+  const resume = vi.fn()
+  const newChat = vi.fn()
+  const previous = $sessions.get()
+  try {
+    $inboxAvailable.set(true)
+    $sessions.set([local, other, makeSessionInfo({ id: 'old', title: 'Archived', archived: true })])
+    render(
+      <MemoryRouter>
+        <RootTooltipProvider>
+          <SimplifiedGlobalNav
+            chats={<GlobalNavChats onNewChat={newChat} onResumeSession={resume} />}
+            onNavigate={vi.fn()}
+          />
+        </RootTooltipProvider>
+      </MemoryRouter>
+    )
+    const region = screen.getByRole('region', { name: en.simplifiedAgents.chats })
+    const inbox = screen.getByRole('button', { name: en.sidebar.nav.inbox })
+    expect(inbox.compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(region).queryByText('Archived')).toBeNull()
+    fireEvent.click(within(region).getByRole('button', { name: 'Remote chat' }))
+    expect(resume).toHaveBeenCalledWith('one', other)
+    fireEvent.click(within(region).getByRole('button', { name: en.sidebar.nav['new-session'] }))
+    expect(newChat).toHaveBeenCalledOnce()
+    act(() => $globalNavCollapsed.set(true))
+    expect(screen.queryByRole('region', { name: en.simplifiedAgents.chats })).toBeNull()
+    act(() => { $globalNavCollapsed.set(false); $inboxAvailable.set(false) })
+    expect(screen.getByRole('button', { name: 'Local chat' })).toBeTruthy()
+  } finally {
+    $sessions.set(previous)
+  }
+})
 
 it.each([
   [en.profiles.title, '/profiles'],
@@ -233,11 +272,11 @@ it('settles a released drag on its target width in the same frame', () => {
   const nav = screen.getByRole('navigation')
 
   startDrag(200)
-  moveTo(280)
-  expect(Number.parseFloat(nav.style.width)).toBe(250)
+  moveTo(400)
+  expect(Number.parseFloat(nav.style.width)).toBe(370)
   fireEvent.pointerUp(window)
 
-  expect(nav.style.width).toBe('240px')
+  expect(nav.style.width).toBe('360px')
   expect($globalNavDragWidth.get()).toBeNull()
 })
 
@@ -522,11 +561,11 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     expect(icon.querySelector('[data-slot="rail-alert"]')).toBe(dot)
   })
 
-  it('caps the expanded width at 240px and rubber-bands over-drag to at most 16px', () => {
-    expect(GLOBAL_NAV_MAX_WIDTH).toBe(240)
-    expect(globalNavRubberWidth(280)).toBeGreaterThan(240)
-    expect(globalNavRubberWidth(280)).toBeLessThan(240 + 16)
-    expect(globalNavRubberWidth(10_000)).toBeLessThanOrEqual(256)
+  it('caps the expanded width at 360px and rubber-bands over-drag to at most 16px', () => {
+    expect(GLOBAL_NAV_MAX_WIDTH).toBe(360)
+    expect(globalNavRubberWidth(400)).toBeGreaterThan(360)
+    expect(globalNavRubberWidth(400)).toBeLessThan(360 + 16)
+    expect(globalNavRubberWidth(10_000)).toBeLessThanOrEqual(376)
 
     document.documentElement.setAttribute('data-renderer-animations-paused', 'true')
     mount('/')
@@ -534,29 +573,29 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     moveTo(1200)
     const nav = screen.getByRole('navigation')
     const dragged = Number.parseFloat(nav.style.width)
-    expect(dragged).toBeGreaterThan(240)
-    expect(dragged).toBeLessThanOrEqual(256)
+    expect(dragged).toBeGreaterThan(360)
+    expect(dragged).toBeLessThanOrEqual(376)
     fireEvent.pointerUp(window)
-    expect(nav.style.width).toBe('240px')
+    expect(nav.style.width).toBe('360px')
   })
 
-  it('applies the rubber band once: 280px paints 250px and an endless over-drag asymptotes at 256px', () => {
+  it('applies the rubber band once: 400px paints 370px and an endless over-drag asymptotes at 376px', () => {
     document.documentElement.setAttribute('data-renderer-animations-paused', 'true')
     mount('/')
     const nav = screen.getByRole('navigation')
 
     startDrag(200)
-    moveTo(280)
-    expect(Number.parseFloat(nav.style.width)).toBe(250)
-    expect($globalNavDragWidth.get()).toBeGreaterThan(240)
-    expect($globalNavDragWidth.get()).toBeLessThan(256)
+    moveTo(400)
+    expect(Number.parseFloat(nav.style.width)).toBe(370)
+    expect($globalNavDragWidth.get()).toBeGreaterThan(360)
+    expect($globalNavDragWidth.get()).toBeLessThan(376)
     // Release hands the already rubber-banded width to the snap: no second fold on the way out.
     fireEvent.pointerUp(window)
-    expect(nav.style.width).toBe('240px')
+    expect(nav.style.width).toBe('360px')
 
     startDrag(200)
     moveTo(10_000)
-    expect(Number.parseFloat(nav.style.width)).toBe(256)
+    expect(Number.parseFloat(nav.style.width)).toBe(376)
     fireEvent.pointerUp(window)
   })
 
@@ -704,7 +743,7 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     fireEvent.focus(handle)
     expect(handle.getAttribute('aria-valuetext')).toBe('Expanded, 200 pixels wide')
     expect(handle.getAttribute('aria-valuemin')).toBe('80')
-    expect(handle.getAttribute('aria-valuemax')).toBe('240')
+    expect(handle.getAttribute('aria-valuemax')).toBe('360')
     expect(handle.getAttribute('aria-controls')).toBe(nav.id)
     expect(handle.getAttribute('aria-orientation')).toBe('vertical')
 
@@ -754,7 +793,7 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     expect(screen.queryByRole('tooltip')).toBeNull()
   })
 
-  it('clamps any persisted wider width to the 240px maximum', () => {
+  it('clamps any persisted wider width to the 360px maximum', () => {
     setGlobalNavWidth(GLOBAL_NAV_MAX_WIDTH + 80)
     expect($globalNavWidth.get()).toBe(GLOBAL_NAV_MAX_WIDTH)
     expect(clampGlobalNavWidth(GLOBAL_NAV_MAX_WIDTH + 80)).toBe(GLOBAL_NAV_MAX_WIDTH)
@@ -808,7 +847,7 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     rectSpy.mockRestore()
   })
 
-  it('scales the tracked drag pill Y by the browser UI zoom factor', () => {
+  it('scales both the dragged width and the drag pill position at browser UI zoom', () => {
     window.document.documentElement.setAttribute('data-renderer-animations-paused', 'true')
     window.document.documentElement.style.setProperty('--browser-ui-scale', '1.25')
     try {
@@ -832,6 +871,8 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
       fireEvent.pointerMove(window, { buttons: 1, clientX: 140, clientY: 350 })
       expect(nav.style.getPropertyValue('--nav-drag-pill-y')).toBe('240px')
 
+      expect(nav.style.width).toBe('112px') // 200 + (140 - 250) / 1.25
+
       // Bottom clamp is 600 - 24 = 576px in local CSS px.
       fireEvent.pointerMove(window, { buttons: 1, clientX: 140, clientY: 950 })
       expect(nav.style.getPropertyValue('--nav-drag-pill-y')).toBe('576px')
@@ -841,6 +882,16 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     } finally {
       window.document.documentElement.style.removeProperty('--browser-ui-scale')
     }
+  })
+
+  it('restores the original width on a cancelled drag', () => {
+    mount('/')
+    const nav = screen.getByRole('navigation')
+    startDrag(200)
+    moveTo(300)
+    fireEvent.pointerCancel(window)
+    expect(nav.style.width).toBe('200px')
+    expect($globalNavCollapsed.get()).toBe(false)
   })
 
   it.each([

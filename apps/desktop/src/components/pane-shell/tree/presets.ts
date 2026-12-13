@@ -10,6 +10,7 @@
 
 import { registry } from '@/contrib/registry'
 import { readJson, writeJson, writeKey } from '@/lib/storage'
+import { $globalNavCollapsed, setGlobalNavCollapsed } from '@/store/global-nav'
 import { asLayoutIntent, type Tiered } from '@/store/interface-mode'
 import { $paneStates } from '@/store/panes'
 
@@ -20,6 +21,7 @@ import {
   $dismissedPanes,
   $hiddenTreePanes,
   $layoutTree,
+  $sidebarChats,
   $userPlacedPanes,
   applyTree,
   markActivePreset,
@@ -41,11 +43,13 @@ export interface LayoutPresetSpec extends Tiered {
   listed?: false
   order: number
   resting?: readonly string[]
+  sidebarChats?: boolean
   title: string
   tree: LayoutNode
 }
 
-const specs = new Map<string, Pick<LayoutPresetSpec, 'resting' | 'tier'>>()
+type PresetOptions = Pick<LayoutPresetSpec, 'resting' | 'sidebarChats' | 'tier'>
+const specs = new Map<string, PresetOptions>()
 
 export function registerBundledPresets(bundled: readonly LayoutPresetSpec[]) {
   for (const spec of bundled) {
@@ -64,12 +68,14 @@ export function registerBundledPresets(bundled: readonly LayoutPresetSpec[]) {
   )
 }
 
-function rememberSpec(id: string, { resting, tier }: Pick<LayoutPresetSpec, 'resting' | 'tier'>) {
-  specs.set(id, { resting, tier })
+function rememberSpec(id: string, { resting, sidebarChats, tier }: PresetOptions) {
+  specs.set(id, { resting, sidebarChats, tier })
 }
 
 /** User decks have no tier, so every shelf carries them. */
 export const layoutPresetTier = (id: string) => specs.get(id)?.tier
+
+export const layoutPresetHasSidebarChats = (id: string) => specs.get(id)?.sidebarChats === true
 
 const NO_RESTING: ReadonlySet<string> = new Set()
 
@@ -87,6 +93,7 @@ writeKey('hermes.desktop.layoutPresets.v1', null)
 interface StoredPreset {
   name: string
   resting?: string[]
+  sidebarChats?: boolean
   tree: LayoutNode
 }
 
@@ -120,7 +127,7 @@ function loadUserPresets(): Record<string, StoredPreset> {
       healed = true
     }
 
-    out[id] = { name: preset.name, resting, tree }
+    out[id] = { name: preset.name, resting, tree, ...(preset.sidebarChats === true && { sidebarChats: true }) }
     rememberSpec(id, out[id])
   }
 
@@ -179,7 +186,12 @@ export function saveLayoutPresetTree(name: string, tree: LayoutNode, resting: re
       .replace(/^-+|-+$/g, '') || Date.now().toString(36)
   }`
 
-  userPresets[id] = { name: trimmed, tree: geometry, resting: stripPresetResting(resting, geometry) }
+  userPresets[id] = {
+    name: trimmed,
+    tree: geometry,
+    resting: stripPresetResting(resting, geometry),
+    ...($sidebarChats.get() && { sidebarChats: true })
+  }
   persistUserPresets(userPresets)
   rememberSpec(id, userPresets[id])
   registerUserPreset(id, userPresets[id])
@@ -233,6 +245,11 @@ export function applyLayoutPreset(id: string, tree: LayoutNode) {
     return
   }
 
+  const sidebarChats = layoutPresetHasSidebarChats(id)
+  $sidebarChats.set(sidebarChats)
+  if (sidebarChats) {
+    setGlobalNavCollapsed(false)
+  }
   asLayoutIntent(() => applyTree(geometry, id, specs.get(id)?.resting))
 }
 
@@ -246,6 +263,8 @@ export interface PreviewUndo {
 export function snapshotChatLayout(): PreviewUndo {
   const snapshot = {
     id: $activePresetId.get(),
+    sidebarChats: $sidebarChats.get(),
+    navCollapsed: $globalNavCollapsed.get(),
     panes: $paneStates.get(),
     placed: $userPlacedPanes.get(),
     tree: $layoutTree.get()
@@ -256,6 +275,8 @@ export function snapshotChatLayout(): PreviewUndo {
       $layoutTree.set(snapshot.tree)
       $paneStates.set(snapshot.panes)
       $userPlacedPanes.set(snapshot.placed)
+      $sidebarChats.set(snapshot.sidebarChats)
+      setGlobalNavCollapsed(snapshot.navCollapsed)
       markActivePreset(snapshot.id)
       persistTree()
     }

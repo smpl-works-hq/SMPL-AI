@@ -1,6 +1,7 @@
 import { useStore } from '@nanostores/react'
 import {
   type CSSProperties,
+  Fragment,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
@@ -75,12 +76,16 @@ import { selectRoutine } from '../../routines/routines-store'
 import { $openSheet } from '../../shell/shell-sheet'
 import type { SidebarNavItem } from '../../types'
 
+import type { NewSessionSplitHandler } from '../new-session-drag'
+import { GlobalNavAgents } from './global-nav-agents'
 import { INBOX_NAV_ITEM, inboxNavShown } from './inbox-nav-badge'
 import { useIaNavigationMetrics } from './use-ia-navigation-metrics'
 import { useSimplifiedPluginPages } from './use-simplified-plugin-pages'
 
 interface SimplifiedGlobalNavProps {
   onNavigate: (item: SidebarNavItem) => void
+  onNewSessionSplit?: NewSessionSplitHandler
+  chats?: ReactNode
   footer?: ReactNode
 }
 
@@ -597,7 +602,7 @@ function useGlobalNavResize() {
 
       updateDragPillY(moveEvent.clientY)
 
-      const rawDelta = moveEvent.clientX - drag.startX
+      const rawDelta = (moveEvent.clientX - drag.startX) / scale
       const delta = isRtl ? -rawDelta : rawDelta
 
       if (Math.abs(delta) > 3) {
@@ -626,13 +631,19 @@ function useGlobalNavResize() {
       setDragging(false)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', finish)
-      window.removeEventListener('pointercancel', finish)
-      window.removeEventListener('blur', finish)
-      handle.removeEventListener('lostpointercapture', finish)
+      window.removeEventListener('pointercancel', cancel)
+      window.removeEventListener('blur', cancel)
+      handle.removeEventListener('lostpointercapture', cancel)
 
       if (handle.hasPointerCapture?.(pointerId)) {
         handle.releasePointerCapture(pointerId)
       }
+    }
+
+    const cancel = () => {
+      detach()
+      $globalNavDragWidth.set(null)
+      closeResizeTip()
     }
 
     const finish = () => {
@@ -677,12 +688,12 @@ function useGlobalNavResize() {
       }
     }
 
-    cleanupDragRef.current = detach
+    cleanupDragRef.current = cancel
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerup', finish)
-    window.addEventListener('pointercancel', finish)
-    window.addEventListener('blur', finish)
-    handle.addEventListener('lostpointercapture', finish)
+    window.addEventListener('pointercancel', cancel)
+    window.addEventListener('blur', cancel)
+    handle.addEventListener('lostpointercapture', cancel)
   }
 
   const onResizeKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -782,9 +793,9 @@ function useGlobalNavResize() {
 }
 
 /** The redesign's global nav sidebar (HADESK-265 / Figma 2660:22050, HADESK-326): a 200px default
- *  labelled sidebar that resizes 200–240px and collapses to an 80px icon strip, one row tree at
+ *  labelled sidebar that resizes 200–360px and collapses to an 80px icon strip, one row tree at
  *  every width so the glyphs and their labels interpolate instead of swapping. */
-export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavProps) {
+export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, chats, footer }: SimplifiedGlobalNavProps) {
   const { t } = useI18n()
   const { pathname, search } = useLocation()
   const focusedSessionIsTile = useStore($focusedSessionIsTile)
@@ -1006,23 +1017,37 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
           </Button>
         </Tip>
       </div>
-      <div
-        className={cn(
-          'portal-rail-group',
-          pluginItems.length > 0 ? 'shrink-0' : 'min-h-0 flex-1 overflow-y-auto'
+      <div className="smpl-nav-scroll">
+        <div className="portal-rail-group" data-slot="rail-core">
+          {primaryItems.map(item => (
+            <Fragment key={item.id}>
+              {item.area === 'profiles' && onNewSessionSplit ? (
+                <GlobalNavAgents
+                  active={item.active}
+                  onManage={() => onNavigate(item)}
+                  onPick={() => {
+                    // An overlay covers every tab. Return to the main chat route before focusing the agent tab.
+                    if (isOverlayView(routeView)) onNavigate(coreItem(anchored[0]))
+                  }}
+                  onSplit={onNewSessionSplit}
+                >
+                  <item.icon />
+                </GlobalNavAgents>
+              ) : renderRailItem(item)}
+              {item.area === 'inbox' && progress === 1 && chats}
+            </Fragment>
+          ))}
+          {!primaryItems.some(item => item.area === 'inbox') && progress === 1 && chats}
+        </div>
+        {pluginItems.length > 0 && (
+          <>
+            <div className="portal-rail-divider" data-slot="rail-divider" role="separator" />
+            <div className="portal-rail-group" data-slot="rail-plugins">
+              {pluginItems.map(renderRailItem)}
+            </div>
+          </>
         )}
-        data-slot="rail-core"
-      >
-        {primaryItems.map(renderRailItem)}
       </div>
-      {pluginItems.length > 0 && (
-        <>
-          <div className="portal-rail-divider" data-slot="rail-divider" role="separator" />
-          <div className="portal-rail-group portal-rail-plugins scroll-fade-y" data-slot="rail-plugins">
-            {pluginItems.map(renderRailItem)}
-          </div>
-        </>
-      )}
       <div className="portal-rail-group portal-rail-foot">
         {footer}
         <PortalUpdateRow />

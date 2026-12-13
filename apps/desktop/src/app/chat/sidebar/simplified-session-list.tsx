@@ -1026,7 +1026,7 @@ const decodeOwnerPart = (part: string) => (part === UNSET ? undefined : part ===
 /** Stands for "a chat outside this list is focused": no row's id, and not the draft's null. */
 export const FOCUSED_ELSEWHERE = '\u0000focused-elsewhere'
 
-function useFocusedOwner(activeSessionId: string | null) {
+export function useFocusedOwner(activeSessionId: string | null) {
   // Read as one key: these stores move on every chat switch, but a list re-renders only when the
   // owner its rows are matched against does.
   const ownerKey = useStoresSelector(

@@ -177,3 +177,30 @@
   outline: 2px solid var(--theme-primary);
   outline-offset: 2px;
 }
+
+/* Keep the titlebar controls at their original hit size. Open panels are marked in accent ink. */
+:root[data-smpl-citebetter][data-shell='portal']
+  :is(.portal-chat-bar-tools, .portal-simple-panel-toggle-wrap)
+  button:is(.portal-chrome-button, .portal-simple-panel-toggle) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+:root[data-smpl-citebetter][data-shell='portal']
+  :is(.portal-chat-bar-tools, .portal-simple-panel-toggle-wrap)
+  button:is(.portal-chrome-button, .portal-simple-panel-toggle):is(:hover, [aria-expanded='true'], [data-active='true'], [aria-pressed='true']) {
+  color: var(--theme-primary);
+}
+
+:root[data-smpl-citebetter][data-shell='portal']
+  :is(.portal-chat-bar-tools, .portal-simple-panel-toggle-wrap)
+  button:is(.portal-chrome-button, .portal-simple-panel-toggle) > svg {
+  transform: scale(0.9);
+}
+
+:root[data-smpl-citebetter][data-shell='portal']
+  :is(.portal-chat-bar-tools, .portal-simple-panel-toggle-wrap) button:focus-visible {
+  outline: 2px solid var(--dt-ring);
+  outline-offset: 2px;
+}

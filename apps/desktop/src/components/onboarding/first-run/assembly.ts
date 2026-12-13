@@ -8,6 +8,7 @@ import { applyLayoutPreset } from '@/components/pane-shell/tree/presets'
 import {
   $activePresetId,
   $layoutTree,
+  $sidebarChats,
   $userPlacedPanes,
   adoptContributedPanes,
   dismissTreePane,
@@ -37,6 +38,7 @@ export const $chatLayoutPicked = atom(false)
 
 let previousLayout: {
   id: string
+  sidebarChats: boolean
   tree: LayoutNode | null
   panes: Record<string, PaneStateSnapshot>
   placed: ReadonlySet<string>
@@ -61,6 +63,7 @@ function startChatOnboardingSolo(): void {
 
   previousLayout = {
     id: $activePresetId.get(),
+    sidebarChats: $sidebarChats.get(),
     tree: $layoutTree.get(),
     panes: $paneStates.get(),
     placed: $userPlacedPanes.get()
@@ -103,6 +106,7 @@ function restorePreviousLayout() {
       $layoutTree.set(tree)
       $paneStates.set(previous.panes)
       $userPlacedPanes.set(previous.placed)
+      $sidebarChats.set(previous.sidebarChats)
       markActivePreset(previous.tree ? previous.id : 'default')
       persistTree()
     }

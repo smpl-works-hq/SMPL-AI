@@ -1,7 +1,6 @@
 import './agent-settings.css'
 
 import { useStore } from '@nanostores/react'
-import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
@@ -19,16 +18,11 @@ import type { RosterRow } from '@/plugins/hermes-bots/types'
 import { createBotSection, moveBotsToSection } from '@/plugins/hermes-bots/user-sections'
 import { SectionNameDialog } from '@/plugins/hermes-bots/user-sections-ui'
 import { $sidebarAgentExpanded } from '@/store/agent-sidebar-preferences'
-import { $connectionsRegistry } from '@/store/connection-registry-state'
-import { $defaultProfileRoute } from '@/store/default-profile'
-import { refreshFleetRoster } from '@/store/fleet-roster'
-import { $profiles, refreshProfiles } from '@/store/profile'
 
 import { agentRosterRow, type AgentSectionBlock, useAgentSections } from '../chat/sidebar/agent-sections'
 import { AgentSectionSubmenu, CONTEXT_AGENT_MENU_KIT } from '../chat/sidebar/portal/portal-bot-agent-items'
 import { useBotModeLoaded } from '../chat/sidebar/simplified-bot-chat-row'
-import { useFleetRoster } from '../chat/sidebar/use-fleet-roster'
-import { type SimplifiedAgent, useSimplifiedAgents, useSimplifiedOwner } from '../chat/sidebar/use-simplified-agents'
+import { type SimplifiedAgent, useSimplifiedOwner } from '../chat/sidebar/use-simplified-agents'
 import { usePageFrameCopy } from '../overlays/page-frame-copy'
 import { AgentsFrameFallback } from '../overlays/page-frame-fallback'
 import { PageSidebarCaption, PageSidebarList, PageSidebarPanel, PageSidebarRow } from '../overlays/page-sidebar'
@@ -38,56 +32,15 @@ import { PageHeader } from '../redesign/page-header'
 import { PageCard, PageSection, PageSectionHeader } from '../redesign/page-section'
 import { SETTINGS_ROUTE } from '../routes'
 
-import { isDefaultAgent } from './default-agent'
 import { useAgentDirectoryCopy } from './directory-copy'
-import { agentMachine } from './landing'
 import { NewAgentButton } from './new-agent-button'
+import { useAgentRoster } from './use-agent-roster'
+
 /** A short roster is scanned, not searched; the field appears once the list outgrows a glance. */
 const SEARCH_FROM = 9
 /** A card dragged toward a section carries its agent id under a type only this page's sections take,
  *  so dropping it on the composer or a tab never pastes the id. */
 const AGENT_CARD_DRAG_MIME = 'application/x-hermes-agent-directory-card'
-
-/** Every gateway lists at least its default agent, so an empty roster is loading until this window's
- *  agent list and the roster have both been read again; still empty after that, the reads failed. */
-function useEmptyRosterLoad(empty: boolean) {
-  const load = useQuery({
-    queryKey: ['agent-roster', 'empty-load'],
-    queryFn: async () => {
-      await Promise.all([refreshProfiles(), refreshFleetRoster({ force: true })])
-
-      return true
-    },
-    enabled: empty,
-    retry: false,
-    staleTime: 0
-  })
-
-  return {
-    failed: empty && !load.isFetching && (load.isError || load.isSuccess) ? { error: load.error } : null,
-    retry: () => void load.refetch()
-  }
-}
-
-/** The roster every Agents surface lists, with which row is the default agent. */
-function useAgentRoster() {
-  const profiles = useStore($profiles)
-  const defaultRoute = useStore($defaultProfileRoute)
-  const registry = useStore($connectionsRegistry)
-  useFleetRoster(true)
-  const { agents, owner } = useSimplifiedAgents([])
-  const fallbackMachine = registry?.primary ?? owner
-
-  const fallbackProfile =
-    agentMachine(fallbackMachine) === agentMachine(owner) ? profiles.find(item => item.is_default)?.name : 'default'
-
-  const load = useEmptyRosterLoad(agents.length === 0)
-
-  const isDefault = (agent: SimplifiedAgent) =>
-    isDefaultAgent(agent, defaultRoute, { connectionId: fallbackMachine, profile: fallbackProfile })
-
-  return { agents, isDefault, ...load }
-}
 
 /** The roster could not be read: say so, with the one way forward. */
 function RosterFailure({ error, onRetry }: { error: unknown; onRetry: () => void }) {

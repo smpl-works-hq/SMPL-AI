@@ -19,17 +19,8 @@ import {
 } from '@/store/layout'
 import { notifyError } from '@/store/notifications'
 import { machineOrderKey } from '@/store/portal-agent-order'
-import { $portalNonExplicitShelfSessions, $portalProjectSessions } from '@/store/portal-projects'
-import {
-  $portalCarriedSessions,
-  $portalNoProjectPreviewSessions,
-  sidebarPortalCarriedRows,
-  sidebarPortalNoProjectPreviewRows,
-  withPortalCarriedMembership
-} from '@/store/portal-projects-carried'
 import { $sessionListProfileScope, messagingTotalsKey, sidebarProfileForScope } from '@/store/profile'
 import {
-  $cronSessions,
   $messagingPlatformTotals,
   $messagingSessions,
   $messagingTruncated,
@@ -38,8 +29,7 @@ import {
   $sessions,
   $sessionsLoadError,
   $sessionsLoading,
-  sessionOwnerRouteFromRow,
-  sessionPinId
+  sessionOwnerRouteFromRow
 } from '@/store/session'
 import { $sessionDotStateById } from '@/store/session-dot-state'
 import { $unconfirmedPinWrites } from '@/store/session-pin-sync'
@@ -55,6 +45,7 @@ import { filterPortalSessions, hasPortalSessionFilter } from './portal/portal-se
 import { openProvisionalChat, useProvisionalChats } from './provisional-chats'
 import { sessionOwnerKey, sessionRowKey, useAmbientOwnerConnectionId } from './simplified-session-identity'
 import { ambiguousSessionIds, onePinnedRowPerChat, simplifiedPins } from './simplified-session-model'
+import { useSidebarSessionCandidates } from './use-sidebar-session-candidates'
 import { useIaSearchMetrics } from './use-ia-search-metrics'
 import { agentKey, sessionAgentKey, type SimplifiedAgent, useSimplifiedAgents, useSimplifiedOwner } from './use-simplified-agents'
 import { useSimplifiedPinWrites } from './use-simplified-pin-writes'
@@ -83,12 +74,7 @@ export function useAgentSidebar(props: ComponentProps<typeof ChatSidebar>) {
   const sessionsLimit = useStore($sessionsLimit)
   const sessionWindows = useStore($sessionWindows)
   const messaging = useStore($messagingSessions)
-  const cron = useStore($cronSessions)
   const removed = useStore($removedSessionIds)
-  const carried = useStore($portalCarriedSessions)
-  const portalProjectSessions = useStore($portalProjectSessions)
-  const portalNonExplicitShelf = useStore($portalNonExplicitShelfSessions)
-  const portalNoProjectPreview = useStore($portalNoProjectPreviewSessions)
   const pinIds = useStore($pinnedSessionIds)
   const unconfirmed = useStore($unconfirmedPinWrites)
   const loading = useStore($sessionsLoading)
@@ -147,74 +133,7 @@ export function useAgentSidebar(props: ComponentProps<typeof ChatSidebar>) {
   const [revealSession, setRevealSession] = useState<{ key: string } | null>(null)
   const [loadingMore, setLoadingMore] = useState(false)
 
-  const allCandidates = useMemo(() => {
-    const keyFor = (row: SessionInfo) => sessionRowKey(row, sessionPinId(row))
-    const carriedRows = sidebarPortalCarriedRows(carried, owner)
-    const liveConnectionIds = connectionsRegistry
-      ? new Set(connectionsRegistry.connections.map(connection => connection.id))
-      : null
-    const shelfRowAllowed = (row: SessionInfo) => {
-      if (!liveConnectionIds) {
-        return true
-      }
-
-      const cid = row.connection_id?.trim()
-
-      return !cid || cid === 'local' || liveConnectionIds.has(cid)
-    }
-    const shelfRows: SessionInfo[] = []
-
-    for (const entry of Object.values(portalProjectSessions)) {
-      if (entry.shelfSessions?.length) {
-        for (const row of entry.shelfSessions) {
-          if (shelfRowAllowed(row)) {
-            shelfRows.push(row)
-          }
-        }
-      }
-    }
-
-    for (const rows of Object.values(portalNonExplicitShelf)) {
-      if (rows.length) {
-        for (const row of rows) {
-          if (shelfRowAllowed(row)) {
-            shelfRows.push(row)
-          }
-        }
-      }
-    }
-
-    const noProjectPreviewRows = sidebarPortalNoProjectPreviewRows(portalNoProjectPreview, owner).filter(
-      shelfRowAllowed
-    )
-
-    // Older chats this window moved or pinned/running/loose-preview rows come first, so a loaded row for the same chat replaces them.
-    const pinned = withPortalCarriedMembership(pinWrites.rows, carriedRows, keyFor)
-
-    return [
-      ...new Map(
-        [...noProjectPreviewRows, ...shelfRows, ...carriedRows, ...pinned, ...cron, ...messaging, ...sessions].map(
-          row => [keyFor(row), row]
-        )
-      ).values()
-    ]
-      .filter(
-        row => !row.hidden && !isDelegatedSubagent(row) && !removed.has(row.id) && !removed.has(sessionRowKey(row))
-      )
-      .sort((a, b) => (b.last_active ?? b.started_at) - (a.last_active ?? a.started_at))
-  }, [
-    carried,
-    connectionsRegistry,
-    portalNoProjectPreview,
-    portalNonExplicitShelf,
-    portalProjectSessions,
-    owner,
-    sessions,
-    messaging,
-    cron,
-    removed,
-    pinWrites.rows
-  ])
+  const allCandidates = useSidebarSessionCandidates(owner, pinWrites.rows)
 
   const all = useMemo(() => allCandidates.filter(row => !row.archived), [allCandidates])
 

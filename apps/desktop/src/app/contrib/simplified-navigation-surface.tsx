@@ -2,7 +2,7 @@ import { useStore } from '@nanostores/react'
 import { type ComponentProps, type CSSProperties, useLayoutEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 
-import { $hiddenStripTabs, $hiddenTreePanes, setTreePaneHidden } from '@/components/pane-shell/tree/store'
+import { $hiddenStripTabs, $hiddenTreePanes, $sidebarChats, setTreePaneHidden } from '@/components/pane-shell/tree/store'
 import { setPaneRouteCollapsed } from '@/components/pane-shell/tree/store-route-collapse'
 import { $focusedSessionIsTile } from '@/store/session-focus'
 import { usePortalShell } from '@/store/shell-variant'
@@ -29,6 +29,7 @@ export function SimplifiedNavigationSurface(props: Props) {
 
 function NavigationWithChatSidebar(props: Props) {
   const { pathname } = useLocation()
+  const sidebarChats = useStore($sidebarChats)
   const focusedChat = useStore($focusedSessionIsTile)
   const hiddenTabs = useStore($hiddenStripTabs)
   const hiddenPanes = useStore($hiddenTreePanes)
@@ -75,7 +76,7 @@ function NavigationWithChatSidebar(props: Props) {
 
   return (
     <div className="flex shrink-0" style={{ '--titlebar-height': `${titlebarHeight}px` } as CSSProperties}>
-      <SimplifiedGlobalNav {...props} />
+      <SimplifiedGlobalNav {...props} chats={sidebarChats ? props.chats : undefined} />
       <ShellSheetController />
     </div>
   )

@@ -100,6 +100,9 @@ export const $activePresetId = modeLayout.atom(
   Codecs.text
 )
 
+// The rail arrangement survives edits that mark the tree as custom.
+export const $sidebarChats = modeLayout.atom(LAYOUT_KEYS.sidebarChats, () => false, Codecs.bool)
+
 export function markActivePreset(id: string) {
   $activePresetId.set(id)
 }
@@ -2196,6 +2199,7 @@ export function persistTree() {
 
 export function resetLayoutTree() {
   persist(null)
+  $sidebarChats.set(false)
   clearAllPaneSizeOverrides()
   // Reset restores EVERYTHING — closed panes included — and hands pane
   // placement back to the app (user-placed pins cleared).

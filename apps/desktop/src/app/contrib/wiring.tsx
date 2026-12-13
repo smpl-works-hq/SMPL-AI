@@ -193,6 +193,7 @@ import { MainWindowOverlays } from './main-window-overlays'
 import { McpInstallDeepLinkDialog } from './mcp-install-deeplink-dialog'
 import { useTitlebarToolContributions } from './panes'
 import { type AmbientGatewayRequest, createSessionRpcDispatcher } from './session-rpc-dispatcher'
+import { GlobalNavChats } from '../chat/sidebar/global-nav-chats'
 import { SimplifiedNavigationSurface } from './simplified-navigation-surface'
 import { ChatRoutesSurface, SidebarSurface, StatusbarSurface, TerminalSurface } from './surfaces'
 import { TerminalHostSurface } from './terminal-host'
@@ -269,6 +270,12 @@ function useStatusbarSurfaces(
       ),
       globalNavNode: (
         <SimplifiedNavigationSurface
+          chats={
+            <GlobalNavChats
+              onNewChat={() => actions.onNavigate({ id: 'new-session', action: 'new-session', icon: () => null, label: '' })}
+              onResumeSession={(id, row) => actions.onResumeSession(id, row)}
+            />
+          }
           footer={
             <>
               <NotificationBell />
@@ -283,6 +290,7 @@ function useStatusbarSurfaces(
             </>
           }
           onNavigate={item => actions.onNavigate(item)}
+          onNewSessionSplit={actions.onNewSessionSplit}
         />
       )
     }),

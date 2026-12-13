@@ -33,6 +33,7 @@ import {
   applyLayoutPreset,
   deleteUserPreset,
   isUserPreset,
+  layoutPresetHasSidebarChats,
   layoutPresetResting,
   layoutPresetTier,
   LAYOUTS_AREA,
@@ -102,10 +103,18 @@ function PresetCard({ preset }: { preset: Contribution }) {
     <div className="group/preset relative">
       <button
         className={cn(selectableCardClass({ active, prominent: true }), 'flex w-full flex-col gap-1.5 p-1.5 text-left')}
+        aria-pressed={active}
         onClick={() => applyLayoutPreset(preset.id, tree)}
         type="button"
       >
         <div className="flex h-12 w-full">
+          {layoutPresetHasSidebarChats(preset.id) && (
+            <span aria-hidden className="mr-px flex w-1/4 flex-col gap-1 rounded-[2px] bg-foreground/10 p-1">
+              <span className="h-px bg-current opacity-50" />
+              <span className="h-px bg-current opacity-30" />
+              <span className="h-px bg-current opacity-30" />
+            </span>
+          )}
           <TreeThumbnail node={tree} resting={layoutPresetResting(preset.id)} />
         </div>
         <span
@@ -165,9 +174,7 @@ export function LayoutPicker() {
   const [name, setName] = useState('')
   const [saving, setSaving] = useState(false)
 
-  // Simple is always the Basic arrangement — its shelf is the two sidebar
-  // sides (layout-presets.ts) and nothing to arrange or save. The decks and
-  // saved layouts are Advanced.
+  // Both modes offer sidebar arrangements. Advanced also offers tool decks and saved layouts.
   const shown = shownInMode(mode)
   const arranges = shown({ tier: 'advanced' })
   const layouts = presets.filter(p => isLayoutNode(p.data) && shown({ tier: layoutPresetTier(p.id) }))

@@ -2,17 +2,21 @@
 import { atom } from 'nanostores'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
+import { registerLayoutPresets } from '@/app/contrib/layout-presets'
 import { registry } from '@/contrib/registry'
+import { $globalNavCollapsed } from '@/store/global-nav'
+import { $shellChoice } from '@/store/shell-variant'
 
 import { allPaneIds, findGroupOfPane, group, split } from './model'
 import {
   applyLayoutPreset,
   deleteUserPreset,
+  layoutPresetHasSidebarChats,
   layoutPresetTier,
   registerBundledPresets,
   saveCurrentLayoutAs
 } from './presets'
-import { $dismissedPanes, $hiddenTreePanes, $layoutTree, bindPaneVisibility, bindToolPaneCollapse } from './store'
+import { $dismissedPanes, $hiddenTreePanes, $layoutTree, $sidebarChats, bindPaneVisibility, bindToolPaneCollapse, markActivePreset, resetLayoutTree } from './store'
 
 // Basic used to be `sessions | workspace`, and picking it produced Focus:
 // `applyTree` adopts every registered pane the tree omits back in as
@@ -49,6 +53,34 @@ afterEach(() => {
 })
 
 describe('resting presets', () => {
+  it('restores sidebar chats when switching presets, saving an edited copy, or resetting', () => {
+    const shell = $shellChoice.get()
+    $shellChoice.set(true)
+    const dispose = registerLayoutPresets()
+    try {
+      const layout = registry.getArea('layouts').find(item => item.id === 'sidebar-chats')
+      expect(layout?.title).toBe('Sidebar chats')
+      $globalNavCollapsed.set(true)
+      applyLayoutPreset('sidebar-chats', ARRANGEMENT)
+      expect($globalNavCollapsed.get()).toBe(false)
+      expect($sidebarChats.get()).toBe(true)
+      markActivePreset('custom')
+      saveCurrentLayoutAs('My rail')
+      expect(layoutPresetHasSidebarChats('user-my-rail')).toBe(true)
+      expect(JSON.parse(localStorage.getItem('hermes.desktop.layoutPresets.v2')!)['user-my-rail'].sidebarChats).toBe(true)
+      applyLayoutPreset('basic', ARRANGEMENT)
+      expect($sidebarChats.get()).toBe(false)
+      applyLayoutPreset('user-my-rail', ARRANGEMENT)
+      expect($sidebarChats.get()).toBe(true)
+      resetLayoutTree()
+      expect($sidebarChats.get()).toBe(false)
+    } finally {
+      dispose()
+      deleteUserPreset('user-my-rail')
+      $shellChoice.set(shell)
+    }
+  })
+
   it('keeps the arrangement and closes the resting panes through their stores', () => {
     const $terminal = atom(true)
     const $files = atom(true)

@@ -1167,6 +1167,25 @@ button.portal-section-title:hover {
   text-align: start;
 }
 
+/* Compact the status action before the machine name loses its available space. */
+.portal-sidebar [data-slot='gateway-heading'] {
+  container: machine-heading / inline-size;
+}
+
+@container machine-heading (max-width: 15rem) {
+  .portal-sidebar .portal-machine-status {
+    width: 1.75rem;
+  }
+
+  .portal-sidebar .portal-machine-status .portal-status-value {
+    opacity: 0;
+  }
+
+  .portal-sidebar .portal-machine-status .portal-status-more {
+    opacity: 1;
+  }
+}
+
 /* The machine's leading dot (16292:15573) wears its status tone; the status label at the end says it. */
 .portal-machine-row::before {
   content: '';

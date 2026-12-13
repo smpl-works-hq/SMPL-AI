@@ -799,6 +799,143 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   scrollbar-width: none;
 }
 
+.smpl-nav-scroll {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--portal-rail-gap);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.smpl-nav-scroll .portal-rail-group {
+  flex-shrink: 0;
+}
+
+.smpl-nav-agents {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.smpl-nav-agents .portal-nav-row-label {
+  padding-inline-end: 1.5rem;
+}
+
+.smpl-agent-settings {
+  position: absolute;
+  inset-inline-end: 0.125rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: var(--portal-radius-control);
+  background: var(--portal-sidebar-bg, var(--ui-bg-elevated));
+  color: var(--portal-text-secondary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.smpl-nav-agents:is(:hover, :focus-within) .smpl-agent-settings {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .smpl-agent-settings {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.smpl-agent-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: var(--portal-radius-control);
+  text-align: start;
+}
+
+.smpl-agent-choice:is(:hover, :focus-visible), .smpl-agent-settings:hover {
+  background: var(--portal-nav-fill-hover);
+}
+
+.smpl-nav-chats {
+  align-self: stretch;
+  min-width: 0;
+  margin: 0.375rem 0.1875rem;
+  padding-top: 0.375rem;
+  border-top: 1px solid var(--dt-border);
+  -webkit-app-region: no-drag;
+}
+
+.smpl-nav-chats-heading, .smpl-nav-chat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-inline: 0.5rem;
+}
+
+.smpl-nav-chats-heading {
+  justify-content: space-between;
+  color: var(--portal-text-secondary);
+  font-size: var(--portal-type-meta-size);
+  font-weight: var(--portal-weight-semibold);
+}
+
+.smpl-nav-chats-heading button {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+}
+
+.smpl-nav-chat {
+  width: 100%;
+  min-height: 1.875rem;
+  border-radius: var(--portal-radius-control);
+  color: var(--portal-nav-ink);
+  text-align: start;
+  font-size: var(--portal-type-ui-size);
+}
+
+.smpl-nav-chat svg {
+  flex-shrink: 0;
+}
+
+.smpl-nav-chat span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smpl-nav-chat:hover, .smpl-nav-chats-heading button:hover {
+  background: var(--portal-nav-fill-hover);
+}
+
+.smpl-nav-chat[aria-current='page'] {
+  background: var(--portal-nav-fill-selected);
+  color: var(--portal-nav-ink-active);
+}
+
+.smpl-nav-chats button:focus-visible {
+  outline: 2px solid var(--dt-ring);
+  outline-offset: -2px;
+}
+
+.smpl-nav-chats p {
+  margin: 0.25rem 0.5rem;
+  color: var(--portal-text-secondary);
+  font-size: var(--portal-type-meta-size);
+}
+
 /* Quiet horizontal hairline separating built-in destinations from plugin pages. The rail stretches
    its children, so the collapsed 24px line centres itself on the icon axis instead of starting at
    the rail's padding edge (HADESK-377). */

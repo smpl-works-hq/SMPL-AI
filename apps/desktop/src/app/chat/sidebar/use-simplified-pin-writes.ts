@@ -34,16 +34,40 @@ function pinRowWasRemoved(pin: CachedPin) {
 /** The durable identity a pin write is kept under. */
 const pinRowKey = (row: SessionInfo) => sessionRowKey(row, sessionPinId(row))
 
-/** Keep acknowledged pins visible while older list requests finish. */
-export function useSimplifiedPinWrites(owner: string | null, refresh: () => void | Promise<void>) {
+const noPinWrites: ReadonlyMap<string, PinWrite> = new Map()
+
+export function useSidebarPinRows(owner: string | null, writes = noPinWrites) {
   const retained = useStore($simplifiedPinnedRows)
   const removed = useStore($removedSessionIds)
-  const sessions = useStore($sessions)
-  const cron = useStore($cronSessions)
-  const messaging = useStore($messagingSessions)
   // The retention filter below reads the ambient owner; subscribing keys its memo on that scope,
   // so a connection switch re-filters a search-only pin instead of holding the old machine's row.
   const requestConnection = useAmbientOwnerConnectionId()
+  return useMemo(
+    () =>
+      [...retained.values(), ...writes.values()]
+        .filter(pin => !removed.has(pin.row.id) && !pinRowWasRemoved(pin))
+        .map(pin => pin.row)
+        .filter(row => {
+          if (row.connection_id || owner === null) {
+            return true
+          }
+
+          // An untagged row is this machine while the window's ambient request is local (or bare):
+          // keep the search-only local hit in Pinned instead of dropping it when the search clears
+          // (HADESK-608). A non-local request connection means the bare row answers that remote
+          // backend, not this one, so it stays out.
+          return owner === 'local' && (!requestConnection || requestConnection === 'local')
+        }),
+    [writes, retained, owner, removed, requestConnection]
+  )
+}
+
+/** Keep acknowledged pins visible while older list requests finish. */
+export function useSimplifiedPinWrites(owner: string | null, refresh: () => void | Promise<void>) {
+  const retained = useStore($simplifiedPinnedRows)
+  const sessions = useStore($sessions)
+  const cron = useStore($cronSessions)
+  const messaging = useStore($messagingSessions)
   const [writes, setWrites] = useState<ReadonlyMap<string, PinWrite>>(new Map())
   const inflight = useRef(new Set<string>())
   const superseded = useRef(new Set<string>())
@@ -93,24 +117,7 @@ export function useSimplifiedPinWrites(owner: string | null, refresh: () => void
     }
   }, [sessions, cron, messaging, writes, retained])
 
-  const rows = useMemo(
-    () =>
-      [...retained.values(), ...writes.values()]
-        .filter(pin => !removed.has(pin.row.id) && !pinRowWasRemoved(pin))
-        .map(pin => pin.row)
-        .filter(row => {
-          if (row.connection_id || owner === null) {
-            return true
-          }
-
-          // An untagged row is this machine while the window's ambient request is local (or bare):
-          // keep the search-only local hit in Pinned instead of dropping it when the search clears
-          // (HADESK-608). A non-local request connection means the bare row answers that remote
-          // backend, not this one, so it stays out.
-          return owner === 'local' && (!requestConnection || requestConnection === 'local')
-        }),
-    [writes, retained, owner, removed, requestConnection]
-  )
+  const rows = useSidebarPinRows(owner, writes)
 
   useEffect(() => {
     const now = Date.now()

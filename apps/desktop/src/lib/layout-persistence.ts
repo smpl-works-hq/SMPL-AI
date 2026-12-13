@@ -25,6 +25,7 @@ export const LAYOUT_KEYS = {
   floating: 'hermes.desktop.floatingPanes.v1',
   tree: 'hermes.desktop.layoutTree.v2',
   preset: 'hermes.desktop.layoutPreset.active',
+  sidebarChats: 'smpl.desktop.sidebarChats.v1',
   panes: 'hermes.desktop.paneStates.v1',
   dismissed: 'hermes.desktop.dismissedPanes.v1',
   shares: 'hermes.desktop.paneShare.v1',
