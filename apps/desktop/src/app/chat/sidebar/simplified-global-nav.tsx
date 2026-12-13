@@ -52,17 +52,16 @@ import { $selectedStoredSessionId } from '@/store/session'
 import { $focusedSessionIsTile } from '@/store/session-focus'
 import { applySidebarNavPrefs, SIDEBAR_NAV_PREFS_AREA } from '@/store/sidebar-nav'
 
-import { useConnectionsCopy } from '../../capabilities/connectors/redesign/connections-copy'
 import { $pageHasSidebar, togglePageSidebar } from '../../overlays/page-sidebar'
 import { preloadRailPage } from '../../page-views'
 import { $widthClass } from '../../redesign/breakpoints'
+import { PortalLayoutToggle, PortalSidePanelToggle } from '../../redesign/portal-conversation-header'
+import { ThemeToggle } from '../../shell/theme-toggle'
 import { PortalSettingsMenu } from '../../redesign/portal-settings-menu'
 import { PortalUpdateRow } from '../../redesign/portal-update-row'
 import {
   appViewForPath,
   ARTIFACTS_ROUTE,
-  CAPABILITIES_ROUTE,
-  CONNECTIONS_ROUTE,
   CRON_ROUTE,
   isOverlayView,
   NEW_CHAT_ROUTE,
@@ -813,7 +812,6 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
   // tile returns to the layout it sits in instead of being pulled into the main pane.
   const sessionId = useStore($selectedStoredSessionId)
   const panelFor = usePanelToggle()
-  const connCopy = useConnectionsCopy()
   const {
     announcement,
     ariaValueText,
@@ -845,14 +843,16 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
   // A focused tile makes the rail follow the chat, except under an overlay (Settings): that covers
   // the whole tree, so Chats must navigate back instead of folding a sidebar nobody can see.
   const view = focusedSessionIsTile && !isOverlayView(routeView) ? 'chat' : routeView
+  const wide = useStore($widthClass) === 'wide'
+  const unifiedToolbar = singleSidebar && wide && !collapsed
+  const settingsActive = view === 'settings' || view === 'connections' || view === 'capabilities'
   const pluginPages = useSimplifiedPluginPages()
   const navPrefs = useContributions(SIDEBAR_NAV_PREFS_AREA)
   const inboxAvailable = useStore($inboxAvailable)
   const inboxUnreadCount = useStore($inboxUnreadCount)
   const routinesAlert = useRoutinesAlert()
   useIaNavigationMetrics(view)
-  // (the session list, the profile switcher), so a nav preference never moves or hides them, just as
-  // Settings stays at the foot. The rest are classic's nav rows by the same ids, and plugin pages.
+  // Keep the new chat action above the movable pages and the agents and projects below them.
   const anchored = [
     {
       id: 'chat',
@@ -877,29 +877,6 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
   ] as const
 
   const movable = [
-    {
-      // The redesign's Connections keeps the splash's capability spotlight: its "connections" row
-      // points at the apps surface this rail button opens.
-      id: 'connections',
-      label: connCopy.page.title,
-      icon: 'symbol-misc',
-      area: 'connections',
-      route: CONNECTIONS_ROUTE,
-      active: view === 'connections',
-      metric: 'ia.rail.capabilities',
-      spot: 'capabilities'
-    },
-    {
-      id: 'capabilities',
-      label: 'SMPL AI Market',
-      icon: 'plug',
-      area: 'capabilities',
-      route: CAPABILITIES_ROUTE,
-      active: view === 'capabilities',
-      // One counter covers both halves of the split, so the telemetry schema stays put.
-      metric: 'ia.rail.capabilities',
-      spot: null
-    },
     {
       id: 'artifacts',
       label: t.simplifiedAgents.library,
@@ -940,7 +917,7 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
   })
 
   const items = [
-    ...anchored.map(coreItem),
+    coreItem(anchored[0]),
     ...applySidebarNavPrefs(
       [
         ...movable.map(coreItem),
@@ -971,7 +948,7 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
     pluginSplit -= 1
   }
 
-  const primaryItems = items.slice(0, pluginSplit)
+  const primaryItems = [...items.slice(0, pluginSplit), coreItem(anchored[1])]
   const pluginItems = items.slice(pluginSplit)
 
   const renderRailItem = (item: (typeof items)[number]) => (
@@ -1000,6 +977,7 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
       aria-label={t.updates.appName}
       className="portal-rail portal-global-nav shrink-0"
       data-single-sidebar={singleSidebar || undefined}
+      data-unified-toolbar={unifiedToolbar || undefined}
       data-current-view={view}
       data-collapsed={collapsed ? 'true' : 'false'}
       data-dragging={dragging ? 'true' : undefined}
@@ -1014,6 +992,15 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
       <div className="portal-nav-header" data-slot="global-nav-header">
         <GlobalNavWingBadge collapsed={collapsed} compact={compact || singleSidebar} navId={navId} onToggle={toggleNav} />
         <span className="portal-nav-brand">SMPL<span className="smpl-wordmark-ai"> AI</span></span>
+        {singleSidebar && (
+          <Button aria-controls={navId + '-menu'} aria-expanded={!collapsed}
+            aria-label={collapsed ? t.titlebar.showSidebar : t.titlebar.hideSidebar}
+            className="smpl-sidebar-toggle" onClick={toggleNav} size="icon-xs"
+            title={collapsed ? t.titlebar.showSidebar : t.titlebar.hideSidebar} type="button" variant="ghost">
+            <Codicon name={collapsed ? 'layout-sidebar-left-off' : 'layout-sidebar-left'} />
+          </Button>
+        )}
+        {unifiedToolbar && <PortalSidePanelToggle />}
         {singleSidebar && !collapsed && <PortalFilterMenu />}
         <Tip label={t.titlebar.search}>
           <Button
@@ -1029,13 +1016,12 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
             <Search className="size-4" />
           </Button>
         </Tip>
-        {singleSidebar && (
-          <Button aria-controls={navId + '-menu'} aria-expanded={!collapsed}
-            aria-label={collapsed ? t.titlebar.showSidebar : t.titlebar.hideSidebar}
-            className="smpl-sidebar-toggle" onClick={toggleNav} size="icon-xs"
-            title={collapsed ? t.titlebar.showSidebar : t.titlebar.hideSidebar} type="button" variant="ghost">
-            <Codicon name={collapsed ? 'layout-sidebar-left-off' : 'layout-sidebar-left'} />
-          </Button>
+        {unifiedToolbar && (
+          <>
+            <PortalLayoutToggle />
+            <ThemeToggle className="portal-chrome-button" />
+            <PortalSettingsMenu active={settingsActive} toolbar />
+          </>
         )}
       </div>
       <div className="smpl-nav-scroll" id={navId + '-menu'}>
@@ -1069,10 +1055,9 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
                   <item.icon />
                 </GlobalNavAgents>
               ) : renderRailItem(item)}
-              {!singleSidebar && item.area === 'inbox' && progress === 1 && chats}
+              {!singleSidebar && item.area === 'profiles' && progress === 1 && chats}
             </Fragment>
           ))}
-          {!singleSidebar && !primaryItems.some(item => item.area === 'inbox') && progress === 1 && chats}
         </div>
         {pluginItems.length > 0 && (
           <>
@@ -1086,7 +1071,7 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
       <div className="portal-rail-group portal-rail-foot">
         {footer}
         <PortalUpdateRow />
-        <PortalSettingsMenu active={view === 'settings'} />
+        {!unifiedToolbar && <PortalSettingsMenu active={settingsActive} />}
       </div>
       {collapsingPreview && (
         <>

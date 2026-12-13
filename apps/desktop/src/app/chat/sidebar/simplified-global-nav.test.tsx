@@ -157,8 +157,6 @@ it('starts local project chats in the folder and opens chats from different prof
 
 it.each([
   [en.profiles.title, '/profiles'],
-  [CONNECTIONS, '/connections'],
-  ['Hermes Market', '/capabilities'],
   [en.simplifiedAgents.library, '/artifacts'],
   [en.cron.title, '/cron']
 ])('opens %s using its existing destination', (label, route) => {
@@ -206,36 +204,52 @@ it('keeps the default destinations in order when Inbox is unavailable', () => {
   const buttons = within(core).getAllByRole('button')
   expect(buttons.map(button => button.getAttribute('aria-label'))).toEqual([
     en.simplifiedAgents.chats,
-    en.profiles.title,
-    CONNECTIONS,
-    'Hermes Market',
     en.simplifiedAgents.library,
-    en.cron.title
+    en.cron.title,
+    en.profiles.title
   ])
-  expect(screen.getByRole('button', { name: CONNECTIONS }).querySelector('.codicon-symbol-misc')).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Hermes Market' }).querySelector('.codicon-plug')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: CONNECTIONS })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'SMPL AI Market' })).toBeNull()
 })
 
-it.each(['skills', 'plugins'])(
-  'keeps Hermes Market active for its %s tab without a dropdown',
-  tab => {
-    const navigate = mount(`/capabilities?tab=${tab}`)
-    const button = screen.getByRole('button', { name: 'Hermes Market' })
-    expect(button.getAttribute('aria-current')).toBe('page')
-    expect(screen.queryByRole('button', { name: 'Skills' })).toBeNull()
-    fireEvent.click(button)
-    expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ route: '/capabilities' }))
-    expect(screen.queryByRole('menu')).toBeNull()
-  }
-)
+it.each(['/', '/artifacts', '/settings'])('keeps the wide single-sidebar controls together on %s', route => {
+  $widthClass.set('wide')
+  const { container } = render(
+    <MemoryRouter initialEntries={[route]}>
+      <RootTooltipProvider>
+        <SimplifiedGlobalNav singleSidebar newChatInRail onNavigate={vi.fn()} />
+      </RootTooltipProvider>
+    </MemoryRouter>
+  )
+  const header = container.querySelector('[data-slot="global-nav-header"]') as HTMLElement
+  expect(within(header).getByRole('button', { name: 'Settings' })).toBeTruthy()
+  expect(within(header).getByRole('button', { name: en.titlebar.layoutEditor })).toBeTruthy()
+  expect(header.querySelector('[data-slot="smpl-theme-toggle"]')).toBeTruthy()
+})
 
-it.each(['connectors', 'messaging'])('keeps Connections active for its %s tab', tab => {
-  const navigate = mount(`/connections?tab=${tab}`)
-  const button = screen.getByRole('button', { name: CONNECTIONS })
-  expect(button.getAttribute('aria-current')).toBe('page')
-  expect(screen.getByRole('button', { name: 'Hermes Market' }).hasAttribute('aria-current')).toBe(false)
-  fireEvent.click(button)
-  expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ route: '/connections' }))
+it('orders the single sidebar with inbox before agents and projects', () => {
+  $inboxAvailable.set(true)
+  $widthClass.set('medium')
+  try {
+    render(
+      <MemoryRouter><RootTooltipProvider>
+        <SimplifiedGlobalNav singleSidebar newChatInRail onNavigate={vi.fn()}
+          railAgents={<button aria-label="Agents" />} chats={<button aria-label="Projects" />} />
+      </RootTooltipProvider></MemoryRouter>
+    )
+    const core = screen.getByRole('navigation').querySelector('[data-slot="rail-core"]') as HTMLElement
+    const names = within(core).getAllByRole('button').map(button => button.getAttribute('aria-label'))
+    expect(names).toEqual([en.sidebar.nav['new-session'], en.simplifiedAgents.library, en.cron.title,
+      en.sidebar.nav.inbox, 'Agents', 'Projects'])
+  } finally {
+    $inboxAvailable.set(false)
+    $widthClass.set('wide')
+  }
+})
+
+it.each(['/connections?tab=messaging', '/capabilities?tab=plugins'])('marks Settings on the legacy route %s', route => {
+  mount(route)
+  expect(screen.getByRole('button', { name: 'Settings' }).getAttribute('aria-current')).toBe('page')
 })
 
 it.each([
@@ -350,14 +364,14 @@ it('follows the focused chat tile instead of the workspace page underneath it', 
   )
   noteActiveTreeGroup('workspace-group')
   mount('/capabilities?tab=skills')
-  const capabilities = screen.getByRole('button', { name: 'Hermes Market' })
+  const settings = screen.getByRole('button', { name: 'Settings' })
   const chats = screen.getByRole('button', { name: 'Chats' })
-  expect(capabilities.getAttribute('aria-current')).toBe('page')
+  expect(settings.getAttribute('aria-current')).toBe('page')
   act(() => noteActiveTreeGroup('chat-group'))
   expect(chats.getAttribute('aria-current')).toBe('page')
-  expect(capabilities.hasAttribute('aria-current')).toBe(false)
+  expect(settings.hasAttribute('aria-current')).toBe(false)
   act(() => noteActiveTreeGroup('workspace-group'))
-  expect(capabilities.getAttribute('aria-current')).toBe('page')
+  expect(settings.getAttribute('aria-current')).toBe('page')
   expect(chats.hasAttribute('aria-current')).toBe(false)
 })
 
@@ -440,8 +454,6 @@ describe('the open destination folds its own panel (Figma 1054:20985 / 1054:2166
   it.each([
     en.simplifiedAgents.library,
     en.profiles.title,
-    CONNECTIONS,
-    'Hermes Market',
     en.cron.title
   ])('keeps a hidden chat list hidden after a trip to %s and back', label => {
     $widthClass.set('wide')
@@ -500,12 +512,12 @@ describe('the open destination folds its own panel (Figma 1054:20985 / 1054:2166
 
   it('re-picks non-chat destinations directly without a page panel (HADESK-265)', () => {
     $widthClass.set('wide')
-    const navigate = mount('/capabilities', <PanelPage />)
-    const capabilities = screen.getByRole('button', { name: 'Hermes Market' })
+    const navigate = mount('/artifacts', <PanelPage />)
+    const library = screen.getByRole('button', { name: en.simplifiedAgents.library })
 
-    expect(capabilities.hasAttribute('aria-expanded')).toBe(false)
-    fireEvent.click(capabilities)
-    expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ route: '/capabilities' }))
+    expect(library.hasAttribute('aria-expanded')).toBe(false)
+    fireEvent.click(library)
+    expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ route: '/artifacts' }))
   })
 })
 

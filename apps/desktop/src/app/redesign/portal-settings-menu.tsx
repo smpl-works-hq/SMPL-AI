@@ -12,6 +12,7 @@ import { $widthClass } from './breakpoints'
 
 interface PortalSettingsMenuProps {
   active: boolean
+  toolbar?: boolean
 }
 
 /**
@@ -20,7 +21,7 @@ interface PortalSettingsMenuProps {
  * the row navigates instead. Clicking it from a detail page returns to /settings without touching
  * the detail route the user came from, and its state stays exactly the rail row it always was.
  */
-export function PortalSettingsMenu({ active }: PortalSettingsMenuProps) {
+export function PortalSettingsMenu({ active, toolbar = false }: PortalSettingsMenuProps) {
   const { t } = useI18n()
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
@@ -35,7 +36,7 @@ export function PortalSettingsMenu({ active }: PortalSettingsMenuProps) {
     <button
       aria-current={active ? 'page' : undefined}
       aria-label={t.commandCenter.settings}
-      className="portal-nav-row"
+      className={toolbar ? 'portal-chrome-button' : 'portal-nav-row'}
       data-slot="global-nav-settings"
       onClick={() => {
         if (!onSettingsHome) {
@@ -47,12 +48,12 @@ export function PortalSettingsMenu({ active }: PortalSettingsMenuProps) {
       <span aria-hidden className="portal-nav-row-icon">
         <Codicon name="settings-gear" />
       </span>
-      <span className="portal-nav-row-label">{t.commandCenter.settings}</span>
+      {!toolbar && <span className="portal-nav-row-label">{t.commandCenter.settings}</span>}
     </button>
   )
 
   return (
-    <Tip disabled={!collapsed} label={t.commandCenter.settings} placement="left-rail">
+    <Tip disabled={!toolbar && !collapsed} label={t.commandCenter.settings} placement={toolbar ? 'toolbar' : 'left-rail'}>
       {trigger}
     </Tip>
   )

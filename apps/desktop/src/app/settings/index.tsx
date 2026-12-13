@@ -52,6 +52,7 @@ import { useRouteEnumParam } from '../hooks/use-route-enum-param'
 import { OverlayIconButton } from '../overlays/overlay-chrome'
 import { OverlayMain, OverlayNav, type OverlayNavGroup, OverlaySplitLayout } from '../overlays/overlay-split-layout'
 import { OverlayView } from '../overlays/overlay-view'
+import { CapabilitiesView } from '../page-views'
 import { PageHero, type PageHeroArt } from '../redesign/page-hero'
 import { COMMAND_CENTER_ROUTE, SETTINGS_ROUTE } from '../routes'
 
@@ -99,6 +100,8 @@ const SETTINGS_VIEWS: readonly SettingsViewId[] = [
   // Legacy alias: the Connections page merged into Gateways. Kept in the enum
   // so saved `?tab=connections` deep links still resolve (redirected below).
   'connections',
+  'app-connections',
+  'market',
   'keybinds',
   'keys',
   'vault',
@@ -778,7 +781,10 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
   const SubpageView = SUBPAGE_VIEWS[activeView]
   const RedesignSettingsPage = redesignPageFor(simplified, activeView)
 
-  const activeSettingsContent = SubpageView ? (
+  const inventory = activeView === 'app-connections' ? 'connections' : activeView === 'market' ? 'capabilities' : null
+  const activeSettingsContent = simplified && inventory ? (
+    <CapabilitiesView inSettings key={inventory} surface={inventory} />
+  ) : SubpageView ? (
     <SubpageView subpage={subpage} />
   ) : activeView.startsWith('config:') ? (
     <ConfigSettings

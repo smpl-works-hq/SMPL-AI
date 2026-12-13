@@ -2313,7 +2313,6 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
   margin-bottom: .25rem;
 }
 .smpl-wordmark-ai { margin-inline-start: .12em; }
-:root[data-shell='portal'] [data-single-sidebar] .portal-nav-wing-badge { width: 1.4rem; }
 :root[data-shell='portal'] [data-single-sidebar] .portal-nav-brand { font-size: 1.125rem; }
 :root[data-shell='portal'] [data-single-sidebar] .portal-nav-header :is(button, [data-slot='portal-sidebar-filter-toggle']) {
   width: 1.45rem;
@@ -2407,9 +2406,160 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
     inset-inline-start: .375rem;
     width: auto;
   }
-  :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-window-top] > [data-panel-header],
+  :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-window-top][data-window-start]
+    > :is([data-panel-header], .portal-simple-panel-toggle-wrap),
   :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-slot='page-toolbar'] {
-    padding-inline-start: 2.5rem;
+    margin-inline-start: 2.5rem;
+  }
+  :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-slot='overlay-chrome-start'],
+  :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-overlay-surface][data-page-surface] > div > [data-glass-raised]::before,
+  :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-tree-group][data-zone-page][data-window-top]:not([data-zone-header])::before {
+    inset-inline-start: 2.5rem;
   }
   :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-slot='layout-tree'] { border-inline-start: 0; }
+}
+
+/* One title bar spans the rail and the first chat pane. The pane divider
+   starts below it, even when the user resizes the rail under the buttons. */
+:root[data-shell='portal']:has([data-unified-toolbar]) {
+  --smpl-toolbar-width: max(calc(24rem + var(--window-native-start, 0px)), var(--portal-rail-width));
+  --smpl-toolbar-overlap: calc(var(--smpl-toolbar-width) - var(--portal-rail-width));
+}
+:root[data-shell='portal'] [data-slot='global-nav'][data-single-sidebar][data-unified-toolbar].portal-rail {
+  --smpl-nav-top: 0px;
+  padding-block-start: 0;
+}
+:root[data-shell='portal'] [data-unified-toolbar] .portal-nav-header {
+  z-index: 3;
+  width: var(--smpl-toolbar-width);
+  height: var(--portal-chat-bar-height);
+  margin: 0;
+  margin-inline-start: -.75rem;
+  padding-inline: calc(.8125rem + var(--window-native-start, 0px)) .8125rem;
+  gap: .5rem;
+  border-bottom: 1px solid var(--portal-stroke-divider);
+  background: var(--portal-surface-canvas);
+  -webkit-app-region: drag;
+}
+:root[data-shell='portal'] [data-unified-toolbar] .portal-nav-brand {
+  flex: none;
+  margin-inline-end: .5rem;
+  font: 400 1.0625rem/1.4 Georgia, serif;
+  letter-spacing: normal;
+}
+:root[data-shell='portal'] [data-single-sidebar] .portal-nav-wing-badge {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: .25rem;
+}
+:root[data-shell='portal'] [data-single-sidebar] .portal-nav-wing-glyph {
+  transform: translate(-50%, -50%) rotate(15deg) scale(.1);
+}
+:root[data-shell='portal'] [data-single-sidebar][data-unified-toolbar] .portal-nav-header button {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.875rem;
+  margin: 0;
+  border: 0;
+  -webkit-app-region: no-drag;
+}
+:root[data-shell='portal'] [data-unified-toolbar] .portal-nav-header :is(.codicon, svg) {
+  font-size: .9375rem;
+  width: .9375rem;
+  height: .9375rem;
+}
+:root[data-shell='portal']:has([data-unified-toolbar]) :is(.portal-chat-bar-tools, .portal-simple-panel-toggle-wrap)
+  :is([data-slot='smpl-theme-toggle'], [data-slot='smpl-layout-toggle'], [data-slot='portal-side-panel-toggle'], button.portal-simple-panel-toggle) {
+  display: none;
+}
+:root[data-shell='portal']:has([data-unified-toolbar]) [data-tree-group][data-window-top]
+  > :is([data-panel-header]:has(.portal-chat-bar-tools), .portal-simple-panel-toggle-wrap) {
+  height: var(--portal-chat-bar-height);
+  min-height: var(--portal-chat-bar-height);
+  padding-block: 0;
+  border-bottom: 1px solid var(--portal-stroke-divider);
+}
+:root[data-shell='portal']:has([data-unified-toolbar]) [data-tree-group][data-window-top][data-window-start]
+  > :is([data-panel-header]:has(.portal-chat-bar-tools), .portal-simple-panel-toggle-wrap) {
+  /* Electron uses the entire border box as a native drag target. Padding
+     still captures clicks on the toolbar above it, so move the box itself. */
+  margin-inline-start: calc(var(--smpl-toolbar-overlap) - 1px);
+  padding-inline-start: .25rem;
+}
+
+:root[data-shell='portal'] [data-unified-toolbar] .portal-nav-resize-handle {
+  inset-block-start: var(--portal-chat-bar-height);
+}
+:root[data-shell='portal']:has([data-unified-toolbar]) [data-tree-group][data-window-top]
+  > [data-panel-header] [data-zone-tabstrip] [role='tab'] {
+  block-size: 2.25rem;
+  margin-block-start: calc(var(--portal-chat-bar-height) - 2.25rem - 1px);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* Pages without a chat strip leave the same top row for the window controls.
+   Keep the Settings back arrow and the page's scrolling content below it. */
+:root[data-shell='portal']:has([data-unified-toolbar]:not([data-current-view='chat'])) [data-slot='layout-cover'] {
+  margin-block-start: var(--portal-chat-bar-height);
+}
+:root[data-shell='portal'] [data-unified-toolbar]:not([data-current-view='chat']) .portal-nav-header {
+  width: 100vw;
+}
+:root[data-shell='portal']:has([data-unified-toolbar]) [data-overlay-surface][data-page-surface]:not([data-in-tile]) > div > [data-glass-raised]::before,
+:root[data-shell='portal']:has([data-unified-toolbar]) [data-tree-group][data-zone-page][data-window-top]:not([data-zone-header])::before {
+  content: none;
+}
+:root[data-shell='portal']:has([data-unified-toolbar]) [data-overlay-surface][data-page-surface]:not([data-in-tile]) {
+  top: var(--portal-chat-bar-height);
+  border-inline-start: 1px solid var(--portal-stroke-divider);
+}
+:root[data-shell='portal']:has([data-unified-toolbar]) [data-overlay-surface][data-page-surface]:not([data-in-tile]) [data-glass-raised] {
+  border: 0;
+}
+
+/* In the shared rail each agent takes the same space as a project row. */
+.smpl-rail-agent-list.portal-sidebar .portal-machine-agents {
+  padding: .125rem .25rem;
+}
+.smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading'] {
+  --portal-sidebar-agent-avatar: 1rem;
+  --portal-sidebar-agent-gap: .4375rem;
+  height: 2rem;
+  gap: 0;
+  padding: 0 .25rem;
+  border-radius: var(--portal-radius-control);
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+.smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']:is(:hover, :focus-within, [data-active-agent]) {
+  background: var(--portal-nav-fill-hover);
+}
+.smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']:has(.portal-agent-chat:focus-visible) {
+  outline: 1px solid var(--portal-nav-ink-active);
+}
+.smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']::before,
+.smpl-rail-agent-list.portal-sidebar .portal-agent-outline,
+.smpl-rail-agent-list.portal-sidebar .portal-agent-subtitle {
+  display: none;
+}
+.smpl-rail-agent-list.portal-sidebar .portal-agent-name {
+  font-size: var(--portal-type-ui-size);
+  font-weight: var(--portal-weight-medium);
+}
+.smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']
+  :is(.portal-agent-collapse, .portal-agent-new, .portal-agent-menu-trigger) {
+  width: 1.375rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']:not(:hover, :focus-within, :has([data-state='open']))
+    :is(.portal-agent-new, .portal-agent-menu-trigger) {
+    width: 0;
+    pointer-events: none;
+  }
 }

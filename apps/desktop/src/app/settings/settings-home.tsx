@@ -21,8 +21,10 @@ import {
   Info,
   Keyboard,
   Palette,
+  Plug,
   Settings2,
   Users,
+  Wrench,
   Zap
 } from '@/lib/icons'
 import type { IconComponent } from '@/lib/icons'
@@ -34,6 +36,7 @@ import { $activeGatewayProfile } from '@/store/profile'
 
 import { useAgentSettingsEditorCopy } from '../agent-settings/settings-copy'
 import { agentSettingsHref } from '../agent-settings/settings-routes'
+import { useConnectionsCopy } from '../capabilities/connectors/redesign/connections-copy'
 import { PageHeader } from '../redesign/page-header'
 import { PageCard } from '../redesign/page-section'
 import { PROFILES_ROUTE, SETTINGS_ROUTE } from '../routes'
@@ -131,6 +134,7 @@ function SettingsHomeSearch() {
 export function SettingsHome() {
   const { t, locale } = useI18n()
   const copy = useSettingsHomeCopy()
+  const connections = useConnectionsCopy()
   const labels = redesignSettingsLabels(t, redesignNavigationCopy(locale))
   const editorCopy = useAgentSettingsEditorCopy()
   const dismissed = useStore($settingsHomeBannerDismissed)
@@ -208,6 +212,27 @@ export function SettingsHome() {
           description: copy.rows.providers,
           icon: Zap,
           onSelect: openProviders
+        }
+      ]
+    },
+    {
+      id: 'apps',
+      title: copy.sections.apps.title,
+      description: copy.sections.apps.description,
+      rows: [
+        {
+          id: 'app-connections',
+          label: connections.page.title,
+          description: copy.rows['app-connections'],
+          icon: Plug,
+          onSelect: () => openTab('app-connections')
+        },
+        {
+          id: 'market',
+          label: 'SMPL AI Market',
+          description: copy.rows.market,
+          icon: Wrench,
+          onSelect: () => openTab('market')
         }
       ]
     },

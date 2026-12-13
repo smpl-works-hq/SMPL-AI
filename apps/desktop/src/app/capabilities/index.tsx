@@ -23,6 +23,7 @@ import { useRouteEnumParam } from '../hooks/use-route-enum-param'
 import { PanelEmpty } from '../overlays/panel'
 import { PageSearchShell, type PageShellTab } from '../page-search-shell'
 import { MessagingView } from '../page-views'
+import { PageBreadcrumb } from '../redesign/page-breadcrumb'
 import { SETTINGS_ROUTE } from '../routes'
 import { SettingsOwnerContext, useSettingsOwner } from '../settings/profile-scope'
 import type { SetStatusbarItemGroup } from '../shell/statusbar-controls'
@@ -72,6 +73,7 @@ interface CapabilitiesViewProps extends React.ComponentProps<'section'> {
    *  state lives in local React state instead of the route's `?tab=` param,
    *  so an embedding dialog never fights the page router. */
   embedded?: boolean
+  inSettings?: boolean
   /** Agent settings owns the navigation when a single capability is embedded. */
   fixedMode?: CapabilityMode
   /** The agent's own settings page: its Plugins list is what the agent has installed, with no
@@ -96,6 +98,7 @@ interface CapabilitiesViewProps extends React.ComponentProps<'section'> {
  *  is NOT on. */
 export function CapabilitiesView({
   embedded = false,
+  inSettings = false,
   installedPluginsOnly = false,
   fixedConnection,
   fixedProfile,
@@ -110,7 +113,8 @@ export function CapabilitiesView({
   const agentControls = !useStore($capabilitiesManagedPerAgent) || Boolean(fixedProfile)
   const surface = requestedSurface ?? 'all'
   const modes = capabilityModes(redesign, Boolean(fixedProfile), surface)
-  const [selectedMode, setMode] = useSelectedMode(modes, embedded)
+  const navigate = useNavigate()
+  const [selectedMode, setMode] = useSelectedMode(modes, embedded, inSettings)
   const mode = fixedMode ?? selectedMode
   const connCopy = useConnectionsCopy()
   const gateway = useStoreSelector($gateway, g => (mode === 'connectors' ? g : null))
@@ -316,6 +320,15 @@ export function CapabilitiesView({
     hideHeader: meta.hideHeader,
     onTabChange: id => setMode(id as CapabilityMode),
     pageActions: pageHeaderActions,
+    pageBreadcrumb: inSettings && meta.pageTitle ? (
+      <PageBreadcrumb
+        items={[
+          { label: t.commandCenter.settings, onClick: () => void navigate(SETTINGS_ROUTE) },
+          { label: meta.pageTitle }
+        ]}
+        label={t.commandCenter.settings}
+      />
+    ) : undefined,
     pageDescription: meta.pageDescription,
     pageTitle: meta.pageTitle,
     // Every tab renders the shared CapabilitySearch beside its own results.
@@ -693,8 +706,9 @@ function usePluginCatalogWarmup(mode: CapabilityMode, installedOnly: boolean) {
 
 /** The tab the page is on, and its setter. Both hooks run unconditionally (rules of hooks); embedded
  *  picks the local one so tab clicks inside a dialog don't rewrite the page URL. */
-function useSelectedMode(modes: readonly CapabilityMode[], embedded?: boolean) {
-  const routeTab = useRouteEnumParam('tab', modes, modes[0], CAPABILITY_TAB_ALIASES)
+function useSelectedMode(modes: readonly CapabilityMode[], embedded: boolean, inSettings: boolean) {
+  // Settings already owns ?tab=. Its inventory tabs have a separate, reloadable selection.
+  const routeTab = useRouteEnumParam(inSettings ? 'inventory' : 'tab', modes, modes[0], CAPABILITY_TAB_ALIASES)
   const localTab = useState<CapabilityMode>(modes[0])
 
   return embedded ? localTab : routeTab

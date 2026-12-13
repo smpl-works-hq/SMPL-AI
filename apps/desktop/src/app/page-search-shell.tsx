@@ -130,6 +130,7 @@ interface PageSearchShellProps extends React.ComponentProps<'section'> {
   hideHeader?: boolean
   /** Embedded inside a parent page tab: omit page title/description but keep search & trailing actions. */
   headerless?: boolean
+  pageBreadcrumb?: ReactNode
   pageDescription?: ReactNode
   tabs?: PageShellTab[]
   activeTab?: string
@@ -218,6 +219,7 @@ interface ShellHeaderProps {
   /** The redesigned single-scroller: the H1 scrolls, the slim bar holds tabs and search. */
   singleScroll: boolean
   pageTitle?: string
+  pageBreadcrumb?: ReactNode
   pageDescription?: ReactNode
   /** The redesigned header's own actions (HADESK-624). */
   pageActions?: ReactNode
@@ -234,6 +236,7 @@ function ShellHeader({
   redesigned,
   singleScroll,
   pageTitle,
+  pageBreadcrumb,
   pageDescription,
   pageActions,
   search,
@@ -274,6 +277,7 @@ function ShellHeader({
                 </>
               )
         }
+        breadcrumb={pageBreadcrumb}
         className="page-header"
         description={pageDescription}
         tabs={singleScroll ? undefined : tabStrip}
@@ -299,6 +303,7 @@ export function PageSearchShell({
   pageTitle,
   hideHeader = false,
   headerless = false,
+  pageBreadcrumb,
   pageDescription,
   pageActions,
   tabs,
@@ -431,6 +436,7 @@ export function PageSearchShell({
             headerless={headerless}
             hideHeader={hideHeader}
             pageActions={pageActions}
+            pageBreadcrumb={pageBreadcrumb}
             pageDescription={pageDescription}
             pageTitle={pageTitle}
             redesigned={redesigned}

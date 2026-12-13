@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -122,6 +122,8 @@ describe('the full-page Settings home (HADESK-440)', () => {
       `${en.settings.nav.backup}${copy.rows.backup}`,
       `${copy.modelsRowLabel}${copy.rows.models}`,
       `Providers & Keys${copy.rows.providers}`,
+      'Connections' + copy.rows['app-connections'],
+      'SMPL AI Market' + copy.rows.market,
       `${labels['config:appearance']}${copy.rows.appearance}`,
       `${labels.notifications}${copy.rows.notifications}`,
       `${labels.keybinds}${copy.rows.keybinds}`,
@@ -153,7 +155,7 @@ describe('the full-page Settings home (HADESK-440)', () => {
     expect(collect()).toEqual(advanced)
   })
 
-  it('groups rows under the five contextual, non-navigable headings', () => {
+  it('groups rows under the contextual, non-navigable headings', () => {
     renderSettings('/settings')
 
     for (const section of Object.values(copy.sections)) {
@@ -161,6 +163,18 @@ describe('the full-page Settings home (HADESK-440)', () => {
       expect(heading.tagName).toBe('H3')
       expect(screen.getByText(section.description)).toBeTruthy()
     }
+  })
+
+  it.each([
+    ['Connections', 'app-connections'],
+    ['SMPL AI Market', 'market']
+  ])('opens %s at its Settings tab and returns via the breadcrumb', async (label, tab) => {
+    renderSettings('/settings')
+    fireEvent.click(within(home()).getByRole('button', { name: new RegExp(`^${label}`) }))
+    await waitFor(() => expect(location().params.get('tab')).toBe(tab))
+    expect(location().pathname).toBe('/settings')
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    expect(home()).toBeTruthy()
   })
 
   it.each([

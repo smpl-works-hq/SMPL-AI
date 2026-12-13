@@ -991,7 +991,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
                   id: 'nav-connections',
                   keywords: connections.connectors.keywords,
                   label: connections.connectors.title,
-                  run: go(CONNECTIONS_ROUTE)
+                  run: go(settingsTab('app-connections'))
                 },
                 {
                   action: 'nav.capabilities' as const,
@@ -999,7 +999,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
                   id: 'nav-capabilities',
                   keywords: ['skills', 'plugins', 'tools', 'capabilities', 'hermes market', 'market'],
                   label: REDESIGN_CAPABILITIES_LABEL,
-                  run: go(CAPABILITIES_ROUTE)
+                  run: go(settingsTab('market'))
                 }
               ]
             : [
@@ -1494,6 +1494,24 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
       {
         heading: cc.settings,
         items: [
+          ...(portal
+            ? [
+                {
+                  icon: Plug,
+                  id: 'sp-app-connections',
+                  keywords: connections.connectors.keywords,
+                  label: connections.connectors.title,
+                  run: go(settingsTab('app-connections'))
+                },
+                {
+                  icon: Wrench,
+                  id: 'sp-market',
+                  keywords: ['skills', 'plugins', 'tools', 'market'],
+                  label: REDESIGN_CAPABILITIES_LABEL,
+                  run: go(settingsTab('market'))
+                }
+              ]
+            : []),
           ...settingsDestinationItems({
             copy: redesignNavigationCopy(locale),
             gatewayKeywords: connections.gateways,

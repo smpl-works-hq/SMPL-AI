@@ -560,7 +560,7 @@ export function PortalSidePanelToggle() {
   )
 }
 
-function PortalLayoutToggle({ floating = false }: { floating?: boolean }) {
+export function PortalLayoutToggle({ floating = false }: { floating?: boolean }) {
   const { t } = useI18n()
   const editing = useStore($layoutEditMode)
 

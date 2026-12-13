@@ -9,6 +9,8 @@ export type SettingsHomeRowId =
   | 'models'
   | 'backup'
   | 'providers'
+  | 'app-connections'
+  | 'market'
   | 'appearance'
   | 'notifications'
   | 'keybinds'
@@ -38,6 +40,7 @@ export interface SettingsHomeCopy {
   sections: {
     account: { title: string; description: string }
     models: { title: string; description: string }
+    apps: { title: string; description: string }
     look: { title: string; description: string }
     computers: { title: string; description: string }
     help: { title: string; description: string }
@@ -70,6 +73,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
         title: 'Models',
         description: 'Choose the main model, backup fallbacks, subagents, and provider keys.'
       },
+      apps: { title: 'Apps and tools', description: 'Choose what your agents can access and use.' },
       look: {
         title: 'Look and feel',
         description: 'How SMPL AI looks, and how it gets your attention.'
@@ -91,6 +95,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       models: 'Main model, fallback chain, subagent delegation, and auxiliary models',
       backup: 'Back up your settings, or move them to another computer',
       providers: 'Manage the accounts and API keys the active agent uses to access AI models.',
+      'app-connections': 'Connect apps and messaging services',
+      market: 'Browse skills, tools, and plugins',
       appearance: 'Light or dark, text size, language and background',
       notifications: 'Alerts when SMPL AI needs you, and its sounds',
       keybinds: 'Keys for common actions, and how to change them',
@@ -125,6 +131,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
         title: 'Modèles',
         description: 'Choisissez le modèle principal, les secours, les sous-agents et les clés.'
       },
+      apps: { title: 'Applications et outils', description: 'Choisissez les ressources accessibles à vos agents.' },
       look: {
         title: 'Apparence et alertes',
         description: 'L’aspect de SMPL AI et la façon dont il attire votre attention.'
@@ -147,6 +154,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       models: 'Modèle principal, chaîne de secours, délégation et modèles auxiliaires',
       backup: 'Sauvegardez vos réglages ou transférez-les vers un autre ordinateur',
       providers: 'Gérez les comptes et les clés API que l’agent actif utilise pour accéder aux modèles d’IA.',
+      'app-connections': 'Connecter des applications et des services de messagerie',
+      market: 'Parcourir les compétences, outils et extensions',
       appearance: 'Clair ou sombre, taille du texte, langue et arrière-plan',
       notifications: 'Les alertes quand SMPL AI a besoin de vous, et ses sons',
       keybinds: 'Les raccourcis des actions courantes et comment les modifier',
@@ -181,6 +190,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
         title: 'Modelle',
         description: 'Wähle Hauptmodell, Fallbacks, Subagenten und Anbieter-Schlüssel.'
       },
+      apps: { title: 'Apps und Tools', description: 'Lege fest, worauf deine Agenten zugreifen können.' },
       look: {
         title: 'Aussehen und Hinweise',
         description: 'Wie SMPL AI aussieht und wie es dich auf sich aufmerksam macht.'
@@ -203,6 +213,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       backup: 'Sichere deine Einstellungen oder übertrage sie auf einen anderen Computer',
       providers:
         'Verwalte die Konten und API-Schlüssel, die der aktive Agent für den Zugriff auf KI-Modelle verwendet.',
+      'app-connections': 'Apps und Nachrichtendienste verbinden',
+      market: 'Skills, Tools und Plugins durchsuchen',
       appearance: 'Hell oder dunkel, Textgröße, Sprache und Hintergrund',
       notifications: 'Hinweise, wenn SMPL AI dich braucht, und ihre Töne',
       keybinds: 'Tasten für häufige Aktionen und wie du sie änderst',
@@ -237,6 +249,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
         title: 'Modelos',
         description: 'Elige el modelo principal, respaldos, subagentes y claves de proveedores.'
       },
+      apps: { title: 'Aplicaciones y herramientas', description: 'Elige a qué pueden acceder tus agentes.' },
       look: {
         title: 'Aspecto y avisos',
         description: 'Cómo se ve SMPL AI y cómo llama tu atención.'
@@ -259,6 +272,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       models: 'Modelo principal, cadena de respaldo, delegación y modelos auxiliares',
       backup: 'Haz copia de seguridad de tus ajustes o muévelos a otro ordenador',
       providers: 'Gestiona las cuentas y claves API que el agente activo usa para acceder a los modelos de IA.',
+      'app-connections': 'Conecta aplicaciones y servicios de mensajería',
+      market: 'Explora habilidades, herramientas y complementos',
       appearance: 'Claro u oscuro, tamaño del texto, idioma y fondo',
       notifications: 'Avisos cuando SMPL AI te necesita, y sus sonidos',
       keybinds: 'Teclas para acciones comunes y cómo cambiarlas',
@@ -293,6 +308,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
         title: 'モデル',
         description: 'メインモデル、フォールバック、サブエージェント、プロバイダーキーを設定します。'
       },
+      apps: { title: 'アプリとツール', description: 'エージェントが利用できる機能を選択します。' },
       look: {
         title: '外観と通知',
         description: 'SMPL AI の見た目と、注意を引く方法。'
@@ -314,6 +330,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       models: 'メインモデル、フォールバック順序、サブエージェント、補助モデル',
       backup: '設定をバックアップしたり、別のコンピューターに移行できます',
       providers: 'アクティブなエージェントが AI モデルへのアクセスに使うアカウントと API キーを管理します。',
+      'app-connections': 'アプリやメッセージサービスを接続',
+      market: 'スキル、ツール、プラグインを探す',
       appearance: 'ライトまたはダーク、文字サイズ、言語、背景',
       notifications: 'SMPL AI があなたを必要とするときの通知とサウンド',
       keybinds: 'よく使う操作のキーと、その変更方法',
@@ -346,6 +364,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
         title: '模型',
         description: '配置主模型、备用回退、子智能体和提供商密钥。'
       },
+      apps: { title: '应用和工具', description: '选择智能体可以访问和使用的资源。' },
       look: {
         title: '外观与提醒',
         description: 'SMPL AI 的外观，以及它如何引起你的注意。'
@@ -367,6 +386,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       models: '主模型、回退链、子智能体委派与辅助模型',
       backup: '备份你的设置，或将其迁移到另一台计算机',
       providers: '管理当前智能体用于访问 AI 模型的账户和 API 密钥。',
+      'app-connections': '连接应用和消息服务',
+      market: '浏览技能、工具和插件',
       appearance: '浅色或深色、文字大小、语言和背景',
       notifications: 'SMPL AI 需要你时的提醒，以及提示音',
       keybinds: '常用操作的按键，以及如何更改它们',
@@ -399,6 +420,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
         title: '模型',
         description: '設定主模型、備用回退、子智慧體與供應商金鑰。'
       },
+      apps: { title: '應用程式與工具', description: '選擇智慧體可以存取和使用的資源。' },
       look: {
         title: '外觀與提醒',
         description: 'SMPL AI 的外觀，以及它如何引起你的注意。'
@@ -420,6 +442,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       models: '主模型、回退鏈、子智慧體委派與輔助模型',
       backup: '備份你的設定，或將其移轉到另一台電腦',
       providers: '管理目前智慧體用於存取 AI 模型的帳戶和 API 金鑰。',
+      'app-connections': '連接應用程式與訊息服務',
+      market: '瀏覽技能、工具與外掛程式',
       appearance: '淺色或深色、文字大小、語言和背景',
       notifications: 'SMPL AI 需要你時的提醒，以及提示音',
       keybinds: '常用操作的按鍵，以及如何變更它們',
@@ -454,6 +478,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
         title: 'Модели',
         description: 'Выберите основную модель, резервные модели, субагентов и ключи провайдеров.'
       },
+      apps: { title: 'Приложения и инструменты', description: 'Выберите, к чему у ваших агентов будет доступ.' },
       look: {
         title: 'Внешний вид и уведомления',
         description: 'Как выглядит SMPL AI и как он привлекает ваше внимание.'
@@ -476,6 +501,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       models: 'Основная модель, цепочка резервов, делегирование и вспомогательные модели',
       backup: 'Создайте резервную копию настроек или перенесите их на другой компьютер',
       providers: 'Управляйте аккаунтами и ключами API, которые активный агент использует для доступа к моделям ИИ.',
+      'app-connections': 'Подключите приложения и мессенджеры',
+      market: 'Просмотрите навыки, инструменты и плагины',
       appearance: 'Светлая или тёмная тема, размер текста, язык и фон',
       notifications: 'Уведомления, когда SMPL AI нужен вам, и их звуки',
       keybinds: 'Клавиши для частых действий и способы их изменения',
@@ -509,6 +536,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
         title: 'النماذج',
         description: 'اختر النموذج الرئيسي والنماذج البديلة والوكلاء الفرعيين ومفاتيح المزوّدين.'
       },
+      apps: { title: 'التطبيقات والأدوات', description: 'اختر ما يمكن لوكلائك الوصول إليه واستخدامه.' },
       look: {
         title: 'المظهر والتنبيهات',
         description: 'كيف يبدو SMPL AI وكيف يلفت انتباهك.'
@@ -531,6 +559,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       models: 'النموذج الرئيسي وسلسلة البدائل وتفويض الوكلاء الفرعيين والنماذج المساعدة',
       backup: 'احتفظ بنسخة احتياطية من إعداداتك أو انقلها إلى حاسوب آخر',
       providers: 'إدارة الحسابات ومفاتيح API التي يستخدمها الوكيل النشط للوصول إلى نماذج الذكاء الاصطناعي.',
+      'app-connections': 'ربط التطبيقات وخدمات المراسلة',
+      market: 'تصفّح المهارات والأدوات والإضافات',
       appearance: 'فاتح أو داكن، وحجم النص، واللغة، والخلفية',
       notifications: 'التنبيهات عندما يحتاجك SMPL AI، وأصواتها',
       keybinds: 'مفاتيح الإجراءات الشائعة وكيفية تغييرها',

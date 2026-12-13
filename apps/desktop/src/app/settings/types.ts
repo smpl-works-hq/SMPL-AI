@@ -9,6 +9,8 @@ export type SettingsView =
   | 'backup'
   | 'billing'
   | 'connections'
+  | 'app-connections'
+  | 'market'
   | 'gateway'
   | 'keybinds'
   | 'keys'
