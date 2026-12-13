@@ -95,6 +95,21 @@ export function createLayoutPersistence(initial: LayoutScope, persistent: boolea
   let restoring = false
   let held = false
 
+  // Upgrade the former stock choices in each portal mode once. Named and custom layouts
+  // keep their geometry and sidebar behavior, and the old stock choices remain selectable.
+  if (persistent && readKey('smpl.desktop.singleSidebarDefault.v1') !== '1') {
+    for (const mode of ['simple', 'advanced'] as const) {
+      const suffix = scopeId({ mode, shell: 'portal' })
+      const preset = readKey(LAYOUT_KEYS.preset + suffix)
+      const arrangement = readKey(LAYOUT_KEYS.sidebarChats + suffix)
+      if ((preset === (mode === 'simple' ? 'sidebar-left' : 'default') || (!preset && arrangement === 'false')) && arrangement !== 'true') {
+        writeKey(LAYOUT_KEYS.preset + suffix, 'single-sidebar')
+        writeKey(LAYOUT_KEYS.sidebarChats + suffix, 'single')
+      }
+    }
+    writeKey('smpl.desktop.singleSidebarDefault.v1', '1')
+  }
+
   const legacy = persistent ? migrateLayoutScopes(initial) : new Map<string, string>()
 
   const keyFor = (key: string) => `${key}${scopeId(scope)}`

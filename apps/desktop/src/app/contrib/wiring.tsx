@@ -193,6 +193,7 @@ import { MainWindowOverlays } from './main-window-overlays'
 import { McpInstallDeepLinkDialog } from './mcp-install-deeplink-dialog'
 import { useTitlebarToolContributions } from './panes'
 import { type AmbientGatewayRequest, createSessionRpcDispatcher } from './session-rpc-dispatcher'
+import { rememberProjectChat } from '@/store/local-folder-projects'
 import { GlobalNavChats } from '../chat/sidebar/global-nav-chats'
 import { SimplifiedNavigationSurface } from './simplified-navigation-surface'
 import { ChatRoutesSurface, SidebarSurface, StatusbarSurface, TerminalSurface } from './surfaces'
@@ -270,9 +271,13 @@ function useStatusbarSurfaces(
       ),
       globalNavNode: (
         <SimplifiedNavigationSurface
+          railAgents={<SidebarSurface actions={actions} currentView="chat" inRail />}
           chats={
             <GlobalNavChats
-              onNewProjectChat={(path, owner) => actions.onNewSessionSplit?.('center', { cwd: path, profile: owner.profile, route: owner })}
+              onNewProjectChat={(path, owner, projectId) => actions.onNewSessionSplit?.('center', {
+                cwd: path, profile: owner.profile, route: owner,
+                onCreated: id => rememberProjectChat(projectId, owner.connectionId, owner.profile, id)
+              })}
               onLoadMore={actions.onLoadMoreSessions}
               onResumeSession={(id, row) => actions.onResumeSession(id, row)}
             />

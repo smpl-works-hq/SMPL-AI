@@ -18,12 +18,16 @@ import {
   $hiddenTreePanes,
   $layoutTree,
   $narrowViewport,
+  $sidebarChats,
   activateTreeTabSlot,
   cycleTreeTabInFocusedZone,
   isPaneVisible,
   restoreTreePane,
   toggleTargetZoneTabStrip
 } from '@/components/pane-shell/tree/store'
+import { toggleGlobalNavCollapsed } from '@/store/global-nav'
+import { $widthClass } from '../redesign/breakpoints'
+import { toggleShellSheet } from '../shell/shell-sheet'
 import { $routeCollapsedPanes } from '@/components/pane-shell/tree/store-route-collapse'
 import { setWorkspaceScope } from '@/components/pane-shell/workspace-scope'
 import { onReleaseTypingFocus } from '@/components/ui/keyboard-first'
@@ -461,7 +465,14 @@ export function useKeybinds(deps: KeybindRuntimeDeps): void {
     'workspace.openFolder': () => void openFolderAsProject(),
 
     // Narrow-viewport reveal is handled inside the store toggles now.
-    'view.toggleSidebar': toggleSidebarOpen,
+    'view.toggleSidebar': () => {
+      if ($portalShell.get() && $sidebarChats.get() === 'single') {
+        if ($widthClass.get() === 'compact') toggleShellSheet('nav')
+        else toggleGlobalNavCollapsed()
+      } else {
+        toggleSidebarOpen()
+      }
+    },
     'view.cycleSidebarGrouping': cycleSidebarGrouping,
     // ⌘J toggles the physical right side — whatever column lives there in the
     // live tree (the Browser preview column, the files column). Falls back to

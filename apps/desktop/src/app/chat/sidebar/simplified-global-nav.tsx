@@ -73,10 +73,13 @@ import {
 import { routineNeedsAttention } from '../../routines/routine-model'
 import { useRoutinesCopy } from '../../routines/routines-copy'
 import { selectRoutine } from '../../routines/routines-store'
-import { $openSheet } from '../../shell/shell-sheet'
+import { $openSheet, closeOpenSheet } from '../../shell/shell-sheet'
 import type { SidebarNavItem } from '../../types'
 
 import type { NewSessionSplitHandler } from '../new-session-drag'
+import { PortalFilterMenu } from './portal/portal-filter-menu'
+import { RailAgentTab } from './simplified-bot-chat-row'
+import { newSessionSplitTarget } from './simplified-new-session-model'
 import { RailNewSession } from './simplified-new-session'
 import { GlobalNavAgents } from './global-nav-agents'
 import { INBOX_NAV_ITEM, inboxNavShown } from './inbox-nav-badge'
@@ -86,6 +89,8 @@ import { useSimplifiedPluginPages } from './use-simplified-plugin-pages'
 interface SimplifiedGlobalNavProps {
   onNavigate: (item: SidebarNavItem) => void
   onNewSessionSplit?: NewSessionSplitHandler
+  singleSidebar?: boolean
+  railAgents?: ReactNode
   newChatInRail?: boolean
   chats?: ReactNode
   footer?: ReactNode
@@ -352,14 +357,16 @@ function hasKeyboardFocus(): boolean {
 
 /** Manages global nav sidebar width CSS var sync, `[` keyboard toggle, edge drag-resize/collapse and
  *  the splitter's keyboard/resize contract (HADESK-326). */
-function useGlobalNavResize() {
+function useGlobalNavResize(singleSidebar: boolean) {
   const widthClass = useStore($widthClass)
   const compact = widthClass === 'compact'
   const storedCollapsed = useStore($globalNavCollapsed)
-  const collapsed = compact || storedCollapsed
+  const openSheet = useStore($openSheet)
+  const compactDrawer = singleSidebar && compact && openSheet !== null
+  const collapsed = !compactDrawer && (compact || storedCollapsed)
   const dragWidth = useStore($globalNavDragWidth)
   const storedEffectiveWidth = useStore($globalNavEffectiveWidth)
-  const effectiveWidth = compact ? GLOBAL_NAV_COLLAPSED_WIDTH : storedEffectiveWidth
+  const effectiveWidth = compactDrawer ? $globalNavWidth.get() : compact ? GLOBAL_NAV_COLLAPSED_WIDTH : storedEffectiveWidth
   const progress = globalNavProgress(effectiveWidth)
   const [dragging, setDragging] = useState(false)
   const [direction, setDirection] = useState<NavDirection>('expanding')
@@ -465,6 +472,7 @@ function useGlobalNavResize() {
     // Compact lays the rail out at its icon width; there is no remembered width to open here, and
     // toggling would only rewrite the stored preference a wide window should keep.
     if (compact) {
+      if (singleSidebar) closeOpenSheet()
       return
     }
 
@@ -473,7 +481,7 @@ function useGlobalNavResize() {
     } else {
       settle(true, GLOBAL_NAV_COLLAPSED_WIDTH)
     }
-  }, [compact, settle])
+  }, [compact, settle, singleSidebar])
 
   useEffect(() => {
     return () => {
@@ -486,14 +494,14 @@ function useGlobalNavResize() {
   // Mirror live sidebar width onto :root so workspace frames, overlays, and status bar stay aligned.
   useLayoutEffect(() => {
     const root = document.documentElement
-    root.style.setProperty('--portal-rail-width', `${effectiveWidth}px`)
+    root.style.setProperty('--portal-rail-width', singleSidebar && collapsed && !compact ? '0px' : `${effectiveWidth}px`)
     root.dataset.globalNavCollapsed = collapsed ? 'true' : 'false'
 
     return () => {
       root.style.removeProperty('--portal-rail-width')
       delete root.dataset.globalNavCollapsed
     }
-  }, [collapsed, effectiveWidth])
+  }, [collapsed, effectiveWidth, singleSidebar, compact])
 
   // `[` toggles the global nav sidebar between collapsed (80px) and remembered expanded width (§4).
   // Capture phase runs ahead of chat type-to-focus in use-keybinds.ts so `[` works on Chat too.
@@ -797,7 +805,7 @@ function useGlobalNavResize() {
 /** The redesign's global nav sidebar (HADESK-265 / Figma 2660:22050, HADESK-326): a 200px default
  *  labelled sidebar that resizes 200–360px and collapses to an 80px icon strip, one row tree at
  *  every width so the glyphs and their labels interpolate instead of swapping. */
-export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRail, chats, footer }: SimplifiedGlobalNavProps) {
+export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRail, singleSidebar = false, railAgents, chats, footer }: SimplifiedGlobalNavProps) {
   const { t } = useI18n()
   const { pathname, search } = useLocation()
   const focusedSessionIsTile = useStore($focusedSessionIsTile)
@@ -829,7 +837,7 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
     suppressHover,
     tipOpen,
     toggleNav
-  } = useGlobalNavResize()
+  } = useGlobalNavResize(singleSidebar)
   const routeView =
     pathname === SETTINGS_ROUTE && new URLSearchParams(search).get('agentProfile')
       ? 'profiles'
@@ -991,6 +999,7 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
     <nav
       aria-label={t.updates.appName}
       className="portal-rail portal-global-nav shrink-0"
+      data-single-sidebar={singleSidebar || undefined}
       data-current-view={view}
       data-collapsed={collapsed ? 'true' : 'false'}
       data-dragging={dragging ? 'true' : undefined}
@@ -1003,8 +1012,9 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
       style={{ ...navProgressStyle(effectiveWidth, direction), width: `${effectiveWidth}px` }}
     >
       <div className="portal-nav-header" data-slot="global-nav-header">
-        <GlobalNavWingBadge collapsed={collapsed} compact={compact} navId={navId} onToggle={toggleNav} />
-        <span className="portal-nav-brand">SMPL AI</span>
+        <GlobalNavWingBadge collapsed={collapsed} compact={compact || singleSidebar} navId={navId} onToggle={toggleNav} />
+        <span className="portal-nav-brand">SMPL<span className="smpl-wordmark-ai"> AI</span></span>
+        {singleSidebar && !collapsed && <PortalFilterMenu />}
         <Tip label={t.titlebar.search}>
           <Button
             aria-hidden={progress < 1 ? true : undefined}
@@ -1019,8 +1029,16 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
             <Search className="size-4" />
           </Button>
         </Tip>
+        {singleSidebar && (
+          <Button aria-controls={navId + '-menu'} aria-expanded={!collapsed}
+            aria-label={collapsed ? t.titlebar.showSidebar : t.titlebar.hideSidebar}
+            className="smpl-sidebar-toggle" onClick={toggleNav} size="icon-xs"
+            title={collapsed ? t.titlebar.showSidebar : t.titlebar.hideSidebar} type="button" variant="ghost">
+            <Codicon name={collapsed ? 'layout-sidebar-left-off' : 'layout-sidebar-left'} />
+          </Button>
+        )}
       </div>
-      <div className="smpl-nav-scroll">
+      <div className="smpl-nav-scroll" id={navId + '-menu'}>
         <div className="portal-rail-group" data-slot="rail-core">
           {primaryItems.map(item => (
             <Fragment key={item.id}>
@@ -1029,6 +1047,15 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
                   onFallback={() => onNavigate({ id: 'new-session', action: 'new-session', label: t.sidebar.nav['new-session'], icon: item.icon })}
                   onSplit={onNewSessionSplit}
                 />
+              ) : item.area === 'profiles' && singleSidebar ? (
+                <>
+                  <RailAgentTab.Provider value={(agent, openBot) => {
+                    if (isOverlayView(routeView)) onNavigate(coreItem(anchored[0]))
+                    if (openBot) openBot()
+                    else onNewSessionSplit?.('center', newSessionSplitTarget(agent))
+                  }}>{railAgents}</RailAgentTab.Provider>
+                  {chats}
+                </>
               ) : item.area === 'profiles' && onNewSessionSplit ? (
                 <GlobalNavAgents
                   active={item.active}
@@ -1042,10 +1069,10 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
                   <item.icon />
                 </GlobalNavAgents>
               ) : renderRailItem(item)}
-              {item.area === 'inbox' && progress === 1 && chats}
+              {!singleSidebar && item.area === 'inbox' && progress === 1 && chats}
             </Fragment>
           ))}
-          {!primaryItems.some(item => item.area === 'inbox') && progress === 1 && chats}
+          {!singleSidebar && !primaryItems.some(item => item.area === 'inbox') && progress === 1 && chats}
         </div>
         {pluginItems.length > 0 && (
           <>

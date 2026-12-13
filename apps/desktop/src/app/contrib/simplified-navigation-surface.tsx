@@ -60,12 +60,12 @@ function NavigationWithChatSidebar(props: Props) {
   // navigation where it sits, and a sidebar that came and went under a row's hover moved the page.
   useLayoutEffect(() => {
     const offChat = covering ? coveredPageLayout : pageLayout
-    setPaneRouteCollapsed('sessions', offChat || recoveryHoldsSidebar)
+    setPaneRouteCollapsed('sessions', sidebarChats === 'single' || offChat || recoveryHoldsSidebar)
     setChatToolsOffRoute(offChat)
-  }, [covering, coveredPageLayout, pageLayout, recoveryHoldsSidebar])
+  }, [covering, coveredPageLayout, pageLayout, recoveryHoldsSidebar, sidebarChats])
   useLayoutEffect(() => {
-    setTreePaneHidden('sessions', userHidden)
-  }, [userHidden, hiddenPanes])
+    setTreePaneHidden('sessions', sidebarChats === 'single' || userHidden)
+  }, [userHidden, hiddenPanes, sidebarChats])
   useLayoutEffect(
     () => () => {
       setPaneRouteCollapsed('sessions', false)
@@ -76,7 +76,7 @@ function NavigationWithChatSidebar(props: Props) {
 
   return (
     <div className="flex shrink-0" style={{ '--titlebar-height': `${titlebarHeight}px` } as CSSProperties}>
-      <SimplifiedGlobalNav {...props} newChatInRail={sidebarChats} />
+      <SimplifiedGlobalNav {...props} newChatInRail={Boolean(sidebarChats)} singleSidebar={sidebarChats === 'single'} />
       <ShellSheetController />
     </div>
   )

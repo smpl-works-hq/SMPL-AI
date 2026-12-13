@@ -38,7 +38,7 @@ export const $chatLayoutPicked = atom(false)
 
 let previousLayout: {
   id: string
-  sidebarChats: boolean
+  sidebarChats: ReturnType<typeof $sidebarChats.get>
   tree: LayoutNode | null
   panes: Record<string, PaneStateSnapshot>
   placed: ReadonlySet<string>

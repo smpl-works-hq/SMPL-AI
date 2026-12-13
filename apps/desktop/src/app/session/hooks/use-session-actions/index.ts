@@ -872,6 +872,7 @@ export function useSessionActions({
         anchor?: string
         before?: null | string
         cwd?: null | string
+        onCreated?: (storedSessionId: string) => void
         /** Bind the create to the armed project New chat (`$pendingPortalProjectForNewChat`). */
         claimPendingProject?: boolean
         listed?: boolean
@@ -1069,6 +1070,7 @@ export function useSessionActions({
         }
 
         focusOpenSession(stored, workspaceScope)
+        options?.onCreated?.(stored)
 
         if (listed) {
           broadcastSessionsChanged()

@@ -2,14 +2,14 @@ import { useStore } from '@nanostores/react'
 import { lazy, type ReactNode, Suspense, useLayoutEffect, useRef, useState } from 'react'
 
 import type { AgentSettingsOwner } from '@/app/agent-settings/data'
-import { SETTINGS_ROUTE } from '@/app/routes'
+import { PROFILES_ROUTE, SETTINGS_ROUTE } from '@/app/routes'
 import { useStableNavigate } from '@/app/stable-navigate'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tip } from '@/components/ui/tooltip'
 import type { SessionInfo } from '@/hermes'
 import { useI18n } from '@/i18n'
-import { Plus } from '@/lib/icons'
+import { Plus, Settings } from '@/lib/icons'
 import { $hiddenSidebarAgents, $sidebarAgentScroll } from '@/store/agent-sidebar-preferences'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $activeConnectionId, selectConnection } from '@/store/connections'
@@ -46,6 +46,7 @@ interface SimplifiedAgentListProps {
   pinnedKeys?: ReadonlySet<string>
   /** The header's own action, ahead of New agent: New group chat while an empty Group chats stands
    *  down (HADESK-132). */
+  inRail?: boolean
   headerAction?: ReactNode
   onToggle: (id: string, open: boolean) => void
   onResumeSession: (id: string, row?: SessionInfo) => void
@@ -268,6 +269,9 @@ export function SimplifiedAgentList(props: SimplifiedAgentListProps) {
   const { t } = useI18n()
   const { openAgent, pending } = useOpenAgent(props.agents.owner)
   const scroll = useAgentScroll(props)
+  const navigate = useStableNavigate()
+  const [unfolded, setUnfolded] = useState(false)
+  const open = !props.inRail || unfolded || Boolean(props.query.trim())
   const hidden = useStore($hiddenSidebarAgents)
   // The New agent dialog's owner: an agent of the machine whose "+" opened it.
   const [creating, setCreating] = useState<AgentSettingsOwner | null>(null)
@@ -307,13 +311,17 @@ export function SimplifiedAgentList(props: SimplifiedAgentListProps) {
         action={
           <>
             {props.headerAction}
+            {props.inRail && <button className="smpl-agent-manage" aria-label={t.profiles.manageProfiles}
+              title={t.profiles.manageProfiles} onClick={() => void navigate(PROFILES_ROUTE)} type="button"><Settings size={15} /></button>}
             {!rowsShown && offers.length > 0 && <NewAgentFallback offers={offers} onPick={setCreating} />}
           </>
         }
         count={listed}
+        open={props.inRail ? open : undefined}
+        onToggle={props.inRail ? () => setUnfolded(!open) : undefined}
         label={t.simplifiedAgents.agents}
       />
-      <div className="portal-section-body">
+      <div className="portal-section-body" hidden={!open}>
         <RevealRowContext.Provider value={props.revealSession ?? null}>
           <PortalAgentGroups
             {...props}

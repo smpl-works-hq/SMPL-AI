@@ -11,7 +11,7 @@ import * as profile from '@/store/profile'
 import { $selectedStoredSessionId } from '@/store/session'
 import { $sessionTiles } from '@/store/session-states'
 
-import { SimplifiedBotChatRow } from './simplified-bot-chat-row'
+import { RailAgentTab, SimplifiedBotChatRow } from './simplified-bot-chat-row'
 
 vi.mock('@/plugins/hermes-bots/roster-actions', () => ({ openRosterBot: vi.fn(async () => true) }))
 
@@ -187,4 +187,15 @@ it('shows only the bare chat count on a slim or rows card while a screen reader 
   expect(screen.getByRole('button', { description: '3 chats' })).toBe(counted)
   expect(empty.querySelector('.portal-agent-subtitle [aria-hidden]')?.textContent).toBe('')
   expect(screen.getByRole('button', { description: 'No chats yet' })).toBe(empty)
+})
+
+it('opens the selected agent in a tab from the single sidebar', () => {
+  const open = vi.fn((_agent, openBot?: () => void) => openBot?.())
+  render(<RailAgentTab.Provider value={open}><SimplifiedBotChatRow agent={agent} /></RailAgentTab.Provider>)
+  fireEvent.click(screen.getByRole('button', { name: 'Alpha' }))
+  expect(open).toHaveBeenCalledWith(agent, expect.any(Function))
+  expect(openRosterBot).toHaveBeenCalledWith(expect.objectContaining({ name: 'alpha' }), { intent: 'tab', label: 'Alpha' })
+  act(() => $pluginRecords.set({}))
+  fireEvent.click(screen.getByRole('button', { name: 'Alpha' }))
+  expect(open).toHaveBeenLastCalledWith(agent, undefined)
 })

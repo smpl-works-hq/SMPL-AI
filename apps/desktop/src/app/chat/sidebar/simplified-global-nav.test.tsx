@@ -9,7 +9,7 @@ import { $layoutTree, $sidebarChats, noteActiveTreeGroup } from '@/components/pa
 import { RootTooltipProvider } from '@/components/ui/tooltip'
 import type { CronJob } from '@/hermes'
 import { en } from '@/i18n/en'
-import { $localFolderProjects, addLocalFolder } from '@/store/local-folder-projects'
+import { $localFolderProjects, saveFolderProject } from '@/store/local-folder-projects'
 import { $cronJobs } from '@/store/cron'
 import {
   $globalNavCollapsed,
@@ -136,7 +136,7 @@ it('starts local project chats in the folder and opens chats from different prof
   const remote = makeSessionInfo({ id: 'remote', title: 'On server', cwd: root, profile: 'writer', connection_id: 'server' })
   try {
     $localFolderProjects.set([])
-    addLocalFolder(root)
+    saveFolderProject('Report', [root])
     $sessions.set([first, second, remote])
     render(<MemoryRouter><RootTooltipProvider><GlobalNavChats onLoadMore={vi.fn()} onNewProjectChat={start} onResumeSession={resume} /></RootTooltipProvider></MemoryRouter>)
     const projects = within(screen.getByRole('region', { name: en.sidebar.projects.sectionLabel }))
@@ -144,7 +144,7 @@ it('starts local project chats in the folder and opens chats from different prof
     fireEvent.click(projects.getByRole('button', { name: 'Report' }))
     expect(projects.queryByText('Draft paper')).toBeNull()
     fireEvent.click(projects.getByRole('button', { name: 'New chat in Report' }))
-    expect(start).toHaveBeenCalledWith(root, expect.objectContaining({ connectionId: 'local', profile: expect.any(String) }))
+    expect(start).toHaveBeenCalledWith(root, expect.objectContaining({ connectionId: 'local', profile: expect.any(String) }), $localFolderProjects.get()[0].id)
     fireEvent.click(projects.getByRole('button', { name: 'Draft paper' }))
     expect(resume).toHaveBeenCalledWith('draft', second)
     fireEvent.click(projects.getByRole('button', { name: 'Field notes' }))

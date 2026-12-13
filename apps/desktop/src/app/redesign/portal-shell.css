@@ -908,7 +908,7 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   color: var(--portal-nav-ink);
 }
 
-.smpl-folder-name, .smpl-folder-row form {
+.smpl-folder-name {
   flex: 1;
   min-width: 0;
 }
@@ -921,7 +921,6 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 
 .smpl-folder-row svg { flex-shrink: 0; }
 .smpl-folder-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.smpl-folder-row input { width: 100%; background: var(--ui-bg-input); color: var(--ui-text-primary); }
 .smpl-folder-row button { border-radius: var(--portal-radius-control); }
 .smpl-folder-action { justify-content: center; width: 1.5rem; height: 1.75rem; }
 .smpl-project-chats { margin-inline-start: 0.75rem; border-inline-start: 1px solid var(--portal-stroke-divider); }
@@ -2297,4 +2296,120 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
   letter-spacing: var(--portal-tracking-ui);
   line-height: 1.4;
   text-align: center;
+}
+
+/* The single-sidebar layout keeps the window controls on the workspace side. */
+:root[data-shell='portal'] [data-slot='global-nav'][data-single-sidebar] {
+  --smpl-nav-top: max(.375rem, var(--window-native-top, 0px));
+  padding-block-start: var(--smpl-nav-top);
+}
+/* Windows puts its caption buttons at the far right. The left header can use the top row. */
+:root[data-shell='portal'][data-window-controls-end] [data-slot='global-nav'][data-single-sidebar] {
+  --smpl-nav-top: .375rem;
+}
+:root[data-shell='portal'] [data-single-sidebar] .portal-nav-header {
+  gap: .15rem;
+  padding-inline: 0;
+  margin-bottom: .25rem;
+}
+.smpl-wordmark-ai { margin-inline-start: .12em; }
+:root[data-shell='portal'] [data-single-sidebar] .portal-nav-wing-badge { width: 1.4rem; }
+:root[data-shell='portal'] [data-single-sidebar] .portal-nav-brand { font-size: 1.125rem; }
+:root[data-shell='portal'] [data-single-sidebar] .portal-nav-header :is(button, [data-slot='portal-sidebar-filter-toggle']) {
+  width: 1.45rem;
+  height: 1.65rem;
+  flex: none;
+  padding: 0;
+  background: transparent;
+  color: var(--portal-nav-ink);
+}
+:root[data-shell='portal'] [data-single-sidebar] .portal-nav-header button:hover,
+:root[data-shell='portal'] [data-single-sidebar] .portal-nav-header button:focus-visible {
+  background: var(--portal-nav-fill-hover);
+}
+:root[data-shell='portal']:has([data-single-sidebar]) [data-slot='layout-tree'] {
+  border: 0;
+  border-inline-start: 1px solid var(--portal-stroke-divider);
+}
+:root[data-shell='portal']:has([data-single-sidebar]) [data-slot='layout-cover']::before,
+:root[data-shell='portal']:has([data-single-sidebar]) [data-slot='layout-cover']::after,
+:root[data-shell='portal']:has([data-single-sidebar]) [data-tree-group] > [data-panel-header]:has(.portal-chat-bar-tools)::after {
+  content: none;
+}
+:root[data-shell='portal']:has([data-single-sidebar]) [data-panel-header]:has(.portal-chat-bar-tools),
+:root[data-shell='portal']:has([data-single-sidebar]) .portal-simple-panel-toggle-wrap {
+  border-block: 0;
+  box-shadow: none;
+}
+.smpl-rail-agent-list.portal-sidebar,
+.smpl-rail-agent-list .portal-sidebar-content,
+.smpl-rail-agent-list .portal-sidebar-sections,
+.smpl-rail-agent-list .portal-section,
+.smpl-rail-agent-list .portal-section-body,
+.smpl-rail-agent-list .portal-section-scroll {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  flex: none;
+  overflow: visible;
+}
+.smpl-rail-agent-list.portal-sidebar { width: 100%; }
+.portal-sidebar.smpl-rail-agent-list [data-slot='agent-section'] { flex: none; min-height: 0; }
+[data-single-sidebar] .smpl-nav-chats {
+  border-top: 0;
+  margin-block-start: 0;
+  padding-block-start: .125rem;
+}
+@media (hover: hover) {
+  .smpl-rail-agent-list [data-slot='agent-section']:not(:hover, :focus-within) .smpl-agent-manage { opacity: 0; }
+  [data-single-sidebar] .smpl-folder-row:not(:hover, :focus-within) .smpl-folder-action:not([data-state='open']) { width: 0; }
+}
+:root[data-shell='portal'] [data-single-sidebar][data-slot='global-nav']::before {
+  block-size: var(--smpl-nav-top);
+}
+.smpl-rail-agent-list .portal-sidebar-content { padding: 0; gap: .2rem; }
+.smpl-rail-agent-list .portal-sidebar-sections { gap: .2rem; }
+.smpl-rail-agent-list .portal-section-header { padding: 0 .25rem; gap: .2rem; }
+.smpl-rail-agent-list .portal-sidebar-head {
+  margin: 0;
+  padding: 0;
+  width: auto;
+  min-height: 0;
+  -webkit-app-region: no-drag;
+}
+.smpl-rail-agent-list .portal-sidebar-head button, .smpl-agent-manage {
+  width: 1.45rem;
+  height: 1.45rem;
+  display: inline-grid;
+  place-items: center;
+  color: var(--portal-nav-ink);
+  background: transparent;
+}
+.smpl-rail-agent-list .portal-sidebar-content:has([data-slot='agent-section'] .portal-section-title[aria-expanded='false']) > .portal-sidebar-empty {
+  display: none;
+}
+.smpl-rail-agent-list .portal-section-body[hidden] { display: none; }
+@media (min-width: 640px) {
+  :root[data-shell='portal'] [data-single-sidebar][data-collapsed='true'].portal-rail {
+    width: 0 !important;
+    min-inline-size: 0;
+    padding: 0;
+    overflow: visible;
+    z-index: 3;
+  }
+  :root[data-shell='portal'] [data-single-sidebar][data-collapsed='true'] > :not(.portal-nav-header),
+  :root[data-shell='portal'] [data-single-sidebar][data-collapsed='true'] .portal-nav-header > :not(.smpl-sidebar-toggle) {
+    display: none;
+  }
+  :root[data-shell='portal'] [data-single-sidebar][data-collapsed='true'] .portal-nav-header {
+    position: absolute;
+    inset-block-start: var(--smpl-nav-top);
+    inset-inline-start: .375rem;
+    width: auto;
+  }
+  :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-window-top] > [data-panel-header],
+  :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-slot='page-toolbar'] {
+    padding-inline-start: 2.5rem;
+  }
+  :root[data-shell='portal']:has([data-single-sidebar][data-collapsed='true']) [data-slot='layout-tree'] { border-inline-start: 0; }
 }

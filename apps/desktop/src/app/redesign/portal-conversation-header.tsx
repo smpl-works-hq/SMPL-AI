@@ -16,6 +16,7 @@ import type { ZoneHeaderHook } from '@/components/pane-shell/tree/renderer/zone-
 import {
   $layoutTree,
   $narrowViewport,
+  $sidebarChats,
   $paneVisible,
   activateTreePane,
   closeTabPane
@@ -402,6 +403,9 @@ function PortalCompactNavToggle({ paneId }: { paneId: string }) {
   const { t } = useI18n()
   const { left } = useSidebarEdges()
   const page = useStore($workspaceIsPage)
+  const single = useStore($sidebarChats) === 'single'
+
+  if (single) return <PortalCompactPageNavToggle />
 
   if (isOverlayView(appViewForPath(pathname)) || (paneId === 'workspace' && page)) {
     return null
@@ -473,7 +477,9 @@ export function PortalChatsToggle({ variant = 'chrome' }: { variant?: 'chrome' |
   const open = narrow ? overlayPanes.has(CHAT_SIDEBAR_PANE_ID) : sidebarOpen
   const label = open ? t.simplifiedAgents.hideChats : t.simplifiedAgents.showChats
 
-  if (variant === 'chrome' && compact) {
+  const single = useStore($sidebarChats) === 'single'
+  if (single && compact && variant === 'simple') return <PortalCompactPageNavToggle />
+  if (single || (variant === 'chrome' && compact)) {
     return null
   }
 

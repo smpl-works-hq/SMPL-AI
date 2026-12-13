@@ -154,3 +154,19 @@ it('never writes another window’s layout when a scope switch arrives from that
   b.change(classic('advanced'))
   expect(window.localStorage.getItem(`${LAYOUT_KEYS.tree}.portal`)).toBe('"mid-resize"')
 })
+
+it('upgrades the stock portal layout once and preserves named layouts and later selections', () => {
+  const preset = LAYOUT_KEYS.preset + '.portal'
+  const rail = LAYOUT_KEYS.sidebarChats + '.portal'
+  localStorage.setItem(preset, 'default')
+  localStorage.setItem(preset + '.simple', 'user-my-layout')
+  createLayoutPersistence(portal('advanced'), true)
+  expect(localStorage.getItem(preset)).toBe('single-sidebar')
+  expect(localStorage.getItem(rail)).toBe('single')
+  expect(localStorage.getItem(preset + '.simple')).toBe('user-my-layout')
+  localStorage.setItem(preset, 'default')
+  localStorage.setItem(rail, 'false')
+  createLayoutPersistence(portal('advanced'), true)
+  expect(localStorage.getItem(preset)).toBe('default')
+  expect(localStorage.getItem(rail)).toBe('false')
+})

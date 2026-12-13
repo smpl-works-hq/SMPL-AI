@@ -19,7 +19,7 @@ import { type InterfaceMode, modeLayout } from '@/store/interface-mode'
 import { notify } from '@/store/notifications'
 import { clearAllPaneSizeOverrides } from '@/store/panes'
 import { $portalShell, $shellChoice, rendersPortalShell } from '@/store/shell-variant'
-import { isBrowserWindow, isSecondaryWindow } from '@/store/windows'
+import { isAuxiliaryWindow, isBrowserWindow, isSecondaryWindow } from '@/store/windows'
 
 import { $workspaceMode, $workspaceOwnerKey, workspaceScopeKey } from '../workspace-scope'
 
@@ -83,12 +83,19 @@ function persist(tree: LayoutNode | null) {
  *  own routed session. */
 export const $layoutTree = modeLayout.atom<LayoutNode | null>(
   LAYOUT_KEYS.tree,
-  () => defaultTrees[modeLayout.mode],
+  () => defaultTrees[modeLayout.scope.shell === 'portal' ? 'simple' : modeLayout.mode],
   Codecs.json(parsed =>
-    isLayoutNode(parsed) ? normalize(migratePersistedTree(parsed)) : defaultTrees[modeLayout.mode]
+    isLayoutNode(parsed) ? normalize(migratePersistedTree(parsed)) : defaultTrees[modeLayout.scope.shell === 'portal' ? 'simple' : modeLayout.mode]
   ),
   true
 )
+
+function defaultPresetId() {
+  if (modeLayout.scope.shell === 'portal' && !isAuxiliaryWindow()) return 'single-sidebar'
+  return modeLayout.mode === 'simple' ? 'sidebar-left' : 'default'
+}
+
+export type SidebarArrangement = boolean | 'single'
 
 /**
  * Which layout preset the current tree came from; `'custom'` after the user
@@ -96,12 +103,15 @@ export const $layoutTree = modeLayout.atom<LayoutNode | null>(
  */
 export const $activePresetId = modeLayout.atom(
   LAYOUT_KEYS.preset,
-  () => (modeLayout.mode === 'simple' ? 'sidebar-left' : 'default'),
+  defaultPresetId,
   Codecs.text
 )
 
 // The rail arrangement survives edits that mark the tree as custom.
-export const $sidebarChats = modeLayout.atom(LAYOUT_KEYS.sidebarChats, () => false, Codecs.bool)
+export const $sidebarChats = modeLayout.atom<SidebarArrangement>(
+  LAYOUT_KEYS.sidebarChats, () => $activePresetId.get() === 'single-sidebar' ? 'single' : false,
+  { decode: raw => raw === 'single' ? 'single' : raw === 'true', encode: String }
+)
 
 export function markActivePreset(id: string) {
   $activePresetId.set(id)
@@ -1335,7 +1345,7 @@ function adoptMissingPanes(
 export function declareDefaultTree(tree: LayoutNode, simpleTree: LayoutNode = tree) {
   defaultTrees.advanced = tree
   defaultTrees.simple = simpleTree
-  const defaultTree = defaultTrees[modeLayout.mode]!
+  const defaultTree = defaultTrees[modeLayout.scope.shell === 'portal' ? 'simple' : modeLayout.mode]!
   const current = $layoutTree.get()
 
   if (!current) {
@@ -2199,7 +2209,7 @@ export function persistTree() {
 
 export function resetLayoutTree() {
   persist(null)
-  $sidebarChats.set(false)
+  $sidebarChats.set(defaultPresetId() === 'single-sidebar' ? 'single' : false)
   clearAllPaneSizeOverrides()
   // Reset restores EVERYTHING — closed panes included — and hands pane
   // placement back to the app (user-placed pins cleared).
@@ -2212,8 +2222,8 @@ export function resetLayoutTree() {
     setStripTabHidden(paneId, false)
   }
 
-  $layoutTree.set(defaultTrees[modeLayout.mode])
-  markActivePreset(modeLayout.mode === 'simple' ? 'sidebar-left' : 'default')
+  $layoutTree.set(defaultTrees[modeLayout.scope.shell === 'portal' ? 'simple' : modeLayout.mode])
+  markActivePreset(defaultPresetId())
   // Owners PRE-PLACE their panes into the fresh default (session tiles stack
   // into main as tabs) FIRST, so generic adoption sees them already in-tree
   // and never scatters them to their old edges.

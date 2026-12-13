@@ -22,6 +22,7 @@ import {
   $hiddenTreePanes,
   $layoutTree,
   $sidebarChats,
+  type SidebarArrangement,
   $userPlacedPanes,
   applyTree,
   markActivePreset,
@@ -43,7 +44,7 @@ export interface LayoutPresetSpec extends Tiered {
   listed?: false
   order: number
   resting?: readonly string[]
-  sidebarChats?: boolean
+  sidebarChats?: SidebarArrangement
   title: string
   tree: LayoutNode
 }
@@ -75,7 +76,7 @@ function rememberSpec(id: string, { resting, sidebarChats, tier }: PresetOptions
 /** User decks have no tier, so every shelf carries them. */
 export const layoutPresetTier = (id: string) => specs.get(id)?.tier
 
-export const layoutPresetHasSidebarChats = (id: string) => specs.get(id)?.sidebarChats === true
+export const layoutPresetHasSidebarChats = (id: string) => Boolean(specs.get(id)?.sidebarChats)
 
 const NO_RESTING: ReadonlySet<string> = new Set()
 
@@ -93,7 +94,7 @@ writeKey('hermes.desktop.layoutPresets.v1', null)
 interface StoredPreset {
   name: string
   resting?: string[]
-  sidebarChats?: boolean
+  sidebarChats?: SidebarArrangement
   tree: LayoutNode
 }
 
@@ -127,7 +128,7 @@ function loadUserPresets(): Record<string, StoredPreset> {
       healed = true
     }
 
-    out[id] = { name: preset.name, resting, tree, ...(preset.sidebarChats === true && { sidebarChats: true }) }
+    out[id] = { name: preset.name, resting, tree, ...((preset.sidebarChats === true || preset.sidebarChats === 'single') && { sidebarChats: preset.sidebarChats }) }
     rememberSpec(id, out[id])
   }
 
@@ -190,7 +191,7 @@ export function saveLayoutPresetTree(name: string, tree: LayoutNode, resting: re
     name: trimmed,
     tree: geometry,
     resting: stripPresetResting(resting, geometry),
-    ...($sidebarChats.get() && { sidebarChats: true })
+    sidebarChats: $sidebarChats.get()
   }
   persistUserPresets(userPresets)
   rememberSpec(id, userPresets[id])
@@ -245,7 +246,7 @@ export function applyLayoutPreset(id: string, tree: LayoutNode) {
     return
   }
 
-  const sidebarChats = layoutPresetHasSidebarChats(id)
+  const sidebarChats = specs.get(id)?.sidebarChats ?? false
   $sidebarChats.set(sidebarChats)
   if (sidebarChats) {
     setGlobalNavCollapsed(false)

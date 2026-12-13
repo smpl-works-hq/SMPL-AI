@@ -32,7 +32,7 @@ import { sessionAgentKey, useSimplifiedOwner } from './use-simplified-agents'
 import { useSidebarPinRows } from './use-simplified-pin-writes'
 
 interface Props {
-  onNewProjectChat: (path: string, owner: AgentProfileRoute) => void
+  onNewProjectChat: (path: string | undefined, owner: AgentProfileRoute, projectId: string) => void
   onLoadMore: () => Promise<void> | void
   onResumeSession: (id: string, row: SessionInfo) => void
 }
@@ -41,7 +41,7 @@ export function GlobalNavChats({ onNewProjectChat, onLoadMore, onResumeSession }
   const { t } = useI18n()
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const showLooseChats = useStore($sidebarChats)
+  const showLooseChats = useStore($sidebarChats) === true
   const projects = useStore($localFolderProjects)
   const registry = useStore($connectionsRegistry)
   const connection = useStore($connection)
@@ -78,12 +78,12 @@ export function GlobalNavChats({ onNewProjectChat, onLoadMore, onResumeSession }
     }
   }
 
-  function startProjectChat(path: string) {
+  function startProjectChat(id: string, path?: string) {
     uncoverChat()
     onNewProjectChat(path, {
       connectionId: localServing && owner ? owner : LOCAL_CONNECTION_ID,
       profile: localServing ? $activeGatewayProfile.get() || 'default' : 'default'
-    })
+    }, id)
   }
 
   function openChat(row: SessionInfo) {
@@ -118,9 +118,9 @@ export function GlobalNavChats({ onNewProjectChat, onLoadMore, onResumeSession }
       <section aria-label={t.sidebar.projects.sectionLabel} className="smpl-nav-chats">
         <div className="smpl-nav-chats-heading"><span>{t.sidebar.projects.sectionLabel}</span><AddFolderProject /></div>
         {projects.map(project => {
-          const chats = grouped.get(project.path) ?? []
+          const chats = grouped.get(project.id) ?? []
           return (
-            <FolderProjectRow count={chats.length} key={project.path} onNewChat={startProjectChat} project={project}>
+            <FolderProjectRow count={chats.length} key={project.id} onNewChat={path => startProjectChat(project.id, path)} project={project}>
               {chats.map(renderChat)}
             </FolderProjectRow>
           )

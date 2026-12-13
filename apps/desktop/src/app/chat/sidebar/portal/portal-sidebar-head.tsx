@@ -74,7 +74,7 @@ function useFilterInHeader(searchOpen: boolean): boolean {
 
 /** The chats column header (HADESK-265): "Chats" heading (brand lives in the Global Nav Sidebar),
  *  with filter & search controls at the end. */
-export function PortalSidebarHead({ search }: { search: PortalSidebarSearch }) {
+export function PortalSidebarHead({ search, agentsOnly = false }: { search: PortalSidebarSearch; agentsOnly?: boolean }) {
   const { t } = useI18n()
   const filterInHeader = useFilterInHeader(search.open)
   const hasUnreadFinished = useStoreSelector($unreadFinishedSessionIds, ids => ids.length > 0)
@@ -85,9 +85,9 @@ export function PortalSidebarHead({ search }: { search: PortalSidebarSearch }) {
 
   return (
     <div className="portal-sidebar-head" data-window-drag="">
-      <div className="portal-sidebar-brand">
+      {!agentsOnly && <div className="portal-sidebar-brand">
         <span className="portal-sidebar-wordmark">{t.simplifiedAgents.chats}</span>
-      </div>
+      </div>}
       <div className="flex shrink-0 items-center gap-1 [-webkit-app-region:no-drag]" data-slot="portal-sidebar-head-actions">
         {hasUnread ? (
           <Tip label={t.sidebar.markAllRead}>
@@ -105,7 +105,7 @@ export function PortalSidebarHead({ search }: { search: PortalSidebarSearch }) {
             </Button>
           </Tip>
         ) : null}
-        {filterInHeader && <PortalFilterMenu />}
+        {!agentsOnly && filterInHeader && <PortalFilterMenu />}
         <Tip label={t.sidebar.searchAria}>
           <Button
             aria-controls={search.open ? search.id : undefined}

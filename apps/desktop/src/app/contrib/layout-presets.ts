@@ -102,6 +102,13 @@ export function registerLayoutPresets() {
     removeSidebarPreset?.()
     removeSidebarPreset = portal
       ? registerBundledPresets([{
+          id: 'single-sidebar',
+          title: 'Single sidebar (default)',
+          order: -10,
+          tree: BASIC_TREE,
+          resting: ['sessions', ...BASIC_RESTING],
+          sidebarChats: 'single'
+        }, {
           id: 'sidebar-chats',
           title: 'Sidebar chats',
           order: 2,
@@ -121,7 +128,7 @@ export function registerLayoutPresets() {
       resting: BASIC_RESTING,
       tier: 'simple'
     },
-    { id: 'default', title: 'Default', order: 0, tree: DEFAULT_TREE, tier: 'advanced' },
+    { id: 'default', title: 'Standard', order: 0, tree: DEFAULT_TREE, tier: 'advanced' },
     { id: 'basic', title: 'Basic', order: 5, tree: BASIC_TREE, resting: BASIC_RESTING, tier: 'advanced' },
     { id: 'focus', title: 'Focus', order: 10, tree: FOCUS_TREE, resting: ['terminal'], tier: 'advanced' },
     {

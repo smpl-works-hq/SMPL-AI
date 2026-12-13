@@ -460,7 +460,7 @@ function buildAgentChatLimits(
   })
 }
 
-export function PortalSidebar(props: ComponentProps<typeof ChatSidebar>) {
+export function PortalSidebar({ inRail = false, ...props }: ComponentProps<typeof ChatSidebar> & { inRail?: boolean }) {
   const newChatInRail = useStore($sidebarChats) && !isAuxiliaryWindow()
   const gatewayState = useStore($gatewayState)
   const snapshotRefreshing = useStore($sidebarSnapshotRefreshing)
@@ -760,12 +760,16 @@ export function PortalSidebar(props: ComponentProps<typeof ChatSidebar>) {
           )}
           {groups && <PortalGroupChats matches={groups} />}
           <SimplifiedAgentList
+            inRail={inRail}
             agents={agents}
             allSessions={all}
             expanded={expanded}
             filtering={statusOrArchivedFiltering}
             hasMore={agentHasMore}
-            headerAction={noGroupChats ? <PortalNewGroupChatAction variant="chat-plus" /> : undefined}
+            headerAction={<>
+              {inRail && <PortalSidebarHead search={searchBox} agentsOnly />}
+              {noGroupChats && <PortalNewGroupChatAction variant="chat-plus" />}
+            </>}
             hideMessaging={hideMessaging}
             onNewSessionSplit={props.onNewSessionSplit}
             onResumeSession={shared.onResumeSession}
@@ -938,9 +942,9 @@ export function PortalSidebar(props: ComponentProps<typeof ChatSidebar>) {
   }
 
   return (
-    <Sidebar className="portal-sidebar" collapsible="none" data-tour="sessions-sidebar">
+    <Sidebar className={inRail ? "portal-sidebar smpl-rail-agent-list" : "portal-sidebar"} collapsible="none" data-tour="sessions-sidebar">
       <SidebarContent className="portal-sidebar-content">
-        <PortalSidebarHead search={searchBox} />
+        {!inRail && <PortalSidebarHead search={searchBox} />}
         {/* One slot under the header: New chat's row, or the search field in its place while it is
             out — never both, so the sections below keep their place when search opens (HADESK-53).
             SimplifiedNewSession stays mounted (`hidden`) so its `session.new` agent claim survives

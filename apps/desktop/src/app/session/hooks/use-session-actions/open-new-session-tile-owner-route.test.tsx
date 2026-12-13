@@ -130,6 +130,7 @@ describe('openNewSessionTile owner route', () => {
   it('creates a project chat tab on its local owner with the selected folder', async () => {
     const cwd = 'C:/Work/Report'
     const route = { connectionId: 'local', profile: 'default' }
+    const onCreated = vi.fn()
     const runtimeId = 'rt-local-folder'
     const storedSessionId = 'stored-local-folder'
     const previousFolders = $draftTabFolders.get()
@@ -145,13 +146,14 @@ describe('openNewSessionTile owner route', () => {
       await waitFor(() => expect(handle).not.toBeNull())
 
       await act(async () => {
-        await handle!.openNewSessionTile('center', { cwd, listed: false, profile: route.profile, route })
+        await handle!.openNewSessionTile('center', { cwd, listed: false, onCreated, profile: route.profile, route })
       })
 
       const request = vi.mocked(requestGatewayForAgent).mock.calls.find(call => call[2] === 'session.create')
       expect(request?.slice(0, 4)).toEqual([
         'local', 'default', 'session.create', expect.objectContaining({ cwd, cwd_explicit: true })
       ])
+      expect(onCreated).toHaveBeenCalledWith(storedSessionId)
       expect($draftTabFolders.get()[runtimeId]).toBe(cwd)
       expect($sessionTiles.get()).toContainEqual(expect.objectContaining({ ownerRoute: route, storedSessionId }))
     } finally {

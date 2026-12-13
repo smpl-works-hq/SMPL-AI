@@ -1,5 +1,5 @@
 import { useStore } from '@nanostores/react'
-import { type ReactNode, useId } from 'react'
+import { createContext, type ReactNode, useContext, useId } from 'react'
 
 import { AgentOrb } from '@/components/ui/agent-orb'
 import { Codicon } from '@/components/ui/codicon'
@@ -20,6 +20,8 @@ import { $sessionTiles } from '@/store/session-states'
 
 import { startSimplifiedAgentSession } from './simplified-new-session-model'
 import type { SimplifiedAgent } from './use-simplified-agents'
+
+export const RailAgentTab = createContext<((agent: SimplifiedAgent, openBot?: () => void) => void) | null>(null)
 
 /** Whether Bot Mode's code is running in this window: enabled and loaded. An enabled plugin that failed
  *  (or has not finished) loading has nothing to route into, so the sidebar treats it as off. */
@@ -80,6 +82,7 @@ export function SimplifiedBotChatRow({
   count,
   onOpen
 }: SimplifiedBotChatRowProps) {
+  const openRailTab = useContext(RailAgentTab)
   const pending = useStore($pendingBotOpen)
   const roster = useStore($lastRoster)
   // An agent's own ongoing chat is Bot Mode's. With the plugin off the agent is still a profile:
@@ -133,6 +136,8 @@ export function SimplifiedBotChatRow({
 
           if (onOpen) {
             onOpen()
+          } else if (openRailTab) {
+            openRailTab(agent, botMode ? () => void openRosterBot(bot, { intent: 'tab', label: agent.label }) : undefined)
           } else if (botMode) {
             // The toast names the agent as this row does, never by another name the roster holds.
             void openRosterBot(bot, { label: agent.label })

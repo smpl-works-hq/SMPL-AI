@@ -11,6 +11,8 @@ import { useStore } from '@nanostores/react'
 import { type ComponentProps, memo, type ReactNode, Suspense, useMemo, useState } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router'
 
+import { $sidebarChats } from '@/components/pane-shell/tree/store'
+import { isAuxiliaryWindow } from '@/store/windows'
 import { ContribBoundary, ContribRender } from '@/contrib/react/boundary'
 import { useContributions } from '@/contrib/react/use-contributions'
 import { $activeConnectionId } from '@/store/connections'
@@ -117,15 +119,17 @@ function ConnectionsWorkspacePage({ setStatusbarItemGroup }: { setStatusbarItemG
 }
 export const SidebarSurface = memo(function SidebarSurface({
   actions,
-  currentView
+  currentView,
+  inRail = false
 }: {
+  inRail?: boolean
   actions: SidebarActions
   currentView: ComponentProps<typeof ChatSidebar>['currentView']
 }) {
   const latestActions = useMemo(() => latestSidebarActions(actions), [actions])
 
   const portal = usePortalShell()
-  const Sidebar = portal ? PortalSidebar : ChatSidebar
+  const singleSidebar = useStore($sidebarChats) === 'single' && !isAuxiliaryWindow()
   // Under a route overlay the redesign's sidebar is covered, and beside a page it is collapsed, but
   // never gone (route-cover.tsx, NavigationWithChatSidebar): it keeps the view it was showing, so moving
   // between pages and overlays never re-renders it.
@@ -137,7 +141,10 @@ export const SidebarSurface = memo(function SidebarSurface({
     setShownView(currentView)
   }
 
-  return <Sidebar currentView={covered ? shownView : currentView} {...latestActions} />
+  if (portal && singleSidebar !== inRail) return null
+  return portal
+    ? <PortalSidebar currentView={covered ? shownView : currentView} {...latestActions} inRail={inRail} />
+    : <ChatSidebar currentView={currentView} {...latestActions} />
 })
 
 export const TerminalSurface = memo(function TerminalSurface() {
