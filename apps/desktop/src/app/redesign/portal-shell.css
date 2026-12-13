@@ -1498,7 +1498,7 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   margin-inline-end: 0;
 }
 
-:root[data-shell='portal'] .portal-simple-panel-toggle:not(.portal-simple-panel-toggle-left) {
+:root[data-shell='portal'] .portal-simple-panel-toggle:not(.portal-simple-panel-toggle-left, [data-slot='smpl-layout-toggle']) {
   margin-inline-start: auto;
 }
 

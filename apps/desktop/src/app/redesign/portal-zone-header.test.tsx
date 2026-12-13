@@ -6,6 +6,7 @@ import { WorkspacePageHeaderHostContext } from '@/app/contrib/workspace-page-hea
 import { $workspaceIsPage } from '@/app/routes'
 import { $openSheet, closeOpenSheet } from '@/app/shell/shell-sheet'
 import { PANE_TOGGLE_REVEAL_EVENT } from '@/components/pane-shell'
+import { $layoutEditMode } from '@/components/pane-shell/edit-mode'
 import { $narrowOverlayPaneIds } from '@/components/pane-shell/narrow-overlay-state'
 import { group, split } from '@/components/pane-shell/tree/model'
 import { TreeGroup } from '@/components/pane-shell/tree/renderer/tree-group'
@@ -268,6 +269,27 @@ it('a second side-panel tab opens its own tab row in Simple mode', () => {
   }
 })
 
+it.each(['advanced', 'simple'] as const)('opens the layout editor directly from the %s chat toolbar', mode => {
+  const dispose = panes()
+  $shellChoice.set(true)
+  setInterfaceMode(mode)
+  $layoutEditMode.set(false)
+
+  try {
+    renderZone()
+    const toggle = screen.getByRole('button', { name: en.titlebar.layoutEditor })
+    expect(toggle.querySelector('svg')).toBeTruthy()
+    fireEvent.click(toggle)
+    expect($layoutEditMode.get()).toBe(true)
+    expect(toggle.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(toggle)
+    expect($layoutEditMode.get()).toBe(false)
+  } finally {
+    $layoutEditMode.set(false)
+    dispose()
+  }
+})
+
 it('switches between Simple and Engineer bar controls without remounting the zone', () => {
   const dispose = panes()
   $shellChoice.set(true)
@@ -404,7 +426,8 @@ it('Engineer mode at compact: leading left Menu button replaces trailing sidebar
     expect(leading?.getAttribute('aria-expanded')).toBe('true')
     act(() => $narrowOverlayPaneIds.set(new Set()))
 
-    // Compact View menu hides desktop-only Layout editor.
+    // Compact keeps the dedicated layout toggle accessible alongside the shorter View menu.
+    expect(screen.getByRole('button', { name: en.titlebar.layoutEditor })).toBeTruthy()
     const viewTrigger = screen.getByRole('button', { name: en.keybinds.categories.view })
     fireEvent.pointerDown(viewTrigger, { button: 0, ctrlKey: false, pointerType: 'mouse' })
     expect(screen.queryByRole('menuitem', { name: en.titlebar.layoutEditor })).toBeNull()

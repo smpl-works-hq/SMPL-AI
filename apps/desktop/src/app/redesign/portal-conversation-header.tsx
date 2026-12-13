@@ -8,7 +8,7 @@ import { $openSheet, toggleShellSheet } from '@/app/shell/shell-sheet'
 import { ThemeToggle } from '@/app/shell/theme-toggle'
 import { useSidebarEdges } from '@/app/shell/titlebar-controls'
 import { TitlebarIcon } from '@/app/shell/titlebar-icon'
-import { toggleLayoutEditMode } from '@/components/pane-shell/edit-mode'
+import { $layoutEditMode, toggleLayoutEditMode } from '@/components/pane-shell/edit-mode'
 import { $narrowOverlayPaneIds } from '@/components/pane-shell/narrow-overlay-state'
 import { tabStripVisibleForZone } from '@/components/pane-shell/tree/renderer/strip-visibility'
 import { paneChrome } from '@/components/pane-shell/tree/renderer/track-model'
@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
+import { LayoutDashboard } from '@/lib/icons'
 import { SIMPLE_CHAT_CHIP_HOST_SLOT, simpleChatChipHostId } from '@/lib/simple-chat-chip-host'
 import { canUseHud, toggleHud } from '@/store/hud'
 import { $showsAdvancedChrome } from '@/store/interface-mode'
@@ -284,6 +285,7 @@ function simplePageTabChrome(zone: {
         conversationHeader: (
           <div className="portal-chat-bar-tools" data-slot="portal-chat-bar-tools">
             <PortalSidePanelToggle />
+            <PortalLayoutToggle />
           </div>
         ),
         stripVisible: true
@@ -293,6 +295,7 @@ function simplePageTabChrome(zone: {
         conversationHeader: (
           <div className="portal-simple-panel-toggle-wrap" data-slot="portal-simple-panel-toggle" data-window-drag="">
             <PortalSimplePanelToggle />
+            <PortalLayoutToggle floating />
           </div>
         ),
         stripVisible: false
@@ -321,6 +324,7 @@ function PortalSimpleFloatingToggle({ groupId, paneId }: { groupId: string; pane
       <PortalChatsToggle variant="simple" />
       <ThemeToggle className="portal-simple-panel-toggle" />
       <PortalSimplePanelToggle />
+      <PortalLayoutToggle floating />
     </div>
   )
 }
@@ -364,6 +368,7 @@ function PortalSimpleStackedTools({ paneId }: { paneId: string }) {
       <ThemeToggle className="portal-chrome-button" />
       <PortalChatsToggle />
       <PortalSidePanelToggle />
+      <PortalLayoutToggle />
     </div>
   )
 }
@@ -384,6 +389,7 @@ export function PortalConversationHeader({ paneId }: { paneId: string }) {
       <ThemeToggle className="portal-chrome-button" />
       <PortalChatsToggle />
       <PortalSidePanelToggle />
+      <PortalLayoutToggle />
       <PortalViewMenu />
     </div>
   )
@@ -543,6 +549,29 @@ export function PortalSidePanelToggle() {
         variant="ghost"
       >
         <TitlebarIcon name="layout-sidebar-right" />
+      </Button>
+    </Tip>
+  )
+}
+
+function PortalLayoutToggle({ floating = false }: { floating?: boolean }) {
+  const { t } = useI18n()
+  const editing = useStore($layoutEditMode)
+
+  return (
+    <Tip label={t.titlebar.layoutEditor} placement="toolbar">
+      <Button
+        aria-label={t.titlebar.layoutEditor}
+        aria-pressed={editing}
+        className={`${floating ? 'portal-simple-panel-toggle' : 'portal-chrome-button'} [-webkit-app-region:no-drag]`}
+        data-slot="smpl-layout-toggle"
+        onClick={toggleLayoutEditMode}
+        onPointerDown={event => event.stopPropagation()}
+        size="icon-titlebar"
+        type="button"
+        variant="ghost"
+      >
+        <LayoutDashboard aria-hidden size="1.0625rem" strokeWidth={1.75} />
       </Button>
     </Tip>
   )
