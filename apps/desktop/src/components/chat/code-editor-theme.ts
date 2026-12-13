@@ -3,7 +3,7 @@ import type { Extension } from '@codemirror/state'
 import { EditorView } from '@codemirror/view'
 import { tags as t } from '@lezer/highlight'
 
-// Keep the editor's syntax colors within the Journal palettes.
+// Keep the editor's syntax colors within the CiteBetter palettes.
 interface EditorPalette {
   comment: string
   constant: string
@@ -17,27 +17,27 @@ interface EditorPalette {
 }
 
 const DARK: EditorPalette = {
-  comment: '#a3b4b5',
-  constant: '#a6b0e8',
-  entity: '#e9aed2',
-  fg: '#edf5ee',
-  keyword: '#ff9c99',
-  number: '#f0b887',
-  string: '#92dada',
-  tag: '#a9efcf',
-  type: '#f0b995'
+  comment: '#b3ada3',
+  constant: '#80b6ec',
+  entity: '#ba9ce5',
+  fg: '#eee9e1',
+  keyword: '#efa59b',
+  number: '#e9a263',
+  string: '#b1c497',
+  tag: '#80c99b',
+  type: '#dbab9f'
 }
 
 const LIGHT: EditorPalette = {
-  comment: '#4b5e7d',
-  constant: '#234fc3',
-  entity: '#7650a7',
-  fg: '#142343',
-  keyword: '#ac3f6f',
-  number: '#905015',
-  string: '#126076',
-  tag: '#4d7527',
-  type: '#873560'
+  comment: '#6b645c',
+  constant: '#7f463e',
+  entity: '#765397',
+  fg: '#302d29',
+  keyword: '#a1352c',
+  number: '#925721',
+  string: '#526344',
+  tag: '#396b4c',
+  type: '#764659'
 }
 
 function makeHighlightStyle(p: EditorPalette): HighlightStyle {
@@ -85,7 +85,7 @@ export function githubEditorTheme(dark: boolean): Extension {
       {
         '&': { backgroundColor: 'transparent', color: p.fg },
         '&.cm-focused .cm-selectionBackground, .cm-content ::selection, .cm-selectionBackground': {
-          backgroundColor: dark ? 'rgba(56,139,253,0.25)' : 'rgba(84,174,255,0.28)'
+          backgroundColor: 'var(--theme-accent-soft)'
         },
         // Match the read view's gutter: dim, right-aligned line numbers.
         '.cm-content': { caretColor: p.fg },

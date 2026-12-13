@@ -1,14 +1,4 @@
-/**
- * The redesign's icon vocabulary: every legacy glyph the app draws (Tabler alias or codicon name)
- * resolved to its Pixelarticons twin, the brand set the Figma frames are drawn with. The classic
- * shell never reads this module; `src/lib/icons.ts` and `Codicon` consult it only under the portal
- * shell.
- *
- * Where a Figma frame draws a control, the entry uses that frame's icon (node ids in comments);
- * elsewhere it is the closest semantic match in the free set. `KEEP_CLASSIC` is a deliberate
- * decision — a language/brand mark or a glyph the set has no honest equivalent for — so the classic
- * glyph renders, never a blank.
- */
+/** Stable action-to-glyph mappings shared by both desktop shells. */
 import type { PixelIconName } from './pixel-icon-registry'
 
 export const KEEP_CLASSIC = 'classic'
@@ -23,12 +13,12 @@ export const TABLER_PIXEL = {
   AlertTriangle: 'warning-diamond',
   AppWindow: 'window-frame',
   Archive: 'archive', // settings nav "Sessions & History" (856:2522)
-  ArchiveOff: 'archive',
+  ArchiveOff: 'archive-restore',
   ArrowBarToDown: 'arrow-bar-down',
   ArrowBarToLeft: 'arrow-bar-left', // sidebar collapse (906 brand block, shell.md §3.1)
   ArrowBarToUp: 'arrow-bar-up',
   ArrowUp: 'arrow-up',
-  ArrowUpRight: 'external-link',
+  ArrowUpRight: 'arrow-up-right',
   AtSign: 'at-sign',
   AudioLines: 'audio-waveform', // composer voice (906:19866)
   BarChart3: 'coins', // settings nav "Billing & Usage" (747:3868)
@@ -37,7 +27,7 @@ export const TABLER_PIXEL = {
   Bookmark: 'bookmark',
   BookmarkFilled: 'bookmark-filled', // the set's `bookmark` is outline-only; a saved item reads solid
   Box: 'box',
-  Brain: 'lightbulb',
+  Brain: 'brain',
   Bug: 'bug',
   Category: 'icon-category',
   Check: 'check',
@@ -51,12 +41,12 @@ export const TABLER_PIXEL = {
   ChevronRightIcon: 'chevron-right',
   ChevronUp: 'chevron-up',
   CircleIcon: 'circle',
-  CircleLetterA: 'letter-a-circle',
+  CircleLetterA: KEEP_CLASSIC,
   Clipboard: 'clipboard',
   Clock: 'clock',
   Cloud: 'cloud',
-  CloudUpload: 'upload', // the set has no cloud-upload; the arrow carries the action
-  Command: KEEP_CLASSIC, // the ⌘ key cap; the set has no command glyph
+  CloudUpload: 'cloud-upload',
+  Command: 'command',
   Copy: 'copy',
   CopyIcon: 'copy',
   CornerDownLeft: 'corner-down-left',
@@ -65,9 +55,9 @@ export const TABLER_PIXEL = {
   CreditCard: 'credit-card',
   Database: 'database',
   Download: 'download',
-  Ear: 'headphone',
-  EarOff: 'volume-x',
-  Egg: KEEP_CLASSIC, // pet hatching; no egg in the set
+  Ear: 'ear',
+  EarOff: 'ear-off',
+  Egg: 'egg',
   Eject: 'arrow-up-box',
   ExternalLink: 'external-link',
   Eye: 'eye',
@@ -76,12 +66,12 @@ export const TABLER_PIXEL = {
   FileText: 'file-text', // composer file chip (906:19836)
   Filter2: 'filter',
   Flame: 'fire',
-  FolderOpen: 'folder',
+  FolderOpen: 'folder-open',
   Gateway: 'server', // settings nav "Gateways & Machines" (856:2501); classic keeps the globe
   GitBranch: 'git-branch',
   GitBranchIcon: 'git-branch',
-  GitFork: 'git-branch',
-  GitForkIcon: 'git-branch',
+  GitFork: 'git-fork',
+  GitForkIcon: 'git-fork',
   Globe: 'globe',
   Hash: 'hash',
   HelpCircle: 'circle-question',
@@ -90,7 +80,7 @@ export const TABLER_PIXEL = {
   Keyboard: 'keyboard', // settings nav "Keyboard Shortcuts" (856:2471)
   KeyRound: 'key', // settings nav "Account & Plan" (747:3865)
   Layers3: 'section-copy',
-  LayoutDashboard: 'grid-2x2-2',
+  LayoutDashboard: 'layout-dashboard',
   Link: 'link',
   Link2: 'link',
   LinkIcon: 'link',
@@ -110,29 +100,29 @@ export const TABLER_PIXEL = {
   Mic: 'mic', // composer (906:19863)
   MicOff: 'mic-off',
   Monitor: 'monitor',
-  MonitorPlay: 'tv',
+  MonitorPlay: 'monitor-play',
   Moon: 'moon',
   MoreHorizontal: 'more-horizontal', // `more-vertical` rotated 90° in the sidebar labels (906:19723)
   MoreHorizontalIcon: 'more-horizontal',
   MoreVertical: 'more-vertical',
-  Network: 'modem',
+  Network: 'network',
   NotebookTabs: 'notebook',
   Package: 'package',
   Palette: 'colors-swatch',
-  PanelBottom: 'dock',
-  PanelLeftIcon: 'arrow-bar-left',
-  PanelTop: 'layout',
+  PanelBottom: 'panel-bottom',
+  PanelLeftIcon: 'panel-left',
+  PanelTop: 'panel-top',
   Pause: 'pause',
-  PawPrint: 'dog',
+  PawPrint: 'paw-print',
   Pencil: 'pencil', // history row "Rename" (878:6057)
   PencilIcon: 'pencil',
   PencilLine: 'pencil',
-  Pin: 'map-pin',
+  Pin: 'pin',
   Play: 'play',
   Plug: 'plug',
   Plus: 'plus', // band / page "New" buttons (906:19483, 747:3829)
   Power: 'power', // approval mode "Off" (895:20151)
-  Puzzle: 'blocks',
+  Puzzle: 'puzzle',
   QrCode: 'qr-code',
   RefreshCw: 'refresh',
   RefreshCwIcon: 'refresh',
@@ -144,13 +134,13 @@ export const TABLER_PIXEL = {
   Settings: 'settings-2', // band settings (906:19488)
   Settings2: 'settings-cog',
   Shield: 'shield', // approval mode (composer pill, status bar)
-  ShieldCheck: 'shield',
-  ShieldLock: 'shield',
-  ShieldOff: KEEP_CLASSIC, // the free set ships one shield, so "off" keeps its slashed classic glyph
+  ShieldCheck: 'shield-check',
+  ShieldLock: 'shield-lock',
+  ShieldOff: 'shield-off',
   Star: 'star',
   SlidersHorizontal: 'sliders-horizontal',
   SmilePlusIcon: 'smile',
-  Snowflake: KEEP_CLASSIC, // no snowflake glyph in the free set
+  Snowflake: 'snowflake',
   Square: 'stop-solid', // only drawn filled, as the stop control
   Starmap: 'algorithm',
   SteeringWheel: 'joystick',

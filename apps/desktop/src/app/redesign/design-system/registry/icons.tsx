@@ -20,7 +20,7 @@ export const ICONS: readonly GalleryEntry[] = [
   {
     title: 'PixelIcon',
     source: 'components/ui/pixel-icon.tsx',
-    use: "The redesign's icon set; every name in lib/pixel-icon-registry.ts.",
+    use: "The shared Lucide icons used throughout SMPL AI.",
     group: 'icons',
     dense: true,
     examples: PIXEL_NAMES.map(name => ({ label: name, render: () => <PixelIcon className="ds-icon" name={name} /> }))
@@ -28,7 +28,7 @@ export const ICONS: readonly GalleryEntry[] = [
   {
     title: 'Codicon',
     source: 'components/ui/codicon.tsx',
-    use: 'An icon by its codicon name; in the redesign it draws the pixel icon mapped to that name.',
+    use: 'A desktop action or language mark by its codicon name.',
     group: 'icons',
     examples: ['add', 'search', 'settings-gear', 'ellipsis', 'loading'].map(name => ({
       label: name,

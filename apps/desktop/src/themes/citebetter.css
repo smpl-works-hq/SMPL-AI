@@ -1,0 +1,179 @@
+/* CiteBetter desktop styling for both SMPL default skins. */
+:root[data-smpl-citebetter][data-hermes-theme] {
+  --citebetter-hover: var(--dt-muted);
+  --citebetter-muted: #6b645c;
+  --citebetter-success: #526344;
+  --citebetter-scrim: #302d2959;
+
+  --ui-base: var(--theme-foreground);
+  --ui-accent: var(--theme-primary);
+  --ui-text-primary: var(--theme-foreground);
+  --ui-text-secondary: var(--citebetter-muted);
+  --ui-text-tertiary: var(--citebetter-muted);
+  --ui-bg-chrome: var(--theme-sidebar-seed);
+  --ui-bg-sidebar: var(--theme-sidebar-seed);
+  --ui-bg-editor: var(--theme-background-seed);
+  --ui-bg-elevated: var(--theme-elevated-seed);
+  --ui-bg-card: var(--theme-card-seed);
+  --ui-bg-input: var(--theme-card-seed);
+  --ui-bg-primary: var(--theme-card-seed);
+  --ui-bg-secondary: var(--theme-secondary);
+  --ui-row-hover-background: var(--citebetter-hover);
+  --ui-row-active-background: var(--theme-bubble-seed);
+  --ui-control-hover-background: var(--citebetter-hover);
+  --ui-control-active-background: var(--theme-bubble-seed);
+  --ui-chat-bubble-background: var(--theme-bubble-seed);
+  --dt-accent: var(--theme-bubble-seed);
+  --dt-popover: var(--theme-elevated-seed);
+  --dt-muted-foreground: var(--citebetter-muted);
+  --conversation-text-base-size: 0.875rem;
+  --conversation-caption-font-size: 0.75rem;
+
+  --portal-font-body: var(--dt-font-sans);
+  --portal-font-display: Georgia, 'Times New Roman', serif;
+  --portal-font-signal: var(--dt-font-sans);
+  --portal-weight-display: 400;
+  --portal-weight-regular: 400;
+  --portal-weight-medium: 500;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --portal-tracking-title: -0.025em;
+  --portal-type-composer-size: 0.875rem;
+  --portal-type-composer-line: 1.3125rem;
+  --portal-text-primary: var(--theme-foreground);
+  --portal-text-secondary: var(--citebetter-muted);
+  --portal-text-tertiary: var(--citebetter-muted);
+  --portal-text-chrome: var(--citebetter-muted);
+  --portal-sidebar-row-selected-ink: var(--theme-primary);
+  --portal-sidebar-row-selected: var(--theme-bubble-seed);
+  --portal-sidebar-row-hover-rule: var(--dt-input);
+  --portal-sidebar-agent-hover: var(--citebetter-hover);
+  --portal-sidebar-agent-fill: var(--theme-card-seed);
+  --portal-sidebar-agent-fill-open: var(--theme-bubble-seed);
+  --portal-sidebar-agent-rule: var(--dt-border);
+  --portal-sidebar-agent-rule-open: var(--dt-input);
+  --portal-raw-accent: var(--theme-primary);
+  --portal-surface-brand: var(--theme-primary);
+  --portal-text-brand: var(--theme-primary);
+  --portal-text-on-brand: var(--dt-primary-foreground);
+  --portal-surface-canvas: var(--theme-sidebar-seed);
+  --portal-surface-stage: var(--theme-background-seed);
+  --portal-surface-tint: transparent;
+  --portal-surface-stage-veil: var(--theme-background-seed);
+  --portal-surface-stage-veil-conversation: var(--portal-surface-stage-veil);
+  --portal-page-sidebar-background: var(--theme-sidebar-seed);
+  --portal-sidebar-panel-background: var(--theme-sidebar-seed);
+  --portal-loading-subtitle: var(--citebetter-muted);
+  --portal-raw-blue: var(--theme-primary);
+  --portal-raw-blue-ink-dark: var(--theme-primary);
+  --portal-page-background: var(--theme-background-seed);
+  --portal-surface-card: var(--theme-card-seed);
+  --portal-settings-card: var(--theme-card-seed);
+  --portal-surface-collection: var(--theme-card-seed);
+  --portal-welcome-card: var(--theme-card-seed);
+  --portal-surface-elevated: var(--theme-elevated-seed);
+  --portal-surface-floating: var(--theme-elevated-seed);
+  --portal-sidebar-background: var(--theme-sidebar-seed);
+  --portal-surface-control: var(--theme-secondary);
+  --portal-surface-chrome: var(--theme-secondary);
+  --portal-surface-chrome-hover: var(--citebetter-hover);
+  --portal-surface-row-hover: var(--citebetter-hover);
+  --portal-surface-floating-hover: var(--citebetter-hover);
+  --portal-surface-selected: var(--theme-bubble-seed);
+  --portal-surface-chrome-pressed: var(--theme-bubble-seed);
+  --portal-surface-field: var(--theme-card-seed);
+  --portal-composer-fill: var(--theme-card-seed);
+  --portal-surface-scrim: var(--citebetter-scrim);
+  --portal-shadow-floating: 0 7px 24px #0003;
+  --portal-stroke-control: var(--dt-border);
+  --portal-stroke-edge: var(--dt-border);
+  --portal-stroke-divider: var(--dt-border);
+  --portal-stroke-hairline: var(--dt-border);
+  --portal-stroke-field: var(--dt-input);
+  --portal-stroke-selected: var(--dt-input);
+  --portal-stroke-floating: var(--dt-border);
+  --portal-stroke-floating-menu: var(--dt-border);
+  --portal-radius-floating: 8px;
+  --portal-radius-control: 5px;
+  --portal-radius-card: 6px;
+  --portal-radius-frame: 0px;
+  --portal-radius-panel: 0px;
+  --portal-radius-composer: 6px;
+  --portal-radius-composer-control: 5px;
+  --portal-radius-settings-card: 6px;
+  --portal-radius-settings-nav-row: 5px;
+  --portal-radius-settings-link: 5px;
+  --portal-radius-tile: 8px;
+  --portal-shadow-workspace: none;
+  --portal-shadow-workspace-highlight: none;
+  --portal-workspace-inset-top: 0px;
+  --portal-workspace-inset-end: 0px;
+  --portal-workspace-inset-bottom: 0px;
+  --portal-chat-bar-height: 2.75rem;
+  --portal-sidebar-head-top: 1rem;
+  --portal-sidebar-head-bottom: 0.875rem;
+  --portal-sidebar-head-start: 0.875rem;
+  --portal-sidebar-head-end: 0.875rem;
+  --portal-type-body-size: 0.8125rem;
+  --portal-type-ui-size: 0.8125rem;
+  --portal-type-display-xl-size: 2rem;
+  --portal-type-display-lg-size: 1.5rem;
+  --portal-type-display-md-size: 1.75rem;
+  --portal-sidebar-hover: var(--citebetter-hover);
+  --portal-sidebar-chat-ink: var(--citebetter-muted);
+  --portal-sidebar-action: var(--theme-card-seed);
+  --portal-sidebar-action-rim: var(--dt-border);
+  --portal-text-danger: var(--dt-destructive);
+  --portal-status-error-ink: var(--dt-destructive);
+  --portal-nav-fill-selected: var(--theme-accent-soft);
+  --portal-nav-fill-hover: var(--citebetter-hover);
+  --portal-nav-ink: var(--citebetter-muted);
+  --portal-nav-ink-active: var(--theme-primary);
+}
+
+:root[data-smpl-citebetter][data-hermes-theme].dark {
+  --citebetter-muted: #b3ada3;
+  --citebetter-success: #b1c497;
+  --citebetter-scrim: #0008;
+}
+
+:root[data-smpl-citebetter] :is(.onboarding-heading, .portal-settings-page, [data-slot='page-header']) :is(h1, h2) {
+  font-family: var(--portal-font-display);
+  font-weight: 400;
+  letter-spacing: var(--portal-tracking-title);
+  text-transform: none;
+}
+
+/* The artwork and Glass layers choose their own canvas. Supply CiteBetter's flat
+   surfaces when the user has selected no artwork, including the default sidebar glass. */
+:root[data-smpl-citebetter][data-shell='portal']:is(.dark[data-artwork-dark='none'], :not(.dark)[data-artwork-light='none']) {
+  --artwork-panel-noise: linear-gradient(transparent, transparent);
+  --artwork-stage-noise: linear-gradient(transparent, transparent);
+  --portal-artwork-ground-light: var(--theme-sidebar-seed);
+  --portal-artwork-ground-vanilla: var(--theme-sidebar-seed);
+  --artwork-paint: var(--theme-sidebar-seed);
+  --portal-surface-canvas: var(--theme-sidebar-seed);
+}
+
+:root[data-smpl-citebetter][data-shell='portal'] {
+  --sessions-pane-width: 17rem;
+  --sessions-pane-min-width: 14rem;
+}
+
+:root[data-smpl-citebetter][data-shell='portal'] :is([data-panel-header], [data-slot='page-toolbar']) {
+  background: var(--theme-sidebar-seed);
+  border-block-end: 1px solid var(--dt-border);
+}
+
+:root[data-smpl-citebetter][data-shell='portal'] [data-page-panel] {
+  border-inline-end: 1px solid var(--dt-border);
+}
+
+:root[data-shell='portal'] .portal-simple-panel-toggle-wrap [data-slot='smpl-theme-toggle'] + .portal-simple-panel-toggle {
+  margin-inline-start: 0;
+}
+
+[data-slot='smpl-theme-toggle']:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 2px;
+}

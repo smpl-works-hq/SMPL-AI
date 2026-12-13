@@ -136,8 +136,7 @@ import { Puzzle as LucidePuzzle } from 'lucide-react'
 
 import { shellIcon } from '@/components/ui/pixel-icon'
 
-// Curated chrome icons. Each alias draws its Tabler glyph in the classic shell and its
-// Pixelarticons twin (`TABLER_PIXEL` in `pixel-icons.ts`) in the portal shell.
+// Keep feature imports stable across both shells. Mapped actions use Lucide.
 
 export const Activity = shellIcon(IconActivity, 'Activity')
 export const AlertCircle = shellIcon(IconAlertCircle, 'AlertCircle')

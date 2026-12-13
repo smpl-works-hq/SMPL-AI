@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { act, cleanup, render } from '@testing-library/react'
+import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { Codicon } from '@/components/ui/codicon'
@@ -67,39 +67,6 @@ function codiconsInUse(): Map<string, string> {
   return used
 }
 
-/** Axis-aligned subpath boxes from a rect-style pixel path (`M x y` + `h|H|v|V …` + `z`). */
-function subpathBoxes(d: string): { x1: number; x2: number; y1: number; y2: number }[] {
-  const boxes: { x1: number; x2: number; y1: number; y2: number }[] = []
-
-  for (const [, startX, startY, body] of d.matchAll(/[Mm](-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)([^Mm]*)/g)) {
-    let x = Number(startX)
-    let y = Number(startY)
-    const xs = [x]
-    const ys = [y]
-
-    for (const [, command, value] of body.matchAll(/([hHvV])(-?\d+(?:\.\d+)?)/g)) {
-      const n = Number(value)
-
-      if (command === 'h') {
-        x += n
-      } else if (command === 'H') {
-        x = n
-      } else if (command === 'v') {
-        y += n
-      } else {
-        y = n
-      }
-
-      xs.push(x)
-      ys.push(y)
-    }
-
-    boxes.push({ x1: Math.min(...xs), x2: Math.max(...xs), y1: Math.min(...ys), y2: Math.max(...ys) })
-  }
-
-  return boxes
-}
-
 afterEach(() => {
   cleanup()
   $shellChoice.set(null)
@@ -114,20 +81,12 @@ describe('pixel icon mapping', () => {
 })
 
 describe('shell-aware icons', () => {
-  it('draws the codicon font in classic and the pixel glyph in portal, flipping live', () => {
-    $shellChoice.set(false)
+  it.each([false, true])('draws the Lucide settings glyph for shell choice %s', shell => {
+    $shellChoice.set(shell)
     const { container } = render(<Codicon name="settings-gear" />)
+    const svg = container.querySelector('svg.lucide')
 
-    expect(container.querySelector('i.codicon.codicon-settings-gear')).not.toBeNull()
-    expect(container.querySelector('svg')).toBeNull()
-
-    act(() => $shellChoice.set(true))
-
-    const svg = container.querySelector('svg')
-
-    expect(container.querySelector('i')).toBeNull()
-    expect(svg?.dataset.pixelIcon).toBe('settings-cog')
-    // The legacy classes stay so codicon sizing/spin rules keep applying.
+    expect(svg?.getAttribute('data-pixel-icon')).toBe('settings-cog')
     expect(svg?.classList.contains('codicon-settings-gear')).toBe(true)
   })
 
@@ -138,7 +97,7 @@ describe('shell-aware icons', () => {
     expect(container.querySelector('i.codicon-python')).not.toBeNull()
   })
 
-  it('gives star-full its own filled pixel glyph, leaving star-empty the outline', () => {
+  it('gives star-full its own filled Lucide glyph, leaving star-empty the outline', () => {
     $shellChoice.set(true)
     const { container } = render(
       <>
@@ -151,40 +110,25 @@ describe('shell-aware icons', () => {
 
     expect(filled.dataset.pixelIcon).toBe('star-filled')
     expect(outline.dataset.pixelIcon).toBe('star')
-    expect(filled.innerHTML).not.toBe(outline.innerHTML)
-
-    // The solid twin fills the outline star's silhouette: the top tip (a 2×2
-    // cap at x11–13) and the full-width arms (x1–23 at y7–11) are present, so
-    // the glyph reads as a balanced star rather than the old rect blob
-    // (#HADESK-579).
-    const solid = filled.querySelector('path')?.getAttribute('d') ?? ''
-
-    expect(solid).toContain('M11 1h2v2h-2Z')
-    expect(solid).toContain('M1 7h22v4H1Z')
+    expect(filled.getAttribute('fill')).toBe('currentColor')
+    expect(outline.getAttribute('fill')).toBe('none')
   })
 
   it('draws the stop control as one solid square, never a hollow box with a centre dot', () => {
     $shellChoice.set(true)
 
-    // `Square` is the composer's stop glyph: in portal it maps to the pixel `stop-solid`.
+    // `Square` is the composer's stop glyph: in portal it maps to the `stop-solid`.
     const { container } = render(<Square />)
     const svg = container.querySelector('svg')
 
     expect(svg?.dataset.pixelIcon).toBe('stop-solid')
 
-    const boxes = subpathBoxes(svg?.querySelector('path')?.getAttribute('d') ?? '')
-
-    // Solid: it inks the 24×24 grid's centre (x12,y12) — the set's own `stop-solid` left it blank (#HADESK-580).
-    expect(boxes.some(box => box.x1 <= 12 && 12 <= box.x2 && box.y1 <= 12 && 12 <= box.y2)).toBe(true)
-    // No subpath nests in another: a nested subpath is what the set's glyph uses to punch the centre out.
-    expect(
-      boxes.some(a => boxes.some(b => b !== a && b.x1 >= a.x1 && b.x2 <= a.x2 && b.y1 >= a.y1 && b.y2 <= a.y2))
-    ).toBe(false)
-    // Wide enough to read inside the 36px circle: wider than the set's 16-unit stop frame.
-    expect(Math.max(...boxes.map(box => box.x2 - box.x1), 0)).toBeGreaterThanOrEqual(18)
+    expect(svg?.getAttribute('fill')).toBe('currentColor')
+    expect(svg?.querySelectorAll('rect')).toHaveLength(1)
+    expect(Number(svg?.querySelector('rect')?.getAttribute('width'))).toBeGreaterThanOrEqual(18)
   })
 
-  it('gives bookmark and zap their own filled pixel glyphs, leaving the base aliases hollow', () => {
+  it('gives bookmark and zap their own filled Lucide glyphs, leaving the base aliases hollow', () => {
     $shellChoice.set(true)
     const { container } = render(
       <>
@@ -202,30 +146,23 @@ describe('shell-aware icons', () => {
     expect(zapFilled.dataset.pixelIcon).toBe('zap-filled')
     expect(zap.dataset.pixelIcon).toBe('zap')
 
-    // Different geometry, not merely a different class: the filled twins are solid.
-    expect(bookmarkFilled.innerHTML).not.toBe(bookmark.innerHTML)
-    expect(zapFilled.innerHTML).not.toBe(zap.innerHTML)
-    expect(bookmarkFilled.querySelector('path')?.getAttribute('d')).not.toBe(
-      bookmark.querySelector('path')?.getAttribute('d')
-    )
-    expect(zapFilled.querySelector('path')?.getAttribute('d')).not.toBe(zap.querySelector('path')?.getAttribute('d'))
+    for (const filled of [bookmarkFilled, zapFilled]) {
+      expect(filled.getAttribute('fill')).toBe('currentColor')
+    }
+    for (const outline of [bookmark, zap]) {
+      expect(outline.getAttribute('fill')).toBe('none')
+    }
   })
 
-  it('swaps Tabler aliases with the shell and carries size through', () => {
-    $shellChoice.set(false)
-    const { container } = render(<Plus size={18} />)
-
-    expect(container.querySelector('svg')?.classList.contains('tabler-icon')).toBe(true)
-
-    act(() => $shellChoice.set(true))
-
-    const svg = container.querySelector('svg')
-
-    expect(svg?.dataset.pixelIcon).toBe('plus')
+  it.each([false, true])('carries size and stroke through to Lucide in shell choice %s', shell => {
+    $shellChoice.set(shell)
+    const { container } = render(<Plus size={18} stroke={1.5} />)
+    const svg = container.querySelector('svg.lucide')
     expect(svg?.getAttribute('width')).toBe('18')
+    expect(svg?.getAttribute('stroke-width')).toBe('1.5')
   })
 
-  it('draws tool rows with the pixel set in portal', () => {
+  it('draws tool rows with the Lucide set in portal', () => {
     $shellChoice.set(true)
     const { container } = render(<ToolIcon name="terminal" />)
 

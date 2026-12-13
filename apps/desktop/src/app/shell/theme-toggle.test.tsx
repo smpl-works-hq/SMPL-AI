@@ -26,7 +26,7 @@ it('switches the rendered theme and persists the new appearance across remounts'
   expect(button.getAttribute('aria-label')).toContain(name)
   fireEvent.click(button)
   expect(root.classList.contains('dark')).toBe(!wasDark)
-  expect(root.style.getPropertyValue('--theme-background-seed')).toBe(wasDark ? '#edf2fb' : '#0a1014')
+  expect(root.style.getPropertyValue('--theme-background-seed')).toBe(wasDark ? '#f8f5ee' : '#181817')
   first.unmount()
   mount()
   expect(root.classList.contains('dark')).toBe(!wasDark)

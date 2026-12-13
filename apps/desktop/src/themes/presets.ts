@@ -113,7 +113,7 @@ export const githubTheme: DesktopTheme = {
 }
 
 // Keep classic profiles on the same pair while retaining their stored identifier.
-export const nousTheme: DesktopTheme = { ...portalTheme, name: 'nous', label: 'SMPL Journal Classic' }
+export const nousTheme: DesktopTheme = { ...portalTheme, name: 'nous', label: 'SMPL CiteBetter Classic' }
 
 /** Catppuccin — Latte in light, Mocha in dark (Catppuccin.catppuccin-vsc). */
 export const catppuccinTheme: DesktopTheme = {

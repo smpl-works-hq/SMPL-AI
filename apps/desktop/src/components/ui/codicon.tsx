@@ -3,7 +3,6 @@ import type * as React from 'react'
 
 import { pixelForCodicon } from '@/lib/pixel-icons'
 import { cn } from '@/lib/utils'
-import { usePortalPresentation } from '@/store/shell-presentation'
 
 import { PixelIcon } from './pixel-icon'
 
@@ -13,16 +12,13 @@ export interface CodiconProps extends React.HTMLAttributes<HTMLElement> {
   spinning?: boolean
 }
 
-/** A codicon font glyph — or, under the portal shell, its Pixelarticons twin. The pixel SVG keeps
- *  the `codicon codicon-<name>` classes and a 1em box, so every rule that sizes, colours or spins a
- *  codicon by font-size and class applies to it unchanged. */
+/** Keep codicon classes for sizing and animation. Language marks can use their original font glyph. */
 export function Codicon({ className, name, size, spinning, style, ...props }: CodiconProps) {
   const pixel = pixelForCodicon(name)
-  const portal = usePortalPresentation()
   const classes = cn('codicon', `codicon-${name}`, spinning && 'codicon-modifier-spin', className)
   const sized = { ...(size != null && size !== '' ? { fontSize: size } : {}), ...style }
 
-  if (portal && pixel) {
+  if (pixel) {
     return (
       <PixelIcon
         height="1em"

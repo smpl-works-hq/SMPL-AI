@@ -2135,25 +2135,14 @@ ink beside the brand pixel.
 
 ## Iconography & brand
 
-- **Tabler** is the default component/chrome set. Import its curated aliases and
-  `iconSize` scale from `src/lib/icons.ts`; do not import icon packages directly
-  in feature code.
-- **`Codicon`** is the compact editor/tool/status vocabulary. Use
-  `src/components/ui/codicon.tsx`, including `codiconIcon()` where a
-  Tabler-shaped component is required.
-- Pick the vocabulary by semantic context and reuse the existing icon for an
-  action. Do not introduce a third icon set or mix styles within one control
-  group.
-- **The redesign (portal shell) draws every one of those glyphs from
-  Pixelarticons**, the brand set the Figma frames use. The swap is central:
-  `src/lib/pixel-icons.ts` maps each Tabler alias and codicon name to its pixel
-  twin (the Figma frame's icon where one draws the control), `src/lib/icons.ts`
-  aliases and `Codicon` pick the set from the shell, and classic is untouched.
-  A new alias or codicon needs a mapping entry (`KEEP_CLASSIC` for a brand or
-  language mark); the type and `pixel-icons.test.tsx` fail without one. A role
-  that the redesign draws differently from a shared glyph gets its own alias
-  (`Gateway`: the classic globe, the redesign's `server`). Directional glyphs
-  mirror in RTL from `RTL_MIRRORED`, not per component.
+- SMPL uses CiteBetter's Lucide outline glyphs in both desktop shells. Import
+  curated action aliases and the size scale from `src/lib/icons.ts`. Use
+  `Codicon` for editor, tool and status names. Its original classes preserve
+  font-relative sizing, spin and alignment.
+- The shared registry lives in `src/lib/pixel-icon-registry.ts`. Its stable keys
+  preserve existing callers and directional mirroring. Use `KEEP_CLASSIC` in
+  the mapping for special marks with no Lucide equivalent. Filled variants
+  distinguish active bookmarks, favorites and the stop action.
 - **`BrandMark`** (`src/components/brand-mark.tsx`) is the brand glyph — the
   `nous-girl` mark on a fixed tile, theme-aware: black girl on white in light
   mode, white girl on the `#0d1117` dark tile in dark mode (keyed off

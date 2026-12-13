@@ -371,8 +371,8 @@ function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily 
   const skinName = theme.name.endsWith(`-${mode}`) ? theme.name.slice(0, -mode.length - 1) : theme.name
   // Both desktop defaults use the plain themed surfaces, including for saved accent variants.
   const baseSkin = theme.accentOf ?? skinName
-  const journal = baseSkin === PORTAL_SKIN_NAME || baseSkin === nousTheme.name
-  root.toggleAttribute('data-smpl-journal', journal)
+  const citeBetter = baseSkin === PORTAL_SKIN_NAME || baseSkin === nousTheme.name
+  root.toggleAttribute('data-smpl-citebetter', citeBetter)
 
   holdTransitionsThroughModeSwitch(root, rendered)
   root.style.setProperty('color-scheme', rendered)
@@ -433,7 +433,7 @@ function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily 
     // instead of clashing with it. A green accent barely moves it (see
     // `harmonize`); a blue one turns the sidebar's finished dots teal rather
     // than leaving eight emerald spots fighting the theme.
-    '--ui-success': harmonize('#10b981', midground, 0.25),
+    '--ui-success': citeBetter ? 'var(--citebetter-success)' : harmonize('#10b981', midground, 0.25),
     '--dt-font-sans': resolveChatFontFamily(chatFontFamily, typo.fontSans),
     '--dt-font-mono': typo.fontMono,
     '--noise-opacity-mul': isDark ? 'calc(0.04 / 0.21)' : 'calc(0.34 / 0.21)'
@@ -446,7 +446,7 @@ function applyTheme(theme: DesktopTheme, mode: 'light' | 'dark', chatFontFamily 
   applyChosenFont(root, chatFontFamily)
   applyTypographyKnobs(root, typo)
 
-  const chromeBg = journal ? c.background : chromeBackground(c.background, isDark)
+  const chromeBg = citeBetter ? c.background : chromeBackground(c.background, isDark)
 
   window.hermesDesktop?.setTitleBarTheme?.({
     background: chromeBg,
