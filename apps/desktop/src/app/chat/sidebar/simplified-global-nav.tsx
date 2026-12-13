@@ -77,6 +77,7 @@ import { $openSheet } from '../../shell/shell-sheet'
 import type { SidebarNavItem } from '../../types'
 
 import type { NewSessionSplitHandler } from '../new-session-drag'
+import { RailNewSession } from './simplified-new-session'
 import { GlobalNavAgents } from './global-nav-agents'
 import { INBOX_NAV_ITEM, inboxNavShown } from './inbox-nav-badge'
 import { useIaNavigationMetrics } from './use-ia-navigation-metrics'
@@ -85,6 +86,7 @@ import { useSimplifiedPluginPages } from './use-simplified-plugin-pages'
 interface SimplifiedGlobalNavProps {
   onNavigate: (item: SidebarNavItem) => void
   onNewSessionSplit?: NewSessionSplitHandler
+  newChatInRail?: boolean
   chats?: ReactNode
   footer?: ReactNode
 }
@@ -795,7 +797,7 @@ function useGlobalNavResize() {
 /** The redesign's global nav sidebar (HADESK-265 / Figma 2660:22050, HADESK-326): a 200px default
  *  labelled sidebar that resizes 200–360px and collapses to an 80px icon strip, one row tree at
  *  every width so the glyphs and their labels interpolate instead of swapping. */
-export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, chats, footer }: SimplifiedGlobalNavProps) {
+export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRail, chats, footer }: SimplifiedGlobalNavProps) {
   const { t } = useI18n()
   const { pathname, search } = useLocation()
   const focusedSessionIsTile = useStore($focusedSessionIsTile)
@@ -989,6 +991,7 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, chats, foot
     <nav
       aria-label={t.updates.appName}
       className="portal-rail portal-global-nav shrink-0"
+      data-current-view={view}
       data-collapsed={collapsed ? 'true' : 'false'}
       data-dragging={dragging ? 'true' : undefined}
       data-expanded={progress === 1 ? 'true' : undefined}
@@ -1021,7 +1024,12 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, chats, foot
         <div className="portal-rail-group" data-slot="rail-core">
           {primaryItems.map(item => (
             <Fragment key={item.id}>
-              {item.area === 'profiles' && onNewSessionSplit ? (
+              {item.area === 'chat' && newChatInRail ? (
+                <RailNewSession
+                  onFallback={() => onNavigate({ id: 'new-session', action: 'new-session', label: t.sidebar.nav['new-session'], icon: item.icon })}
+                  onSplit={onNewSessionSplit}
+                />
+              ) : item.area === 'profiles' && onNewSessionSplit ? (
                 <GlobalNavAgents
                   active={item.active}
                   onManage={() => onNavigate(item)}

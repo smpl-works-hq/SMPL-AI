@@ -137,6 +137,20 @@
   --citebetter-scrim: #0008;
 }
 
+/* Paint the sidebar itself. A transparent rail otherwise exposes the brighter
+   artwork or Windows glass underneath, even with the correct palette selected. */
+:root.dark[data-smpl-citebetter][data-shell='portal'] :is([data-slot='global-nav'][data-current-view='chat'], .portal-sidebar) {
+  background: var(--theme-sidebar-seed);
+  backdrop-filter: none;
+}
+
+:root.dark[data-smpl-citebetter][data-shell='portal'] [data-panel-header]:has(.portal-chat-bar-tools),
+:root.dark[data-smpl-citebetter][data-shell='portal'] .portal-simple-panel-toggle-wrap {
+  background: var(--theme-sidebar-seed);
+  --portal-nav-fill-selected: var(--theme-background-seed);
+  --portal-nav-ink-active: var(--theme-foreground);
+}
+
 :root[data-smpl-citebetter] :is(.onboarding-heading, .portal-settings-page, [data-slot='page-header']) :is(h1, h2) {
   font-family: var(--portal-font-display);
   font-weight: 400;

@@ -48,6 +48,8 @@ import {
   resolvePortalProjectForSession
 } from '@/store/portal-projects'
 import { portalProjectSessionsEntry } from '@/store/portal-projects-local'
+import { $sidebarChats } from '@/components/pane-shell/tree/store'
+import { isAuxiliaryWindow } from '@/store/windows'
 import { $activeGatewayProfile, $newChatProfile } from '@/store/profile'
 import { refreshProjectTree, scanAndRecordRepos } from '@/store/projects'
 import { $gatewayState, $selectedStoredSessionId, knownSessionOwner, sessionPinId } from '@/store/session'
@@ -459,6 +461,7 @@ function buildAgentChatLimits(
 }
 
 export function PortalSidebar(props: ComponentProps<typeof ChatSidebar>) {
+  const newChatInRail = useStore($sidebarChats) && !isAuxiliaryWindow()
   const gatewayState = useStore($gatewayState)
   const snapshotRefreshing = useStore($sidebarSnapshotRefreshing)
   const activeConnection = useStore($activeConnectionId)
@@ -945,21 +948,23 @@ export function PortalSidebar(props: ComponentProps<typeof ChatSidebar>) {
         {searchBox.open && (
           <PortalSidebarSearchField onChange={setQuery} pending={search.pending} query={query} search={searchBox} />
         )}
-        <SimplifiedNewSession
-          hidden={searchBox.open}
-          onFallback={() => {
-            $newChatProfile.set(null)
-            props.onNavigate({
-              id: 'new-session',
-              label: t.sidebar.nav['new-session'],
-              action: 'new-session',
-              icon: () => null,
-              keybindActionId: 'session.new'
-            })
-          }}
-          onSplit={props.onNewSessionSplit}
-          sessions={all}
-        />
+        {!newChatInRail && (
+          <SimplifiedNewSession
+            hidden={searchBox.open}
+            onFallback={() => {
+              $newChatProfile.set(null)
+              props.onNavigate({
+                id: 'new-session',
+                label: t.sidebar.nav['new-session'],
+                action: 'new-session',
+                icon: () => null,
+                keybindActionId: 'session.new'
+              })
+            }}
+            onSplit={props.onNewSessionSplit}
+            sessions={all}
+          />
+        )}
         <SidebarStorageCorruptNotice />
         <PortalActiveFilterBar />
         {search.failed && (

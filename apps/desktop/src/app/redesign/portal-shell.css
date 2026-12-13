@@ -866,6 +866,70 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   background: var(--portal-nav-fill-hover);
 }
 
+.portal-global-nav .portal-new-session {
+  align-self: stretch;
+  min-height: 2rem;
+  background: transparent;
+  color: var(--portal-nav-ink);
+}
+
+.portal-global-nav .portal-new-session-main {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 0.625rem;
+  padding-inline: 0.5rem;
+  font-size: var(--portal-type-ui-size);
+}
+
+.portal-global-nav .portal-new-session-main:hover, .smpl-folder-row button:hover {
+  background: var(--portal-nav-fill-hover);
+}
+
+.portal-global-nav .portal-new-session :is(.portal-kbd, .portal-new-session-picker .portal-agent-orb) {
+  display: none;
+}
+
+.portal-global-nav[data-collapsed='true'] .portal-new-session-main {
+  justify-content: center;
+}
+
+.portal-global-nav[data-collapsed='true'] .portal-new-session :is(.portal-new-session-label, .portal-new-session-picker) {
+  display: none;
+}
+
+.smpl-folder-row, .smpl-folder-name, .smpl-folder-action {
+  display: flex;
+  align-items: center;
+}
+
+.smpl-folder-row {
+  min-height: 2rem;
+  color: var(--portal-nav-ink);
+}
+
+.smpl-folder-name, .smpl-folder-row form {
+  flex: 1;
+  min-width: 0;
+}
+
+.smpl-folder-name {
+  gap: 0.35rem;
+  padding: 0.25rem;
+  text-align: start;
+}
+
+.smpl-folder-row svg { flex-shrink: 0; }
+.smpl-folder-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.smpl-folder-row input { width: 100%; background: var(--ui-bg-input); color: var(--ui-text-primary); }
+.smpl-folder-row button { border-radius: var(--portal-radius-control); }
+.smpl-folder-action { justify-content: center; width: 1.5rem; height: 1.75rem; }
+.smpl-project-chats { margin-inline-start: 0.75rem; border-inline-start: 1px solid var(--portal-stroke-divider); }
+
+@media (hover: hover) {
+  .smpl-folder-row:not(:hover, :focus-within) .smpl-folder-action:not([data-state='open']) { opacity: 0; }
+}
+
 .smpl-nav-chats {
   align-self: stretch;
   min-width: 0;

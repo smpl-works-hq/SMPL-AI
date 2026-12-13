@@ -272,7 +272,8 @@ function useStatusbarSurfaces(
         <SimplifiedNavigationSurface
           chats={
             <GlobalNavChats
-              onNewChat={() => actions.onNavigate({ id: 'new-session', action: 'new-session', icon: () => null, label: '' })}
+              onNewProjectChat={(path, owner) => actions.onNewSessionSplit?.('center', { cwd: path, profile: owner.profile, route: owner })}
+              onLoadMore={actions.onLoadMoreSessions}
               onResumeSession={(id, row) => actions.onResumeSession(id, row)}
             />
           }

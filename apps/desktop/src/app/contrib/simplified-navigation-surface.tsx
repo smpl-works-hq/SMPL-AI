@@ -76,7 +76,7 @@ function NavigationWithChatSidebar(props: Props) {
 
   return (
     <div className="flex shrink-0" style={{ '--titlebar-height': `${titlebarHeight}px` } as CSSProperties}>
-      <SimplifiedGlobalNav {...props} chats={sidebarChats ? props.chats : undefined} />
+      <SimplifiedGlobalNav {...props} newChatInRail={sidebarChats} />
       <ShellSheetController />
     </div>
   )

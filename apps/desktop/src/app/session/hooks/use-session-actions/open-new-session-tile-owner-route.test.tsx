@@ -27,6 +27,7 @@ vi.mock('@/components/pane-shell/tree/store', async importOriginal => ({
 }))
 
 import { createClientSessionState } from '@/lib/chat-runtime'
+import { $draftTabFolders } from '@/store/fresh-draft-cwd'
 import { requestGatewayForAgent } from '@/store/gateway'
 import { $activeGatewayProfile, $newChatProfile, $profiles } from '@/store/profile'
 import { $projectScope, ALL_PROJECTS } from '@/store/project-scope'
@@ -124,5 +125,37 @@ describe('openNewSessionTile owner route', () => {
     })
 
     expect($sessionTiles.get()).toContainEqual(expect.objectContaining({ ownerRoute: route, storedSessionId }))
+  })
+
+  it('creates a project chat tab on its local owner with the selected folder', async () => {
+    const cwd = 'C:/Work/Report'
+    const route = { connectionId: 'local', profile: 'default' }
+    const runtimeId = 'rt-local-folder'
+    const storedSessionId = 'stored-local-folder'
+    const previousFolders = $draftTabFolders.get()
+    try {
+      vi.mocked(requestGatewayForAgent).mockResolvedValue({
+        info: { cwd, model: 'test-model', skills: {}, tools: {} },
+        session_id: runtimeId,
+        stored_session_id: storedSessionId
+      } as never)
+      const requestGateway = vi.fn(async () => ({}) as never)
+      let handle: Actions | null = null
+      render(<Harness onReady={value => (handle = value)} requestGateway={requestGateway} />)
+      await waitFor(() => expect(handle).not.toBeNull())
+
+      await act(async () => {
+        await handle!.openNewSessionTile('center', { cwd, listed: false, profile: route.profile, route })
+      })
+
+      const request = vi.mocked(requestGatewayForAgent).mock.calls.find(call => call[2] === 'session.create')
+      expect(request?.slice(0, 4)).toEqual([
+        'local', 'default', 'session.create', expect.objectContaining({ cwd, cwd_explicit: true })
+      ])
+      expect($draftTabFolders.get()[runtimeId]).toBe(cwd)
+      expect($sessionTiles.get()).toContainEqual(expect.objectContaining({ ownerRoute: route, storedSessionId }))
+    } finally {
+      $draftTabFolders.set(previousFolders)
+    }
   })
 })

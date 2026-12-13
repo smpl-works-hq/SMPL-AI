@@ -20,7 +20,7 @@ import { recordAction } from '@/store/desktop-metrics'
 import { recordIaAction } from '@/store/ia-metrics'
 import { $bindings, bindingsFor } from '@/store/keybinds'
 import { $activeGatewayProfile, $newChatRoute, $profiles } from '@/store/profile'
-import { knownSessionOwner } from '@/store/session'
+import { $sessions, knownSessionOwner } from '@/store/session'
 import { $focusedStoredSessionId } from '@/store/session-focus'
 import { $sessionTiles } from '@/store/session-states'
 import { claimSimplifiedNewSession } from '@/store/simplified-new-session'
@@ -79,6 +79,14 @@ function NewSessionSplitSource({
       </ContextMenuContent>
     </ContextMenu>
   )
+}
+
+export function RailNewSession({ onFallback, onSplit }: {
+  onFallback: () => void
+  onSplit?: NewSessionSplitHandler
+}) {
+  const sessions = useStore($sessions)
+  return <SimplifiedNewSession sessions={sessions} onFallback={onFallback} onSplit={onSplit} />
 }
 
 export function SimplifiedNewSession({

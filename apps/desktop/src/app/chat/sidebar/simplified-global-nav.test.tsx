@@ -5,10 +5,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { connectionsCopy } from '@/app/capabilities/connectors/redesign/connections-copy'
 import { group, split } from '@/components/pane-shell/tree/model'
-import { $layoutTree, noteActiveTreeGroup } from '@/components/pane-shell/tree/store'
+import { $layoutTree, $sidebarChats, noteActiveTreeGroup } from '@/components/pane-shell/tree/store'
 import { RootTooltipProvider } from '@/components/ui/tooltip'
 import type { CronJob } from '@/hermes'
 import { en } from '@/i18n/en'
+import { $localFolderProjects, addLocalFolder } from '@/store/local-folder-projects'
 import { $cronJobs } from '@/store/cron'
 import {
   $globalNavCollapsed,
@@ -87,15 +88,18 @@ it('lists chats below Inbox and opens the stored conversation with its owner', (
   const resume = vi.fn()
   const newChat = vi.fn()
   const previous = $sessions.get()
+  const previousLayout = $sidebarChats.get()
   try {
+    $sidebarChats.set(true)
     $inboxAvailable.set(true)
     $sessions.set([local, other, makeSessionInfo({ id: 'old', title: 'Archived', archived: true })])
     render(
       <MemoryRouter>
         <RootTooltipProvider>
           <SimplifiedGlobalNav
-            chats={<GlobalNavChats onNewChat={newChat} onResumeSession={resume} />}
-            onNavigate={vi.fn()}
+            chats={<GlobalNavChats onLoadMore={vi.fn()} onNewProjectChat={vi.fn()} onResumeSession={resume} />}
+            newChatInRail
+            onNavigate={newChat}
           />
         </RootTooltipProvider>
       </MemoryRouter>
@@ -106,13 +110,47 @@ it('lists chats below Inbox and opens the stored conversation with its owner', (
     expect(within(region).queryByText('Archived')).toBeNull()
     fireEvent.click(within(region).getByRole('button', { name: 'Remote chat' }))
     expect(resume).toHaveBeenCalledWith('one', other)
-    fireEvent.click(within(region).getByRole('button', { name: en.sidebar.nav['new-session'] }))
-    expect(newChat).toHaveBeenCalledOnce()
+    expect(within(region).queryByRole('button', { name: en.sidebar.nav['new-session'] })).toBeNull()
+    const create = screen.getByRole('button', { name: en.sidebar.nav['new-session'] })
+    expect(create.compareDocumentPosition(inbox) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    fireEvent.click(create)
+    expect(newChat).toHaveBeenCalledWith(expect.objectContaining({ action: 'new-session' }))
     act(() => $globalNavCollapsed.set(true))
     expect(screen.queryByRole('region', { name: en.simplifiedAgents.chats })).toBeNull()
     act(() => { $globalNavCollapsed.set(false); $inboxAvailable.set(false) })
     expect(screen.getByRole('button', { name: 'Local chat' })).toBeTruthy()
   } finally {
+    $sessions.set(previous)
+    $sidebarChats.set(previousLayout)
+  }
+})
+
+it('starts local project chats in the folder and opens chats from different profiles through their owners', () => {
+  const previous = $sessions.get()
+  const folders = $localFolderProjects.get()
+  const resume = vi.fn()
+  const start = vi.fn()
+  const root = 'C:/Work/Report'
+  const first = makeSessionInfo({ id: 'notes', title: 'Field notes', cwd: root, profile: 'research', connection_id: 'local' })
+  const second = makeSessionInfo({ id: 'draft', title: 'Draft paper', cwd: root + '/writing', profile: 'writer', connection_id: 'local' })
+  const remote = makeSessionInfo({ id: 'remote', title: 'On server', cwd: root, profile: 'writer', connection_id: 'server' })
+  try {
+    $localFolderProjects.set([])
+    addLocalFolder(root)
+    $sessions.set([first, second, remote])
+    render(<MemoryRouter><RootTooltipProvider><GlobalNavChats onLoadMore={vi.fn()} onNewProjectChat={start} onResumeSession={resume} /></RootTooltipProvider></MemoryRouter>)
+    const projects = within(screen.getByRole('region', { name: en.sidebar.projects.sectionLabel }))
+    expect(projects.queryByText('On server')).toBeNull()
+    fireEvent.click(projects.getByRole('button', { name: 'Report' }))
+    expect(projects.queryByText('Draft paper')).toBeNull()
+    fireEvent.click(projects.getByRole('button', { name: 'New chat in Report' }))
+    expect(start).toHaveBeenCalledWith(root, expect.objectContaining({ connectionId: 'local', profile: expect.any(String) }))
+    fireEvent.click(projects.getByRole('button', { name: 'Draft paper' }))
+    expect(resume).toHaveBeenCalledWith('draft', second)
+    fireEvent.click(projects.getByRole('button', { name: 'Field notes' }))
+    expect(resume).toHaveBeenCalledWith('notes', first)
+  } finally {
+    $localFolderProjects.set(folders)
     $sessions.set(previous)
   }
 })
