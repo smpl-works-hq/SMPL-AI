@@ -2,15 +2,15 @@ import { useStore } from '@nanostores/react'
 import { lazy, type ReactNode, Suspense, useLayoutEffect, useRef, useState } from 'react'
 
 import type { AgentSettingsOwner } from '@/app/agent-settings/data'
-import { PROFILES_ROUTE, SETTINGS_ROUTE } from '@/app/routes'
+import { SETTINGS_ROUTE } from '@/app/routes'
 import { useStableNavigate } from '@/app/stable-navigate'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tip } from '@/components/ui/tooltip'
 import type { SessionInfo } from '@/hermes'
 import { useI18n } from '@/i18n'
-import { Plus, Settings } from '@/lib/icons'
-import { $hiddenSidebarAgents, $sidebarAgentScroll } from '@/store/agent-sidebar-preferences'
+import { ChevronDown, ChevronRight, Plus } from '@/lib/icons'
+import { $groupRailAgentsByDevice, $hiddenSidebarAgents, $sidebarAgentScroll } from '@/store/agent-sidebar-preferences'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $activeConnectionId, selectConnection } from '@/store/connections'
 import { $fleetRoster } from '@/store/fleet-roster'
@@ -25,11 +25,12 @@ import { setSettingsScope } from '@/store/settings-scope'
 import type { NewSessionSplitHandler } from '../new-session-drag'
 
 import { type NewAgentOffer, useNewAgentOffers } from './portal/new-agent-offers'
-import { useWebAgents, WebAgentRow } from './web-agent-row'
 import { agentMatches, PortalAgentGroups } from './portal/portal-agent-groups'
 import { PortalSectionHeader } from './portal/portal-section-header'
+import { RailAgentOptions } from './rail-agent-options'
 import { useFleetRoster } from './use-fleet-roster'
 import { agentKey, type SimplifiedAgent, type useSimplifiedAgents } from './use-simplified-agents'
+import { useWebAgents, WebAgentRow } from './web-agent-row'
 import { RevealRowContext } from './windowed-rows'
 
 // Loaded when first opened: the dialog belongs to the Agents page's chunk.
@@ -48,6 +49,7 @@ interface SimplifiedAgentListProps {
   /** The header's own action, ahead of New agent: New group chat while an empty Group chats stands
    *  down (HADESK-132). */
   inRail?: boolean
+  canCreateGroup?: boolean
   headerAction?: ReactNode
   onToggle: (id: string, open: boolean) => void
   onResumeSession: (id: string, row?: SessionInfo) => void
@@ -249,7 +251,7 @@ function NewAgentFallback({ offers, onPick }: NewAgentFallbackProps) {
       <Tip label={t.profiles.newProfile}>
         <DropdownMenuTrigger asChild>{button(t.profiles.newProfile)}</DropdownMenuTrigger>
       </Tip>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="smpl-project-menu">
         {offers.map(machine => (
           <DropdownMenuItem
             disabled={!machine.owner}
@@ -270,7 +272,7 @@ export function SimplifiedAgentList(props: SimplifiedAgentListProps) {
   const { t } = useI18n()
   const { openAgent, pending } = useOpenAgent(props.agents.owner)
   const scroll = useAgentScroll(props)
-  const navigate = useStableNavigate()
+  const grouped = useStore($groupRailAgentsByDevice)
   const webAgents = useWebAgents()
   const [unfolded, setUnfolded] = useState(true)
   const open = !props.inRail || unfolded || Boolean(props.query.trim())
@@ -309,20 +311,31 @@ export function SimplifiedAgentList(props: SimplifiedAgentListProps) {
       data-session-unpin-drop=""
       data-slot="agent-section"
     >
-      <PortalSectionHeader
-        action={
-          <>
-            {props.headerAction}
-            {props.inRail && <button className="smpl-agent-manage" aria-label={t.profiles.manageProfiles}
-              title={t.profiles.manageProfiles} onClick={() => void navigate(PROFILES_ROUTE)} type="button"><Settings size={15} /></button>}
-            {!rowsShown && offers.length > 0 && <NewAgentFallback offers={offers} onPick={setCreating} />}
-          </>
-        }
-        count={listed + webAgents.length}
-        open={props.inRail ? open : undefined}
-        onToggle={props.inRail ? () => setUnfolded(!open) : undefined}
-        label={t.simplifiedAgents.agents}
-      />
+      {props.inRail ? (
+        <div className="smpl-nav-chats-heading smpl-agents-heading" data-slot="sidebar-section-label">
+          <button className="smpl-project-toggle" aria-expanded={open} onClick={() => setUnfolded(!open)} type="button">
+            {t.simplifiedAgents.agents}{open ? <ChevronDown /> : <ChevronRight />}
+          </button>
+          <RailAgentOptions
+            canCreateGroup={props.canCreateGroup}
+            grouped={grouped}
+            offers={offers}
+            setGrouped={value => $groupRailAgentsByDevice.set(value)}
+          />
+          {offers.length > 0 && <NewAgentFallback offers={offers} onPick={setCreating} />}
+        </div>
+      ) : (
+        <PortalSectionHeader
+          action={
+            <>
+              {props.headerAction}
+              {!rowsShown && offers.length > 0 && <NewAgentFallback offers={offers} onPick={setCreating} />}
+            </>
+          }
+          count={listed + webAgents.length}
+          label={t.simplifiedAgents.agents}
+        />
+      )}
       <div className="portal-section-body" hidden={!open}>
         {webAgents.filter(agent => agent.label.toLowerCase().includes(query.toLowerCase())).map(agent => (
           <WebAgentRow agent={agent} key={agent.path} />
@@ -330,6 +343,7 @@ export function SimplifiedAgentList(props: SimplifiedAgentListProps) {
         <RevealRowContext.Provider value={props.revealSession ?? null}>
           <PortalAgentGroups
             {...props}
+            flat={props.inRail && !grouped}
             newAgent={offers}
             onNewAgent={setCreating}
             onOpenAgent={agent => void openAgent(agent)}

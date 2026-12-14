@@ -1,6 +1,6 @@
 import { host, useValue } from '@hermes/plugin-sdk'
 import { useStore } from '@nanostores/react'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
@@ -105,6 +105,8 @@ export function useGroupChatMatches(query: string): GroupChatMatches {
 
 interface PortalNewGroupChatActionProps {
   variant?: 'plus' | 'chat-plus'
+  // The dialog stays mounted outside the menu that launched it.
+  renderTrigger?: (trigger: RefObject<HTMLButtonElement | null>, title: string, create: () => void) => ReactNode
 }
 
 /** New group chat: the Group chats section's own action, and the stand-in the Agents header carries
@@ -113,7 +115,7 @@ interface PortalNewGroupChatActionProps {
  *  glyph so it stays distinct from the New agent "+" beside it (HADESK-277). The dialog unmounts as
  *  it closes, so nothing returns focus for it: a dismissal hands focus back to the button, while a
  *  created group chat takes it (create calls onClose, then onCreated). */
-export function PortalNewGroupChatAction({ variant = 'plus' }: PortalNewGroupChatActionProps = {}) {
+export function PortalNewGroupChatAction({ variant = 'plus', renderTrigger }: PortalNewGroupChatActionProps = {}) {
   const b = useBots()
   const roster = useStore($lastRoster)
   const [creating, setCreating] = useState(false)
@@ -137,18 +139,20 @@ export function PortalNewGroupChatAction({ variant = 'plus' }: PortalNewGroupCha
 
   return (
     <>
-      <Tip label={b.group.newTitle}>
-        <Button
-          aria-label={b.group.newTitle}
-          className="portal-section-action"
-          onClick={() => setCreating(true)}
-          ref={trigger}
-          size="icon-xs"
-          variant="ghost"
-        >
-          {variant === 'chat-plus' ? <MessageSquarePlus aria-hidden /> : <Plus aria-hidden />}
-        </Button>
-      </Tip>
+      {renderTrigger ? renderTrigger(trigger, b.group.newTitle, () => setCreating(true)) : (
+        <Tip label={b.group.newTitle}>
+          <Button
+            aria-label={b.group.newTitle}
+            className="portal-section-action"
+            onClick={() => setCreating(true)}
+            ref={trigger}
+            size="icon-xs"
+            variant="ghost"
+          >
+            {variant === 'chat-plus' ? <MessageSquarePlus aria-hidden /> : <Plus aria-hidden />}
+          </Button>
+        </Tip>
+      )}
       {creating && (
         <CreateGroupChatDialog onClose={closeDialog} onCreated={onCreated} open roster={roster} />
       )}

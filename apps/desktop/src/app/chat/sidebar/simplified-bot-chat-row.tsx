@@ -83,6 +83,7 @@ export function SimplifiedBotChatRow({
   onOpen
 }: SimplifiedBotChatRowProps) {
   const openRailTab = useContext(RailAgentTab)
+  const plain = Boolean(openRailTab) && appearance === 'card'
   const pending = useStore($pendingBotOpen)
   const roster = useStore($lastRoster)
   // An agent's own ongoing chat is Bot Mode's. With the plugin off the agent is still a profile:
@@ -123,12 +124,12 @@ export function SimplifiedBotChatRow({
   })
 
   return (
-    <Tip label={appearance === 'hidden' ? `${agent.label} · ${agent.gateway}` : undefined}>
+    <Tip label={plain || appearance === 'hidden' ? `${agent.label} · ${agent.gateway}` : undefined}>
       <RowButton
         {...botChatAriaProps(ariaLabel, nameId, subtitleId, Boolean(subtitle))}
         aria-busy={loading || undefined}
         aria-current={selected ? 'page' : undefined}
-        className="portal-agent-chat"
+        className={plain ? 'portal-agent-chat smpl-nav-chat' : 'portal-agent-chat'}
         data-appearance={appearance}
         disabled={loading}
         onClick={() => {
@@ -146,7 +147,7 @@ export function SimplifiedBotChatRow({
           }
         }}
       >
-        {appearance !== 'hidden' &&
+        {!plain && appearance !== 'hidden' &&
           (loading ? (
             <span className="portal-agent-avatar">
               <Codicon className="animate-spin" name="loading" />

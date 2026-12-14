@@ -766,10 +766,8 @@ export function PortalSidebar({ inRail = false, ...props }: ComponentProps<typeo
             expanded={expanded}
             filtering={statusOrArchivedFiltering}
             hasMore={agentHasMore}
-            headerAction={<>
-              {inRail && <PortalSidebarHead search={searchBox} agentsOnly />}
-              {noGroupChats && <PortalNewGroupChatAction variant="chat-plus" />}
-            </>}
+            canCreateGroup={Boolean(groups)}
+            headerAction={!inRail && noGroupChats && <PortalNewGroupChatAction variant="chat-plus" />}
             hideMessaging={hideMessaging}
             onNewSessionSplit={props.onNewSessionSplit}
             onResumeSession={shared.onResumeSession}

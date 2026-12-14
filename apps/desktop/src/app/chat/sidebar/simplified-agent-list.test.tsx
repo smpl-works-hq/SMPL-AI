@@ -7,7 +7,7 @@ import type { AgentSettingsOwner } from '@/app/agent-settings/data'
 import { StableNavigateProvider } from '@/app/stable-navigate'
 import { RootTooltipProvider } from '@/components/ui/tooltip'
 import { en } from '@/i18n/en'
-import { $hiddenSidebarAgents, agentSidebarKey } from '@/store/agent-sidebar-preferences'
+import { $groupRailAgentsByDevice, $hiddenSidebarAgents, agentSidebarKey } from '@/store/agent-sidebar-preferences'
 import { $fleetRoster } from '@/store/fleet-roster'
 import { $connection, $gatewayState } from '@/store/session'
 import { stubMenuDomApis } from '@/test/jsdom'
@@ -82,6 +82,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  $groupRailAgentsByDevice.set(false)
   $hiddenSidebarAgents.set([])
   $fleetRoster.set(null)
   $connection.set(null)
@@ -190,4 +191,48 @@ it('hands the sidebar its reveal request object, so a repeat of the same chat is
 
   expect(seen.length).toBeGreaterThan(0)
   expect(seen.at(-1)).toBe(request)
+})
+
+const agentOptions = () => fireEvent.pointerDown(screen.getByRole('button', { name: 'Agent options' }), {
+  button: 0, ctrlKey: false
+})
+
+it('single sidebar shows web and native agents in order even if the device was collapsed', async () => {
+  mount([STUDIO, LAB], '', {
+    inRail: true,
+    expanded: { [JSON.stringify(['gateway', 'studio'])]: false }
+  })
+  const names = screen.getAllByRole('button').map(button => button.textContent)
+  expect(names.indexOf('Muse AI')).toBeGreaterThan(-1)
+  expect(names.indexOf('Dots')).toBeGreaterThan(names.indexOf('Muse AI'))
+  expect(names.findIndex(name => name?.startsWith('default'))).toBeGreaterThan(names.indexOf('Dots'))
+  expect(screen.queryByRole('button', { name: en.shell.gatewayMenu.deviceActions('Studio') })).toBeNull()
+  expect(screen.queryByRole('button', { name: en.sidebar.searchAria })).toBeNull()
+  agentOptions()
+  fireEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Group by device' }))
+  // The device name and its separate caret both reflect the saved collapsed state.
+  expect(screen.getAllByRole('button', {
+    name: en.shell.gatewayMenu.expandAgentsFor('Studio'), expanded: false
+  })).toHaveLength(2)
+  cleanup()
+  mount([STUDIO, LAB], '', { inRail: true })
+  expect(screen.getByRole('button', { name: en.shell.gatewayMenu.deviceActions('Studio') })).toBeTruthy()
+})
+
+it('single sidebar keeps device details and management in options and opens the selected device', async () => {
+  mount([STUDIO, LAB], '', { inRail: true })
+  agentOptions()
+  expect(await screen.findByRole('menuitem', { name: en.profiles.manageProfiles })).toBeTruthy()
+  expect(screen.getByRole('menuitem', { name: 'Muse AI & Dots' })).toBeTruthy()
+  const name = en.shell.gatewayMenu.deviceActions('Lab box')
+  fireEvent.click(screen.getByRole('menuitem', { name }))
+  expect(await screen.findByRole('dialog', { name })).toBeTruthy()
+})
+
+it('single sidebar creates agents on the device chosen from the header plus', async () => {
+  mount([STUDIO, LAB], '', { inRail: true })
+  fireEvent.pointerDown(fallback()!, { button: 0, ctrlKey: false })
+  fireEvent.click(await screen.findByRole('menuitem', { name: 'Lab box' }))
+  await screen.findByRole('dialog')
+  expect(dialog.owner).toEqual({ connectionId: 'lab', profile: 'ops' })
 })

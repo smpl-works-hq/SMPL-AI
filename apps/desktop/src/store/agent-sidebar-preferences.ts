@@ -34,6 +34,8 @@ export const $sidebarAgentScroll = persistentAtom(
   0,
   Codecs.json(value => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : 0))
 )
+export const $groupRailAgentsByDevice = persistentAtom('smpl.desktop.sidebar.groupAgentsByDevice.v1', false, Codecs.bool)
+
 export const $hiddenSidebarAgentsExpanded = persistentAtom(
   'hermes.desktop.hiddenSidebarAgentsExpanded.v1',
   false,

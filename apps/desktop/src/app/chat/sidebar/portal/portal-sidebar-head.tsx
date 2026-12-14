@@ -3,6 +3,7 @@ import { type RefObject, useCallback, useEffect, useId, useRef, useState } from 
 
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { KbdCombo } from '@/components/ui/kbd'
 import { SearchField } from '@/components/ui/search-field'
 import { Tip } from '@/components/ui/tooltip'
@@ -72,32 +73,48 @@ function useFilterInHeader(searchOpen: boolean): boolean {
   return !condensed || (customized && !searchOpen)
 }
 
-/** The chats column header (HADESK-265): "Chats" heading (brand lives in the Global Nav Sidebar),
- *  with filter & search controls at the end. */
-export function PortalSidebarHead({ search, agentsOnly = false }: { search: PortalSidebarSearch; agentsOnly?: boolean }) {
-  const { t } = useI18n()
-  const filterInHeader = useFilterInHeader(search.open)
+function useHasUnread() {
   const hasUnreadFinished = useStoreSelector($unreadFinishedSessionIds, ids => ids.length > 0)
   const hasPersistedMarkers = useStoreSelector($unreadFinishedMarkers, markers =>
     Object.values(markers).some(ids => ids.length > 0)
   )
-  const hasUnread = hasUnreadFinished || hasPersistedMarkers
+  return hasUnreadFinished || hasPersistedMarkers
+}
+
+function markAllRead() {
+  markAllSessionsRead()
+  ackAllSessionsRead({ includeUnloadedProfiles: true })
+}
+
+export function MarkAllReadMenuItem() {
+  const { t } = useI18n()
+  return useHasUnread() ? (
+    <DropdownMenuItem onSelect={markAllRead}>
+      <Codicon aria-hidden name="check-all" size="1rem" />
+      {t.sidebar.markAllRead}
+    </DropdownMenuItem>
+  ) : null
+}
+
+/** The chats column header (HADESK-265): "Chats" heading (brand lives in the Global Nav Sidebar),
+ *  with filter & search controls at the end. */
+export function PortalSidebarHead({ search }: { search: PortalSidebarSearch }) {
+  const { t } = useI18n()
+  const filterInHeader = useFilterInHeader(search.open)
+  const hasUnread = useHasUnread()
 
   return (
     <div className="portal-sidebar-head" data-window-drag="">
-      {!agentsOnly && <div className="portal-sidebar-brand">
+      <div className="portal-sidebar-brand">
         <span className="portal-sidebar-wordmark">{t.simplifiedAgents.chats}</span>
-      </div>}
+      </div>
       <div className="flex shrink-0 items-center gap-1 [-webkit-app-region:no-drag]" data-slot="portal-sidebar-head-actions">
         {hasUnread ? (
           <Tip label={t.sidebar.markAllRead}>
             <Button
               aria-label={t.sidebar.markAllRead}
               className="portal-sidebar-search-toggle"
-              onClick={() => {
-                markAllSessionsRead()
-                ackAllSessionsRead({ includeUnloadedProfiles: true })
-              }}
+              onClick={markAllRead}
               size="icon"
               variant="ghost"
             >
@@ -105,7 +122,7 @@ export function PortalSidebarHead({ search, agentsOnly = false }: { search: Port
             </Button>
           </Tip>
         ) : null}
-        {!agentsOnly && filterInHeader && <PortalFilterMenu />}
+        {filterInHeader && <PortalFilterMenu />}
         <Tip label={t.sidebar.searchAria}>
           <Button
             aria-controls={search.open ? search.id : undefined}

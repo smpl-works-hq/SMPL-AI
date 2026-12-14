@@ -916,7 +916,7 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 }
 
 /* Project chats and web agents share a text column on either side of the menu switch. */
-.smpl-nav-chats, .smpl-web-agent {
+.smpl-nav-chats, .smpl-web-agent, .smpl-rail-agent-list {
   --project-margin: .1875rem;
   --project-inset: .5rem;
   --project-glyph: 1rem;
@@ -957,7 +957,7 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 }
 .smpl-nav-chats-heading .smpl-project-toggle { width: auto; margin-inline-end: auto; gap: .25rem; }
 .smpl-nav-chats-heading button[data-filtered] { color: var(--portal-nav-ink-active); }
-.smpl-nav-chats svg, .smpl-project-dialog svg, .smpl-project-menu svg {
+.smpl-nav-chats svg, .smpl-agents-heading svg, .smpl-project-dialog svg, .smpl-project-menu svg {
   width: 1em;
   height: 1em;
   stroke-width: 1.65;
@@ -987,7 +987,8 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   margin-inline: var(--project-margin);
   cursor: pointer;
 }
-.smpl-project-chats .smpl-nav-chat, .smpl-nav-chat.smpl-web-agent { padding-inline-start: var(--project-text); }
+.smpl-project-chats .smpl-nav-chat, .smpl-nav-chat.smpl-web-agent,
+.smpl-rail-agent-list .smpl-nav-chat.portal-agent-chat { padding-inline-start: var(--project-text); }
 .smpl-nav-chat[data-unread] { font-weight: var(--portal-weight-semibold); }
 .smpl-chat-tools { display: flex; padding-inline-end: .15rem; }
 .smpl-chat-tools button { width: 1.55rem; height: 1.55rem; }
@@ -2486,31 +2487,26 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
   margin-block-start: 0;
   padding-block-start: .125rem;
 }
-@media (hover: hover) {
-  .smpl-rail-agent-list [data-slot='agent-section']:not(:hover, :focus-within) .smpl-agent-manage { opacity: 0; }
-}
 :root[data-shell='portal'] [data-single-sidebar][data-slot='global-nav']::before {
   block-size: var(--smpl-nav-top);
 }
 .smpl-rail-agent-list .portal-sidebar-content { padding: 0; gap: .2rem; }
 .smpl-rail-agent-list .portal-sidebar-sections { gap: .2rem; }
 .smpl-rail-agent-list .portal-section-header { padding: 0 .25rem; gap: .2rem; }
-.smpl-rail-agent-list .portal-sidebar-head {
-  margin: 0;
-  padding: 0;
-  width: auto;
-  min-height: 0;
+.smpl-agents-heading {
+  margin: .125rem var(--project-margin) 0;
   -webkit-app-region: no-drag;
 }
-.smpl-rail-agent-list .portal-sidebar-head button, .smpl-agent-manage {
-  width: 1.45rem;
-  height: 1.45rem;
-  display: inline-grid;
-  place-items: center;
-  color: var(--portal-nav-ink);
+.smpl-rail-agent-list.portal-sidebar .smpl-agents-heading button {
+  padding: 0;
+  opacity: 1;
   background: transparent;
+  color: var(--portal-text-secondary);
 }
-.smpl-rail-agent-list .portal-sidebar-content:has([data-slot='agent-section'] .portal-section-title[aria-expanded='false']) > .portal-sidebar-empty {
+.smpl-rail-agent-list.portal-sidebar .smpl-agents-heading button:hover {
+  background: var(--portal-nav-fill-hover);
+}
+.smpl-rail-agent-list .portal-sidebar-content:has(.smpl-agents-heading .smpl-project-toggle[aria-expanded='false']) > .portal-sidebar-empty {
   display: none;
 }
 .smpl-rail-agent-list .portal-section-body[hidden] { display: none; }
@@ -2645,23 +2641,25 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
   border: 0;
 }
 
-/* In the shared rail each agent takes the same space as a project row. */
-.smpl-rail-agent-list.portal-sidebar .portal-machine-agents {
-  padding: .125rem .25rem;
-}
+/* Agent names use the project chat text column. The original buttons retain their
+   context menu, keyboard focus, tab opening, chat disclosure and drag ordering. */
+.smpl-rail-agent-list.portal-sidebar .portal-machine-agents { padding: 0; }
+.smpl-rail-agent-list.portal-sidebar [data-slot='agent-group'] + [data-slot='agent-group'] { margin-top: 0; }
 .smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading'] {
-  --portal-sidebar-agent-avatar: 1rem;
-  --portal-sidebar-agent-gap: .4375rem;
-  height: 2rem;
+  margin-inline: var(--project-margin);
+  height: auto;
   gap: 0;
-  padding: 0 .25rem;
-  border-radius: var(--portal-radius-control);
+  padding: 0;
+  border-radius: .6rem;
   background: none;
   box-shadow: none;
   outline: none;
 }
-.smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']:is(:hover, :focus-within, [data-active-agent]) {
+.smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']:is(:hover, :focus-within, :has([data-state='open'])) {
   background: var(--portal-nav-fill-hover);
+}
+.smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']:has(.portal-agent-chat[aria-current='page']) {
+  background: var(--portal-nav-fill-selected);
 }
 .smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']:has(.portal-agent-chat:focus-visible) {
   outline: 1px solid var(--portal-nav-ink-active);
@@ -2671,9 +2669,20 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
 .smpl-rail-agent-list.portal-sidebar .portal-agent-subtitle {
   display: none;
 }
-.smpl-rail-agent-list.portal-sidebar .portal-agent-name {
-  font-size: var(--portal-type-ui-size);
-  font-weight: var(--portal-weight-medium);
+.smpl-rail-agent-list .portal-agent-chat.smpl-nav-chat {
+  background: transparent;
+  color: var(--portal-nav-ink);
+  font-weight: inherit;
+  cursor: pointer;
+}
+.smpl-rail-agent-list .portal-agent-chat.smpl-nav-chat[aria-current='page'] {
+  color: var(--portal-nav-ink-active);
+}
+.smpl-rail-agent-list .portal-agent-chat .portal-agent-text,
+.smpl-rail-agent-list .portal-agent-chat .portal-agent-name {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
 }
 .smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']
   :is(.portal-agent-collapse, .portal-agent-new, .portal-agent-menu-trigger) {
@@ -2684,8 +2693,10 @@ html[data-hermes-desktop-host='browser'][data-shell='portal'][data-portal-safe-a
 }
 @media (hover: hover) and (pointer: fine) {
   .smpl-rail-agent-list.portal-sidebar [data-slot='agent-heading']:not(:hover, :focus-within, :has([data-state='open']))
-    :is(.portal-agent-new, .portal-agent-menu-trigger) {
+    :is(.portal-agent-new, .portal-agent-menu-trigger, .portal-agent-collapse) {
     width: 0;
+    opacity: 0;
+    overflow: hidden;
     pointer-events: none;
   }
 }

@@ -73,11 +73,6 @@ export function SimplifiedGatewayHeader({
   const count = useCountFade(open, agentCount > 0)
   const caretRef = useCaretFlip(open)
 
-  const address =
-    registered?.url && URL.canParse(registered.url)
-      ? new URL(registered.url).host
-      : registered?.host || (selected && isBrowserHostedDesktop() ? window.location.host : '')
-
   const toggleLabel = open ? copy.collapseAgentsFor(label) : copy.expandAgentsFor(label)
   const menuLabel = copy.deviceActions(label)
   const status = useMachineStatusText()[state]
@@ -184,36 +179,69 @@ export function SimplifiedGatewayHeader({
           </button>
         </div>
       </PopoverAnchor>
-      <PopoverContent
-        align="start"
-        aria-label={menuLabel}
-        className="portal-device-menu-popover w-(--portal-device-menu-width) p-0"
-        collisionPadding={12}
-        side={menuSide}
-        sideOffset={12}
-        variant="menu"
-      >
-        {selected ? (
-          <ActiveMachineStatusPanel
-            address={address}
-            moveDownDisabled={moveDownDisabled}
-            moveUpDisabled={moveUpDisabled}
-            name={label}
-            onClose={() => setMenuOpen(false)}
-            onMove={onMove}
-          />
-        ) : (
-          <MachineStatusPanel
-            address={address}
-            connectionId={connectionId}
-            label={label}
-            moveDownDisabled={moveDownDisabled}
-            moveUpDisabled={moveUpDisabled}
-            onClose={() => setMenuOpen(false)}
-            onMove={onMove}
-          />
-        )}
-      </PopoverContent>
+      <DeviceStatusContent
+        machine={machine}
+        menuSide={menuSide}
+        moveDownDisabled={moveDownDisabled}
+        moveUpDisabled={moveUpDisabled}
+        onClose={() => setMenuOpen(false)}
+        onMove={onMove}
+      />
     </Popover>
+  )
+}
+
+// Both sidebar layouts use the same live status, owner and reconnect actions.
+export function DeviceStatusContent({
+  machine,
+  menuSide = 'right',
+  moveDownDisabled,
+  moveUpDisabled,
+  onClose,
+  onMove
+}: Pick<SimplifiedGatewayHeaderProps, 'machine' | 'moveDownDisabled' | 'moveUpDisabled' | 'onMove'> & {
+  menuSide?: 'right' | 'top'
+  onClose: () => void
+}) {
+  const { connectionId, label, selected } = machine
+  const { t } = useI18n()
+  const registry = useStore($connectionsRegistry)
+  const registered = registry?.connections.find(connection => connection.id === connectionId)
+  const address =
+    registered?.url && URL.canParse(registered.url)
+      ? new URL(registered.url).host
+      : registered?.host || (selected && isBrowserHostedDesktop() ? window.location.host : '')
+
+  return (
+    <PopoverContent
+      align="start"
+      aria-label={t.shell.gatewayMenu.deviceActions(label)}
+      className="portal-device-menu-popover w-(--portal-device-menu-width) p-0"
+      collisionPadding={12}
+      side={menuSide}
+      sideOffset={12}
+      variant="menu"
+    >
+      {selected ? (
+        <ActiveMachineStatusPanel
+          address={address}
+          moveDownDisabled={moveDownDisabled}
+          moveUpDisabled={moveUpDisabled}
+          name={label}
+          onClose={onClose}
+          onMove={onMove}
+        />
+      ) : (
+        <MachineStatusPanel
+          address={address}
+          connectionId={connectionId}
+          label={label}
+          moveDownDisabled={moveDownDisabled}
+          moveUpDisabled={moveUpDisabled}
+          onClose={onClose}
+          onMove={onMove}
+        />
+      )}
+    </PopoverContent>
   )
 }

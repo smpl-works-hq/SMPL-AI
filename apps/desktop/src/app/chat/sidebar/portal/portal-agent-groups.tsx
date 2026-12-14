@@ -91,6 +91,8 @@ import { PortalSectionHeader } from './portal-section-header'
 import { useAgentOutline, useCaretFlip } from './portal-sidebar-motion'
 
 interface PortalAgentGroupsProps {
+  /** The shared sidebar puts device controls in its options menu. Keep the same agent owners. */
+  flat?: boolean
   agents: ReturnType<typeof useSimplifiedAgents>
   allSessions: SessionInfo[]
   expanded: Record<string, boolean>
@@ -834,7 +836,31 @@ export function PortalAgentGroups(props: PortalAgentGroupsProps) {
           const gatewayId = JSON.stringify(['gateway', machineKey])
           const legacyLocalId = machineKey === 'local' ? JSON.stringify(['gateway', null]) : null
           const expandedOpen = props.expanded[gatewayId] ?? (legacyLocalId ? props.expanded[legacyLocalId] : undefined)
-          const open = Boolean(query) || (expandedOpen ?? true)
+          // A device collapsed in grouped mode must not hide its agents when its heading is absent.
+          const open = Boolean(props.flat || query) || (expandedOpen ?? true)
+          const machineRows = () => group.length > 0 ? renderMachineAgents(connectionId, machineKey, group, open) : (
+            <div className="portal-machine-empty" data-slot="gateway-empty">
+              <p className="portal-sidebar-empty">
+                {props.filtering && total > 0 ? t.sidebar.noFilterMatches : t.profiles.noProfiles}
+              </p>
+              {props.filtering && total > 0 && (
+                <Button
+                  onClick={() => resetPortalSidebarFilters('click')}
+                  size="xs"
+                  type="button"
+                  variant="ghost"
+                >
+                  {t.sidebar.filter.resetToDefaults}
+                </Button>
+              )}
+            </div>
+          )
+
+          if (props.flat) {
+            if (!group.length && !(props.filtering && total > 0)) return null
+            return <div key={gatewayId}>{machineRows()}</div>
+          }
+
           const machine = props.newAgent.find(offer => machineOrderKey(offer.connectionId) === machineKey)!
           const machineIndex = machineKeys.indexOf(machineKey)
           const machineDragging = dragMachine === machineKey
@@ -969,25 +995,7 @@ export function PortalAgentGroups(props: PortalAgentGroupsProps) {
               >
                 {() => (
                   <div className="portal-machine-agents">
-                    {group.length > 0 ? (
-                      renderMachineAgents(connectionId, machineKey, group, open)
-                    ) : (
-                      <div className="portal-machine-empty" data-slot="gateway-empty">
-                        <p className="portal-sidebar-empty">
-                          {props.filtering && total > 0 ? t.sidebar.noFilterMatches : t.profiles.noProfiles}
-                        </p>
-                        {props.filtering && total > 0 && (
-                          <Button
-                            onClick={() => resetPortalSidebarFilters('click')}
-                            size="xs"
-                            type="button"
-                            variant="ghost"
-                          >
-                            {t.sidebar.filter.resetToDefaults}
-                          </Button>
-                        )}
-                      </div>
-                    )}
+                    {machineRows()}
                   </div>
                 )}
               </PortalDisclosure>
