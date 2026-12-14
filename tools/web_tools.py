@@ -188,7 +188,19 @@ def _get_extract_backend() -> str:
     """Backend for web_extract: ``web.extract_backend`` (strict, no probe) > ``web.backend`` > autodetect.
     A ``nous`` pin is managed Firecrawl; the client picks the gateway route for that capability."""
     pin = _configured_backend("extract_backend")
-    return "firecrawl" if pin == NOUS_MANAGED_PROVIDER else pin or _get_backend()
+    if pin:
+        return "firecrawl" if pin == NOUS_MANAGED_PROVIDER else pin
+
+    backend = _get_backend()
+    # Respect an explicit shared choice. Autodetection may have found only a
+    # search engine, in which case let the registry choose an eligible reader.
+    provider = _registered_web_provider(backend)
+    if (provider is not None and _probe(provider, "supports_extract") is False
+            and not _configured_backend() and read_selection("web") is None):
+        reader = _registry_call("get_active_extract_provider", None)
+        if reader is not None:
+            return reader.name
+    return backend
 
 
 def _ddgs_package_importable() -> bool:
@@ -433,8 +445,8 @@ async def web_extract_tool(urls: list[Any], format: str | None = None, char_limi
 
         results = []
         if safe_urls:
-            backend = _get_extract_backend()
             _ensure_web_plugins_loaded()
+            backend = _get_extract_backend()
             provider, error_json = _resolve_extract_provider(backend)
             if error_json is not None:
                 return error_json

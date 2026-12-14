@@ -266,6 +266,20 @@ class TestDDGSSearchOnlyErrors:
         from agent.web_search_registry import _reset_for_tests
         _reset_for_tests()
 
+    def test_autodetected_ddgs_uses_the_extract_registry(self, monkeypatch):
+        from agent import web_search_registry as registry
+        from tools import web_tools
+
+        monkeypatch.setattr(web_tools, "_load_web_config", dict)
+        monkeypatch.setattr(web_tools, "_autodetect_backend", lambda: "ddgs")
+        monkeypatch.setattr(registry, "get_active_extract_provider", lambda: registry.get_provider("exa"))
+        assert web_tools._get_backend() == "ddgs"
+        assert web_tools._get_extract_backend() == "exa"
+
+        # No eligible reader (e.g. free fallback disabled) retains the actionable error.
+        monkeypatch.setattr(registry, "get_active_extract_provider", lambda: None)
+        assert web_tools._get_extract_backend() == "ddgs"
+
     def test_web_extract_returns_search_only_error(self, monkeypatch):
         import asyncio
         from tools import web_tools

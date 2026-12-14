@@ -6,7 +6,7 @@ run the tools the user installed, and Hermes's tools are the fallback for a mach
 them. Hermes's own operations must not depend on this PATH: they resolve pinned tools
 through PM (``pm.env_for``, ``pm.installed_package``).
 
-A sealed Windows payload's store sits under ``WindowsApps``. In the process tree that the
+An MSIX payload's store sits under ``WindowsApps``. In the process tree that the
 app's execution alias starts, a program whose own executable is outside the package cannot
 start one inside it: cmd.exe running npm's ``npx.cmd`` gets "Access is denied" from the
 packaged ``node.exe``, and a venv's ``Scripts\\python.exe`` redirector exits 101 when it
@@ -26,11 +26,19 @@ COPIED = ("npm", "node", "python")
 
 
 def applies() -> bool:
-    """True for a sealed payload on Windows, the only layout with the restriction above."""
+    """Only MSIX installs need the WindowsApps workaround. A standalone desktop
+    bundle is also sealed, but its tools run in place without a costly first-use copy.
+    """
+    from pm import paths
     from pm.install import sealed
     from pm.store import current_target
 
-    return current_target().startswith("win32") and sealed()
+    if not current_target().startswith("win32") or not sealed():
+        return False
+
+    from hermes_platform.resolver.windows_package import package_full_name
+
+    return package_full_name(str(paths.store_root()), os.environ) is not None
 
 
 def writable_copy(name: str, *, realize: bool = True, explicit: bool = False,

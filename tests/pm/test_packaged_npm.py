@@ -22,8 +22,11 @@ pytestmark = pytest.mark.platforms("windows")
 
 
 @pytest.fixture
-def packaged_tools(tmp_path, monkeypatch):
-    shipped, writable = tmp_path / "payload/tools", tmp_path / "home/tools"
+def packaged_tools(tmp_path, monkeypatch, request):
+    monkeypatch.setenv("ProgramFiles", str(tmp_path))
+    location = getattr(request, "param", "WindowsApps/SMPL_1_x64__test")
+    shipped = tmp_path / location / "payload/tools"
+    writable = tmp_path / "home/tools"
     shipped.mkdir(parents=True)
     (shipped.parent / "manifest.json").write_text("{}", encoding="utf-8")
     lock = Lockfile(tmp_path / "lock.json")
@@ -65,6 +68,16 @@ def packaged_tools(tmp_path, monkeypatch):
         pm, "ensure", lambda name, **kwargs: Runner(name, pm.env_for(name))
     )
     return SimpleNamespace(shipped=shipped, writable=writable)
+
+
+@pytest.mark.parametrize("packaged_tools", ["Programs/SMPL AI"], indirect=True)
+def test_standalone_terminal_uses_bundled_tools_without_copying(packaged_tools):
+    from pm.user_facing import user_facing_path
+
+    path = user_facing_path("ambient").split(os.pathsep)
+    assert path[0] == "ambient"
+    assert str(packaged_tools.shipped / f"node-test-{current_target()}") in path
+    assert not packaged_tools.writable.exists()
 
 
 def test_read_only_context_does_not_copy_packaged_tools(packaged_tools):
