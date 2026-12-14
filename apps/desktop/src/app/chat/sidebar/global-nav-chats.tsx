@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 
 import { useLocation, useNavigate } from 'react-router'
 
+import { sessionDotLabel } from '@/app/chat/session-status-dot'
 import { appViewForPath, isOverlayView, NEW_CHAT_ROUTE, sessionRoute } from '@/app/routes'
 import { $sidebarChats } from '@/components/pane-shell/tree/store'
 import type { SessionInfo } from '@/hermes'
@@ -24,7 +25,7 @@ import { $sidebarEffectiveHideMessaging } from '@/store/sidebar-messaging'
 import {
   FolderProjectRow, ProjectHeading, ProjectSection, ProjectSettings, type ProjectSort, type ProjectFilter
 } from './local-folder-projects'
-import { ProjectChatRow, type ProjectChatActions, useLocalChatScope } from './project-chat-row'
+import { chatAttention, ProjectChatRow, type ProjectChatActions, useLocalChatScope } from './project-chat-row'
 import { filterPortalSessions } from './portal/portal-session-filter'
 import { openProvisionalChat, useProvisionalChats } from './provisional-chats'
 import { simplifiedPins, ambiguousSessionIds } from './simplified-session-model'
@@ -134,11 +135,13 @@ export function GlobalNavChats({ actions, onNewProjectChat, onLoadMore, onResume
   function renderChat(row: SessionInfo, project?: LocalFolderProject) {
     const key = sessionRowKey(row)
     const title = sessionTitle(row)
+    const attention = chatAttention(row, dots[row.id])
     const button = (
       <button
         aria-current={isSelected(row) ? 'page' : undefined}
+        aria-description={attention && sessionDotLabel(attention, t.sidebar.row)}
         className="smpl-nav-chat"
-        data-unread={isUnread(row) || undefined}
+        data-attention={attention}
         key={key}
         onClick={() => openChat(row)}
         title={title}

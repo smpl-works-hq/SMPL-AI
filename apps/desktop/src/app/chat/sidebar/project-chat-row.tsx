@@ -20,6 +20,7 @@ import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $localFolderProjects, fileProjectChat, type LocalFolderProject } from '@/store/local-folder-projects'
 import { notify, notifyError } from '@/store/notifications'
 import { $connection, sessionOwnerRouteFromRow } from '@/store/session'
+import type { SessionDotState } from '@/store/session-dot-state'
 
 import { ProjectSettings, SectionDialog } from './local-folder-projects'
 import { useSessionActions } from './session-actions-menu'
@@ -37,6 +38,11 @@ interface Props {
   children: ReactElement
   pinned: boolean
   pinWrites: ReturnType<typeof useSimplifiedPinWrites>
+}
+
+export function chatAttention(row: SessionInfo, state?: SessionDotState) {
+  if (state === 'needs-input') return state
+  return row.unread || state === 'unread' ? 'unread' : undefined
 }
 
 export function useLocalChatScope(owner: string | null) {

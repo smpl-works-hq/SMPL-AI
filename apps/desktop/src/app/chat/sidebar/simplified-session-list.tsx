@@ -85,7 +85,7 @@ import {
   subagentPopoverIdFor
 } from './portal/portal-subagent-popover'
 import { PortalTypeLabel } from './portal/portal-type-label'
-import { ProjectChatMenu } from './project-chat-row'
+import { chatAttention, ProjectChatMenu } from './project-chat-row'
 import { deleteProvisionalChat, NEW_SESSION_DRAFT_ID } from './provisional-chats'
 import { type OutsideDrop, ReorderableList, shellOwnsPress, useSortableBindings } from './reorderable-list'
 import { SessionActionsMenu, SessionContextMenu } from './session-actions-menu'
@@ -812,7 +812,7 @@ function StoredSessionRow({
         aria-describedby={popoverOpenHere ? popoverId : undefined}
         aria-label={rowAccessibleName}
         className={compact ? 'smpl-nav-chat' : 'portal-session-open'}
-        data-unread={(compact && (row.unread || dotState === 'unread')) || undefined}
+        data-attention={compact ? chatAttention(row, dotState) : undefined}
         title={compact ? title : undefined}
         onBlur={() => {
           setBranchTipOpen(false)

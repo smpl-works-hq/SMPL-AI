@@ -989,7 +989,20 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 }
 .smpl-project-chats .smpl-nav-chat, .smpl-nav-chat.smpl-web-agent,
 .smpl-rail-agent-list .smpl-nav-chat.portal-agent-chat { padding-inline-start: var(--project-text); }
-.smpl-nav-chat[data-unread] { font-weight: var(--portal-weight-semibold); }
+.smpl-nav-chat[data-attention] { position: relative; }
+.smpl-nav-chat[data-attention]::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: .075rem;
+  width: .35rem;
+  height: .35rem;
+  border-radius: 50%;
+  background: var(--portal-nav-ink-active);
+  pointer-events: none;
+}
+.smpl-project-chats .smpl-nav-chat[data-attention]::before {
+  inset-inline-start: calc(var(--project-text) - .9rem);
+}
 .smpl-chat-tools { display: flex; padding-inline-end: .15rem; }
 .smpl-chat-tools button { width: 1.55rem; height: 1.55rem; }
 .smpl-nav-chat:hover, .smpl-nav-chats-heading button:hover, .smpl-chat-line:is(:hover, :focus-within, [data-state='open']),
