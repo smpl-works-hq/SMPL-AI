@@ -84,6 +84,7 @@ import { recycleOwnedBackend } from './backend-recycle'
 import { isPidAliveWindows, waitForBackendRelease } from './backend-release-gate'
 import { createInstalledRuntimeGate, resolvePublishedLauncherInstall } from './backend-resolution'
 import { desktopBackendSpawnEnv } from './backend-spawn-env'
+import { createLocalDashboardLauncher, DASHBOARD_PARTITION, loadDashboardGuest } from './local-dashboard'
 import {
   isHostKeyChangedBootFailure,
   isRetryableRemoteBootFailure,
@@ -11456,9 +11457,8 @@ function installPreviewGuestEscapeHatch() {
 
 /**
  * Give the preview pane's `<webview>` guests a preload and a file:// gate (preview-file-scope.ts) — and ONLY
- * those guests. The pane's webview is the one `webview` tag in the app and it always carries a preview-family
- * partition, so the partition is the ownership key: any future webview that does not opt into that partition
- * inherits nothing from this mechanism.
+ * those guests. The dashboard's separate partition uses the link-click preload without the preview
+ * file scope or preview-session privileges.
  *
  * The preload (preview-guest-preload-entry.ts) never opens anything itself.
  * It forwards a clicked `_blank` anchor to the host renderer via
@@ -11475,6 +11475,20 @@ function installPreviewGuestPreload() {
     }
 
     contents.on('will-attach-webview', (_attachEvent, webPreferences, params) => {
+      if (params.partition === DASHBOARD_PARTITION) {
+        // Only attach a blank, sandboxed surface. The main process supplies the authenticated
+        // destination after checking the guest's owner. Only trusted link clicks are forwarded.
+        if (params.src !== 'about:blank') {
+          _attachEvent.preventDefault()
+          return
+        }
+        webPreferences.nodeIntegration = false
+        webPreferences.contextIsolation = true
+        webPreferences.sandbox = true
+        webPreferences.additionalArguments = ['--smpl-dashboard-guest']
+        webPreferences.preload = PREVIEW_GUEST_PRELOAD_PATH
+        return
+      }
       applyPreviewGuestAttachPrefs(webPreferences, params.partition, PREVIEW_GUEST_PRELOAD_PATH, p =>
         installPreviewFileScope(session.fromPartition(p))
       )
@@ -16066,6 +16080,15 @@ registerChallengeWindowIpc({
   resolvePortalBaseUrl,
   createWindow: options => new BrowserWindow(options),
   rememberLog
+})
+
+const openLocalDashboard = createLocalDashboardLauncher(resolveHermesBackend, HERMES_HOME)
+ipcMain.handle('smpl:open-local-dashboard', (event, guestId: number) => {
+  if (event.senderFrame !== event.sender.mainFrame || !BrowserWindow.fromWebContents(event.sender)) return false
+  if (!Number.isSafeInteger(guestId)) return false
+  return loadDashboardGuest(
+    event.sender, electronWebContents.fromId(guestId), session.fromPartition(DASHBOARD_PARTITION), openLocalDashboard
+  )
 })
 
 ipcMain.handle('hermes:openExternal', async (_event, url) => {

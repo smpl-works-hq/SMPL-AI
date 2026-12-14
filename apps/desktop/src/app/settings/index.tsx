@@ -133,7 +133,6 @@ const SUBPAGE_VIEWS: Partial<Record<SettingsViewId, ComponentType<{ subpage?: st
 
 // Redesign-only Settings pages whose content the Command Center used to own.
 const REDESIGN_SETTINGS_PAGES: Partial<Record<SettingsViewId, ComponentType>> = {
-  dashboard: Dashboard,
   system: SystemSettings,
   usage: UsageSettings
 }
@@ -790,6 +789,16 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
       </Tip>
     </>
   )
+
+  // The full dashboard owns its navigation and scrolling, including plugin pages and
+  // the terminal. Give it the complete workspace, outside the Settings reading column.
+  if (activeView === 'dashboard') {
+    return (
+      <OverlayView hideClose onClose={onClose}>
+        <Dashboard />
+      </OverlayView>
+    )
+  }
 
   const SubpageView = SUBPAGE_VIEWS[activeView]
   const RedesignSettingsPage = redesignPageFor(simplified, activeView)

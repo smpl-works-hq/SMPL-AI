@@ -156,58 +156,58 @@ describe('the full-page Settings home (HADESK-440)', () => {
     expect(collect()).toEqual(advanced)
   })
 
-  it('opens the native dashboard, reads agent data and switches sections without launching a browser', async () => {
-    const api = vi.fn(async ({ path }: { path: string }) => {
-      if (path === '/api/status') return { version: '0.0.0', gateway_running: true, active_sessions: 2 }
-      if (path === '/api/model/info') return { model: 'local-example', provider: 'local' }
-      if (path.startsWith('/api/analytics/usage')) {
-        return {
-          by_model: [{ model: 'example-model', input_tokens: 32, output_tokens: 7, api_calls: 2, sessions: 1 }],
-          daily: [],
-          period_days: 30,
-          skills: { summary: {}, top_skills: [] },
-          totals: { total_sessions: 1, total_input: 32, total_output: 7, total_api_calls: 2, total_estimated_cost: 0 }
-        }
-      }
-      if (path.startsWith('/api/profiles/sessions?')) {
-        return { total: 1, sessions: [{ id: 's1', profile: 'default', title: 'Recent work', last_active: 100000 }] }
-      }
-      if (path === '/api/skills')
-        return [{ name: 'Example skill', description: 'A searchable description', enabled: true }]
-      if (path.startsWith('/api/logs?')) return { lines: ['test log line'] }
-      if (path.startsWith('/api/cron/jobs')) return []
-      throw new Error('offline')
-    })
-    window.hermesDesktop = { ...window.hermesDesktop, api } as unknown as typeof window.hermesDesktop
+  it('opens the full dashboard in an isolated workspace with no external browser or launch URL in the DOM', async () => {
+    const openLocalDashboard = vi.fn(async (_guestId: number) => true)
+    const openExternal = vi.fn()
+    window.hermesDesktop = { ...window.hermesDesktop, openLocalDashboard, openExternal } as typeof window.hermesDesktop
     renderSettings('/settings')
     fireEvent.click(within(home()).getByText(copy.dashboardLabel))
     await waitFor(() => expect(location().params.get('tab')).toBe('dashboard'))
-    expect(await screen.findByText(en.commandCenter.gatewayRunning)).toBeTruthy()
-    expect(screen.getByText(en.commandCenter.activeChats + ' 2')).toBeTruthy()
-    expect(screen.queryByText(/0\.0\.0/)).toBeNull()
-    expect(await screen.findByText('local-example')).toBeTruthy()
-    expect(api).toHaveBeenCalledWith(
-      expect.objectContaining({ path: '/api/analytics/usage?days=30', profile: 'default' })
-    )
-    fireEvent.click(screen.getByRole('button', { name: copy.sections.models.title, pressed: false }))
-    expect(await screen.findByText('example-model')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: en.commandCenter.sections.sessions, pressed: false }))
-    expect(await screen.findByText('Recent work')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: en.skills.tabSkills, pressed: false }))
-    expect(await screen.findByText('Example skill')).toBeTruthy()
-    fireEvent.change(screen.getByRole('searchbox', { name: en.skills.searchSkills }), { target: { value: 'absent' } })
-    expect(screen.getByText(en.commandCenter.noResults)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Routines', pressed: false }))
-    expect(await screen.findByText(en.cron.emptyTitleNew)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: en.commandCenter.logs, pressed: false }))
-    await waitFor(() =>
-      expect(api).toHaveBeenCalledWith(
-        expect.objectContaining({ path: expect.stringMatching(/^\/api\/logs\?file=agent/) })
-      )
-    )
+    const panel = screen.getByRole('region', { name: copy.dashboardLabel })
+    const view = panel.querySelector('webview')!
+    expect(view.getAttribute('src')).toBe('about:blank')
+    expect(view.getAttribute('partition')).toBe('persist:smpl-dashboard')
+    expect(view.getAttribute('webpreferences')).toContain('sandbox=yes')
+    Object.assign(view, { getWebContentsId: () => 37, canGoBack: () => false, canGoForward: () => false })
+    fireEvent(view, new Event('dom-ready'))
+    fireEvent(view, new Event('dom-ready'))
+    expect(openLocalDashboard).toHaveBeenCalledExactlyOnceWith(37)
+    fireEvent(view, Object.assign(new Event('did-navigate'), { url: 'http://127.0.0.1:9119/skills?profile=default' }))
+    expect(within(panel).queryByRole('status')).toBeNull()
+    expect(view.getAttribute('src')).toBe('about:blank')
     expect(openExternalLink).not.toHaveBeenCalled()
-    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    const suggest = (url: string) =>
+      fireEvent(
+        view,
+        Object.assign(new Event('ipc-message'), {
+          channel: 'smpl-dashboard-popup',
+          args: [url]
+        })
+      )
+    suggest('file:///not-allowed')
+    expect(within(panel).queryByText(/Open in browser/)).toBeNull()
+    suggest('https://example.org/signin?private=1')
+    expect(openExternal).not.toHaveBeenCalled()
+    expect(panel.textContent).not.toContain('private=1')
+    fireEvent.click(within(panel).getByText(/Open in browser.*example.org/))
+    expect(openExternal).toHaveBeenCalledWith('https://example.org/signin?private=1')
+    fireEvent.click(within(panel).getByRole('button', { name: 'Settings' }))
     expect(home()).toBeTruthy()
+    expect(view.isConnected).toBe(false)
+  })
+
+  it('offers a fresh dashboard guest after a failed handoff', async () => {
+    const openLocalDashboard = vi.fn(async (_guestId: number) => false)
+    window.hermesDesktop = { ...window.hermesDesktop, openLocalDashboard } as typeof window.hermesDesktop
+    renderSettings('/settings?tab=dashboard')
+    const panel = screen.getByRole('region', { name: copy.dashboardLabel })
+    const view = panel.querySelector('webview')!
+    Object.assign(view, { getWebContentsId: () => 45 })
+    fireEvent(view, new Event('dom-ready'))
+    expect(await within(panel).findByText(copy.dashboardError)).toBeTruthy()
+    fireEvent.click(within(panel).getByRole('button', { name: en.common.retry }))
+    expect(view.isConnected).toBe(false)
+    expect(panel.querySelector('webview')).toBeTruthy()
   })
 
   it('groups rows under the contextual, non-navigable headings', () => {
