@@ -125,6 +125,77 @@ it('lists chats below Inbox and opens the stored conversation with its owner', (
   }
 })
 
+it('sorts and filters chats within projects and creates a project without requiring a folder', async () => {
+  const folders = $localFolderProjects.get()
+  const previous = $sessions.get()
+  try {
+    $localFolderProjects.set([])
+    saveFolderProject('Work', ['/work'])
+    $sessions.set([
+      makeSessionInfo({ id: 'later', title: 'Review', cwd: '/work', connection_id: 'local', last_active: 200 }),
+      makeSessionInfo({ id: 'early', title: 'Analysis', cwd: '/work', connection_id: 'local', last_active: 100, unread: true })
+    ])
+    render(<MemoryRouter><RootTooltipProvider><GlobalNavChats onLoadMore={vi.fn()}
+      onNewProjectChat={vi.fn()} onResumeSession={vi.fn()} /></RootTooltipProvider></MemoryRouter>)
+    const options = screen.getByRole('button', { name: 'Project view options' })
+    const choose = async (menu: string, value: string) => {
+      fireEvent.keyDown(options, { key: 'Enter' })
+      const trigger = await screen.findByText(menu)
+      fireEvent.keyDown(trigger.closest('[role=menuitem]')!, { key: 'ArrowRight' })
+      fireEvent.click(await screen.findByRole('menuitem', { name: value }))
+    }
+    const names = () => screen.getAllByRole('button', { name: /^(Review|Analysis)$/ }).map(button => button.textContent)
+    expect(names()).toEqual(['Review', 'Analysis'])
+    await choose('Sort chats by', 'Chat name')
+    expect(names()).toEqual(['Analysis', 'Review'])
+    await choose('Filter by', 'Unread')
+    expect(names()).toEqual(['Analysis'])
+    fireEvent.click(screen.getByRole('button', { name: en.sidebar.projects.newButton }))
+    fireEvent.change(await screen.findByLabelText('Project name'), { target: { value: 'Notes' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Create project' }))
+    expect($localFolderProjects.get()[1]).toMatchObject({ name: 'Notes', folders: [] })
+  } finally {
+    $localFolderProjects.set(folders)
+    $sessions.set(previous)
+  }
+})
+
+it('organizes project chats from the view menu and moves a chat from its context menu', async () => {
+  const folders = $localFolderProjects.get()
+  const previous = $sessions.get()
+  const actions = {
+    onRetrySessions: vi.fn(), onBranchSession: vi.fn(), onArchiveSession: vi.fn(), onDeleteSession: vi.fn()
+  }
+  try {
+    $localFolderProjects.set([])
+    saveFolderProject('Report', ['/report'])
+    saveFolderProject('Reading', [])
+    const chat = makeSessionInfo({ id: 'draft', title: 'Draft paper', cwd: '/report', connection_id: 'local' })
+    $sessions.set([chat])
+    render(<MemoryRouter><RootTooltipProvider><GlobalNavChats actions={actions}
+      onLoadMore={vi.fn()} onNewProjectChat={vi.fn()} onResumeSession={vi.fn()} /></RootTooltipProvider></MemoryRouter>)
+    const options = screen.getByRole('button', { name: 'Project view options' })
+    fireEvent.keyDown(options, { key: 'Enter' })
+    fireEvent.click(await screen.findByText('Collapse all projects'))
+    expect(screen.queryByText('Draft paper')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Report' }))
+    const button = screen.getByRole('button', { name: 'Draft paper' })
+    fireEvent.contextMenu(button)
+    const move = await screen.findByText(en.sidebar.projects.moveToProject)
+    fireEvent.keyDown(move.closest('[role=menuitem]')!, { key: 'ArrowRight' })
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Reading' }))
+    await waitFor(() => expect($localFolderProjects.get()[1].chats).toHaveLength(1))
+    fireEvent.click(screen.getByRole('button', { name: 'Reading' }))
+    fireEvent.contextMenu(screen.getByRole('button', { name: 'Draft paper' }))
+    fireEvent.click(await screen.findByText('Branch chat'))
+    expect(actions.onBranchSession).toHaveBeenCalledWith('draft', chat.profile, chat)
+    expect(actions.onDeleteSession).not.toHaveBeenCalled()
+  } finally {
+    $localFolderProjects.set(folders)
+    $sessions.set(previous)
+  }
+})
+
 it('starts local project chats in the folder and opens chats from different profiles through their owners', () => {
   const previous = $sessions.get()
   const folders = $localFolderProjects.get()
@@ -234,13 +305,32 @@ it('orders the single sidebar with inbox before agents and projects', () => {
     render(
       <MemoryRouter><RootTooltipProvider>
         <SimplifiedGlobalNav singleSidebar newChatInRail onNavigate={vi.fn()}
-          railAgents={<button aria-label="Agents" />} chats={<button aria-label="Projects" />} />
+          railAgents={<div>My agents</div>} chats={<div>My projects</div>} />
       </RootTooltipProvider></MemoryRouter>
     )
     const core = screen.getByRole('navigation').querySelector('[data-slot="rail-core"]') as HTMLElement
     const names = within(core).getAllByRole('button').map(button => button.getAttribute('aria-label'))
     expect(names).toEqual([en.sidebar.nav['new-session'], en.simplifiedAgents.library, en.cron.title,
       en.sidebar.nav.inbox, 'Agents', 'Projects'])
+    const line = screen.getByRole('navigation').querySelector('.smpl-sidebar-divider')!
+    expect(core.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const pick = (name: string) => fireEvent.click(within(core).getByRole('button', { name }))
+    expect(line.parentElement?.textContent).toBe('')
+    pick('Agents')
+    expect(line.parentElement?.textContent).toBe('My agents')
+    pick('Projects')
+    expect(line.parentElement?.textContent).toBe('My projects')
+    pick(en.simplifiedAgents.library)
+    expect(line.parentElement?.textContent).toBe('')
+    act(() => { $cronJobs.set([failingRoutine]) })
+    pick(en.cron.title)
+    fireEvent.click(screen.getByRole('button', { name: failingRoutine.name! }))
+    expect($routineSelection.get()).toEqual({ id: failingRoutine.id, profile: failingRoutine.profile })
+    pick(en.sidebar.nav.inbox)
+    expect(line.parentElement?.textContent).toBe('')
+    pick('Projects')
+    pick(en.sidebar.nav['new-session'])
+    expect(line.parentElement?.textContent).toBe('')
   } finally {
     $inboxAvailable.set(false)
     $widthClass.set('wide')

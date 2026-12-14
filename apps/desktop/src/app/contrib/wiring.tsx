@@ -274,6 +274,7 @@ function useStatusbarSurfaces(
           railAgents={<SidebarSurface actions={actions} currentView="chat" inRail />}
           chats={
             <GlobalNavChats
+              actions={actions}
               onNewProjectChat={(path, owner, projectId) => actions.onNewSessionSplit?.('center', {
                 cwd: path, profile: owner.profile, route: owner,
                 onCreated: id => rememberProjectChat(projectId, owner.connectionId, owner.profile, id)

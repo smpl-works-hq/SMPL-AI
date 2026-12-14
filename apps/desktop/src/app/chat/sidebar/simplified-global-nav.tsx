@@ -22,7 +22,7 @@ import { Tip, TipKeybindLabel } from '@/components/ui/tooltip'
 import { useContributions } from '@/contrib/react/use-contributions'
 import { useI18n } from '@/i18n'
 import { browserUiScale } from '@/lib/browser-zoom'
-import { Search } from '@/lib/icons'
+import { FolderOpen, Search } from '@/lib/icons'
 import { lastInputModality } from '@/lib/input-modality'
 import { isEditableTarget } from '@/lib/keybinds/combo'
 import { cn } from '@/lib/utils'
@@ -69,9 +69,9 @@ import {
   sessionRoute,
   SETTINGS_ROUTE
 } from '../../routes'
-import { routineNeedsAttention } from '../../routines/routine-model'
+import { routineNeedsAttention, routineTitle } from '../../routines/routine-model'
 import { useRoutinesCopy } from '../../routines/routines-copy'
-import { selectRoutine } from '../../routines/routines-store'
+import { $routineSelection, refOf, routineKey, sameRoutine, selectRoutine } from '../../routines/routines-store'
 import { $openSheet, closeOpenSheet } from '../../shell/shell-sheet'
 import type { SidebarNavItem } from '../../types'
 
@@ -804,6 +804,27 @@ function useGlobalNavResize(singleSidebar: boolean) {
 /** The redesign's global nav sidebar (HADESK-265 / Figma 2660:22050, HADESK-326): a 200px default
  *  labelled sidebar that resizes 200–360px and collapses to an 80px icon strip, one row tree at
  *  every width so the glyphs and their labels interpolate instead of swapping. */
+type SidebarMenu = 'agents' | 'projects' | 'routines' | null
+
+function RailRoutines({ onOpen }: { onOpen: () => void }) {
+  const { t } = useI18n()
+  const jobs = useStore($cronJobs)
+  const selected = useStore($routineSelection)
+  return (
+    <section className="smpl-nav-chats" aria-label={t.cron.title}>
+      <div className="smpl-nav-chats-heading">{t.cron.title}</div>
+      {jobs.map(job => (
+        <button key={routineKey(job)} className="smpl-nav-chat" type="button" title={routineTitle(job)}
+          aria-current={sameRoutine(job, selected) ? 'page' : undefined}
+          onClick={() => { selectRoutine(refOf(job)); onOpen() }}>
+          <span>{routineTitle(job)}</span>
+        </button>
+      ))}
+      {!jobs.length && <p>{t.cron.emptyTitleNew}</p>}
+    </section>
+  )
+}
+
 export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRail, singleSidebar = false, railAgents, chats, footer }: SimplifiedGlobalNavProps) {
   const { t } = useI18n()
   const { pathname, search } = useLocation()
@@ -844,6 +865,8 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
   // the whole tree, so Chats must navigate back instead of folding a sidebar nobody can see.
   const view = focusedSessionIsTile && !isOverlayView(routeView) ? 'chat' : routeView
   const wide = useStore($widthClass) === 'wide'
+  const [menu, setMenu] = useState<SidebarMenu>(() =>
+    view === 'cron' ? 'routines' : view === 'profiles' ? 'agents' : null)
   const unifiedToolbar = singleSidebar && wide && !collapsed
   const settingsActive = view === 'settings' || view === 'connections' || view === 'capabilities'
   const pluginPages = useSimplifiedPluginPages()
@@ -953,7 +976,7 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
 
   const renderRailItem = (item: (typeof items)[number]) => (
     <RailButton
-      active={item.active}
+      active={item.active && (!singleSidebar || (item.area === 'cron' ? menu === 'routines' : !menu))}
       alert={item.area === 'cron' ? routinesAlert : undefined}
       area={item.area}
       collapsed={collapsed}
@@ -961,6 +984,7 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
       label={item.label}
       metric={item.metric}
       onNavigate={() => {
+        if (singleSidebar) setMenu(item.area === 'cron' ? 'routines' : null)
         RAIL_LANDINGS[item.area]?.()
         onNavigate(item)
       }}
@@ -1030,17 +1054,20 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
             <Fragment key={item.id}>
               {item.area === 'chat' && newChatInRail ? (
                 <RailNewSession
+                  onStart={singleSidebar ? () => setMenu(null) : undefined}
                   onFallback={() => onNavigate({ id: 'new-session', action: 'new-session', label: t.sidebar.nav['new-session'], icon: item.icon })}
                   onSplit={onNewSessionSplit}
                 />
               ) : item.area === 'profiles' && singleSidebar ? (
                 <>
-                  <RailAgentTab.Provider value={(agent, openBot) => {
-                    if (isOverlayView(routeView)) onNavigate(coreItem(anchored[0]))
-                    if (openBot) openBot()
-                    else onNewSessionSplit?.('center', newSessionSplitTarget(agent))
-                  }}>{railAgents}</RailAgentTab.Provider>
-                  {chats}
+                  <RailButton area="profiles" label={t.simplifiedAgents.agents} collapsed={collapsed} active={menu === 'agents'}
+                    onNavigate={() => setMenu('agents')} panel={null}>
+                    <item.icon />
+                  </RailButton>
+                  <RailButton area="projects" label={t.sidebar.projects.sectionLabel} collapsed={collapsed}
+                    active={menu === 'projects'} onNavigate={() => setMenu('projects')} panel={null}>
+                    <FolderOpen />
+                  </RailButton>
                 </>
               ) : item.area === 'profiles' && onNewSessionSplit ? (
                 <GlobalNavAgents
@@ -1061,11 +1088,28 @@ export function SimplifiedGlobalNav({ onNavigate, onNewSessionSplit, newChatInRa
         </div>
         {pluginItems.length > 0 && (
           <>
-            <div className="portal-rail-divider" data-slot="rail-divider" role="separator" />
+            {!singleSidebar && <div className="portal-rail-divider" data-slot="rail-divider" role="separator" />}
             <div className="portal-rail-group" data-slot="rail-plugins">
               {pluginItems.map(renderRailItem)}
             </div>
           </>
+        )}
+        {singleSidebar && !collapsed && (
+          <div className="smpl-sidebar-context">
+            <div className="smpl-sidebar-divider" role="separator" />
+            {menu === 'routines' && <RailRoutines onOpen={() => {
+              if (view !== 'cron') onNavigate(coreItem(movable[1]))
+              if (compact) closeOpenSheet()
+            }} />}
+            {menu === 'agents' && (
+              <RailAgentTab.Provider value={(agent, openBot) => {
+                if (isOverlayView(routeView)) onNavigate(coreItem(anchored[0]))
+                if (openBot) openBot()
+                else onNewSessionSplit?.('center', newSessionSplitTarget(agent))
+              }}>{railAgents}</RailAgentTab.Provider>
+            )}
+            {menu === 'projects' && chats}
+          </div>
         )}
       </div>
       <div className="portal-rail-group portal-rail-foot">

@@ -3,7 +3,10 @@ import { expect, it } from 'vitest'
 
 import { makeSessionInfo } from '@/test/session-info'
 
-import { $localFolderProjects, forgetLocalFolder, groupFolderChats, readProjects, rememberProjectChat, saveFolderProject } from './local-folder-projects'
+import {
+  $localFolderProjects, fileProjectChat, forgetLocalFolder, groupFolderChats, inheritProjectChat, localChatKey,
+  readProjects, rememberProjectChat, removeProjectSection, saveFolderProject, saveProjectSection
+} from './local-folder-projects'
 
 it('matches nested local folders across profiles without taking remote or sibling chats', () => {
   const projects = readProjects([{ name: 'Work', path: 'C:/Work' }, { name: 'Paper', path: 'C:/Work/Paper' }])
@@ -41,6 +44,37 @@ it('creates named projects without folders and keeps explicit chats when folders
     expect(result.loose).toEqual(rows.slice(2))
     forgetLocalFolder(id)
     expect($localFolderProjects.get()).toEqual([])
+  } finally {
+    $localFolderProjects.set(previous)
+  }
+})
+
+it('moves project chats by owner and keeps them when their section is removed', () => {
+  const previous = $localFolderProjects.get()
+  try {
+    $localFolderProjects.set([])
+    const first = saveFolderProject('Work', ['/work'])!
+    const second = saveFolderProject('Reading', [], undefined, 'Book')!
+    const section = saveProjectSection(second, 'Drafts')!
+    const chat = makeSessionInfo({ id: 'notes', profile: 'writer', connection_id: 'local', cwd: '/work' })
+    const other = { ...chat, profile: 'reader' }
+    const remote = { ...chat, connection_id: 'server' }
+    const key = localChatKey(chat, null)
+    fileProjectChat(first, key)
+    fileProjectChat(second, key, section)
+    const projects = readProjects(JSON.parse(localStorage.getItem('smpl.desktop.localFolderProjects.v1')!))
+    expect(projects[0].chats).toEqual([])
+    expect(projects[1]).toMatchObject({ icon: 'Book', sections: [{ name: 'Drafts', chats: [key] }] })
+    const { grouped, loose } = groupFolderChats(projects, [chat, other, remote], 'local', new Set(['local']), true)
+    expect(grouped.get(first)).toEqual([other])
+    expect(grouped.get(second)).toEqual([chat])
+    expect(loose).toEqual([remote])
+    inheritProjectChat('local', 'writer', 'notes', 'branch')
+    const branch = localChatKey({ ...chat, id: 'branch' }, null)
+    expect($localFolderProjects.get()[1].sections?.[0].chats).toEqual([key, branch])
+    removeProjectSection(second, section)
+    expect($localFolderProjects.get()[1]).toMatchObject({ chats: [key, branch], sections: [] })
+    expect(chat.cwd).toBe('/work')
   } finally {
     $localFolderProjects.set(previous)
   }

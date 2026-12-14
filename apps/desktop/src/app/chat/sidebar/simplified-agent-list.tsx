@@ -270,7 +270,7 @@ export function SimplifiedAgentList(props: SimplifiedAgentListProps) {
   const { openAgent, pending } = useOpenAgent(props.agents.owner)
   const scroll = useAgentScroll(props)
   const navigate = useStableNavigate()
-  const [unfolded, setUnfolded] = useState(false)
+  const [unfolded, setUnfolded] = useState(true)
   const open = !props.inRail || unfolded || Boolean(props.query.trim())
   const hidden = useStore($hiddenSidebarAgents)
   // The New agent dialog's owner: an agent of the machine whose "+" opened it.

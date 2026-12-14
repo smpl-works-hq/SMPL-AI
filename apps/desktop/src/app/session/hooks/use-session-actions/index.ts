@@ -96,6 +96,8 @@ import {
   setWorkspaceCwdOwner,
   setYoloActive
 } from '@/store/session'
+import { ambientOwnerConnectionId } from '@/api/client'
+import { inheritProjectChat } from '@/store/local-folder-projects'
 import { $focusedStoredSessionId } from '@/store/session-focus'
 import { isSessionOwnerResolutionError } from '@/store/session-owner-resolution'
 import {
@@ -2606,6 +2608,12 @@ export function useSessionActions({
         if (ownerRoute) {
           setSessionOwnerHint(routedSessionId, ownerRoute)
           holdSessionOwnerUntilForeground(routedSessionId, ownerRoute)
+        }
+
+        const projectOwner = ownerRoute?.connectionId ?? ambientOwnerConnectionId()
+        if (parentStoredId && projectOwner) {
+          inheritProjectChat(projectOwner, ownerRoute?.targetProfile || ownerRoute?.profile || profile || 'default',
+            parentStoredId, routedSessionId)
         }
 
         // Draft until submit: nest under the parent at the parent's recency so it

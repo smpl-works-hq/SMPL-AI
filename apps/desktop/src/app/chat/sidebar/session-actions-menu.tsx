@@ -34,6 +34,8 @@ import { PROFILE_SWATCHES } from '@/lib/profile-color'
 import { exportSession } from '@/lib/session-export'
 import { useStoreSelector, useStoresSelector } from '@/lib/use-session-slice'
 import { confirm } from '@/store/confirm'
+import { $connectionsRegistry } from '@/store/connection-registry-state'
+import { $localFolderProjects, rememberProjectChat } from '@/store/local-folder-projects'
 import { activeGateway } from '@/store/gateway'
 import { notify, notifyError } from '@/store/notifications'
 import {
@@ -309,6 +311,32 @@ function MoveToProjectItems({ kit, sessionId, profile }: { kit: MenuKit; session
   )
 }
 
+function LocalProjectDestinations({ kit, ownerRoute, profile, sessionId }: {
+  kit: MenuKit
+  ownerRoute?: SessionOwnerRoute
+  profile?: string
+  sessionId: string
+}) {
+  const projects = useStore($localFolderProjects)
+  const connectionId = ownerRoute?.connectionId || ambientOwnerConnectionId()
+  const registry = useStore($connectionsRegistry)
+  const connection = useStore($connection)
+  const local = connectionId
+    ? connectionId === 'local' || registry?.connections.some(item => item.id === connectionId && item.kind === 'local')
+    : connection?.mode === 'local'
+  if (!local || !projects.length) return null
+  return <>
+    <kit.Label>Local projects</kit.Label>
+    {projects.map(project => (
+      <kit.Item key={project.id} onSelect={() => rememberProjectChat(project.id, connectionId || 'local',
+        ownerRoute?.targetProfile || ownerRoute?.profile || profile || 'default', sessionId)}>
+        <Codicon name="folder" size="0.875rem" /><span>{project.name}</span>
+      </kit.Item>
+    ))}
+    <kit.Separator />
+  </>
+}
+
 function PortalMoveToProjectItems({
   kit,
   ownerRoute,
@@ -524,7 +552,7 @@ function openInNewTabMenuItem({
   }
 }
 
-function useSessionActions({
+export function useSessionActions({
   sessionId,
   title,
   pinned = false,
@@ -871,6 +899,7 @@ function useSessionActions({
           <span>{t.sidebar.projects.moveToProject}</span>
         </kit.SubTrigger>
         <kit.SubContent>
+          {portal && <LocalProjectDestinations kit={kit} ownerRoute={ownerRoute} profile={profile} sessionId={sessionId} />}
           {portal ? (
             <PortalMoveToProjectItems
               kit={kit}
@@ -930,7 +959,14 @@ function useSessionActions({
     }
   }
 
-  return { onCloseAutoFocus, renameDialog, renderItems }
+  const [rename, pin, read] = renameable ? identityItems : [undefined, ...identityItems]
+  const [branch] = workItems
+  const [archive, remove] = dangerItems
+  const newWindow = openItems.find(item => item.icon === 'link-external')
+  return {
+    onCloseAutoFocus, renameDialog, renderItems,
+    rowActions: { rename, pin, read, newWindow, branch, archive, remove }
+  }
 }
 
 interface SessionActionsMenuProps

@@ -81,20 +81,23 @@ function NewSessionSplitSource({
   )
 }
 
-export function RailNewSession({ onFallback, onSplit }: {
+export function RailNewSession({ onFallback, onSplit, onStart }: {
+  onStart?: () => void
   onFallback: () => void
   onSplit?: NewSessionSplitHandler
 }) {
   const sessions = useStore($sessions)
-  return <SimplifiedNewSession sessions={sessions} onFallback={onFallback} onSplit={onSplit} />
+  return <SimplifiedNewSession sessions={sessions} onFallback={onFallback} onSplit={onSplit} onStart={onStart} />
 }
 
 export function SimplifiedNewSession({
   hidden = false,
   sessions,
   onFallback,
+  onStart,
   onSplit
 }: {
+  onStart?: () => void
   /** Render nothing while keeping the shortcut claim mounted (e.g. while sidebar search owns the slot). */
   hidden?: boolean
   sessions: SessionInfo[]
@@ -187,6 +190,7 @@ export function SimplifiedNewSession({
     changeOpen(false)
 
     if (selected) {
+      onStart?.()
       recordIaAction('ia.new_session.specific')
       startSimplifiedAgentSession(selected)
 
@@ -197,6 +201,7 @@ export function SimplifiedNewSession({
       return false
     }
 
+    onStart?.()
     onFallback()
 
     return true
@@ -205,6 +210,7 @@ export function SimplifiedNewSession({
   // A pick IS the action: it opens a new chat with that agent (or a blank one) at once, and never
   // re-targets the button behind the user's back.
   function pick(id: string) {
+    onStart?.()
     picked.current = true
     const agent = agents.find(item => item.id === id)
 
