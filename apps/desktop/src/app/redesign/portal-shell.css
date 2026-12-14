@@ -870,23 +870,6 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   }
 }
 
-.smpl-muse-agent {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  gap: .5rem;
-  padding: .375rem .5rem;
-  min-height: 2rem;
-  border-radius: var(--portal-radius-control);
-  color: var(--portal-nav-ink);
-  text-align: start;
-  cursor: pointer;
-}
-.smpl-muse-agent:hover { background: var(--portal-nav-fill-hover); }
-.smpl-muse-agent[aria-pressed='true'] {
-  color: var(--portal-nav-ink-active);
-  background: var(--portal-nav-fill-selected);
-}
 .smpl-agent-choice {
   display: flex;
   align-items: center;
@@ -932,15 +915,18 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   display: none;
 }
 
-/* One inset for the project name and every conversation below it. */
-.smpl-nav-chats {
+/* Project chats and web agents share a text column on either side of the menu switch. */
+.smpl-nav-chats, .smpl-web-agent {
+  --project-margin: .1875rem;
   --project-inset: .5rem;
   --project-glyph: 1rem;
   --project-gap: .55rem;
   --project-text: calc(var(--project-inset) + var(--project-glyph) + var(--project-gap));
+}
+.smpl-nav-chats {
   align-self: stretch;
   min-width: 0;
-  margin: .375rem .1875rem;
+  margin: .375rem var(--project-margin);
   padding-top: .375rem;
   border-top: 1px solid var(--dt-border);
   -webkit-app-region: no-drag;
@@ -994,7 +980,14 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.smpl-project-chats .smpl-nav-chat { padding-inline-start: var(--project-text); }
+.smpl-nav-chat.smpl-web-agent {
+  flex: none;
+  width: auto;
+  align-self: stretch;
+  margin-inline: var(--project-margin);
+  cursor: pointer;
+}
+.smpl-project-chats .smpl-nav-chat, .smpl-nav-chat.smpl-web-agent { padding-inline-start: var(--project-text); }
 .smpl-nav-chat[data-unread] { font-weight: var(--portal-weight-semibold); }
 .smpl-chat-tools { display: flex; padding-inline-end: .15rem; }
 .smpl-chat-tools button { width: 1.55rem; height: 1.55rem; }

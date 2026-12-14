@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { PluginSettingsEntry } from '@/contrib/settings-pages'
 import type { HermesConnection } from '@/global'
 import { I18nProvider } from '@/i18n'
-import { $museAiEnabled, MUSE_AI_PATH } from '@/store/muse-ai'
+import { DOTS, MUSE_AI } from '@/store/web-agents'
 import { $routeTiles, openRouteTile } from '@/store/route-tiles'
 import { en } from '@/i18n/en'
 import { DOCS_URL } from '@/lib/docs'
@@ -159,19 +159,29 @@ describe('the full-page Settings home (HADESK-440)', () => {
     expect(collect()).toEqual(advanced)
   })
 
-  it('toggles Muse AI from Models and closes its tab when turned off', () => {
+  it('toggles Muse AI and Dots independently from Models and closes only the disabled tab', () => {
     renderSettings('/settings')
     const destination = within(home()).getByText(copy.rows.agents)
     fireEvent.click(destination)
     expect(location().params.get('tab')).toBe('agents')
     const toggle = screen.getByRole('switch', { name: 'Muse AI' })
     expect(toggle.getAttribute('aria-checked')).toBe('true')
-    openRouteTile(MUSE_AI_PATH, 'center')
+    const dots = screen.getByRole('switch', { name: 'Dots' })
+    expect(dots.getAttribute('aria-checked')).toBe('true')
+    openRouteTile(MUSE_AI.path, 'center')
+    openRouteTile(DOTS.path, 'center')
+    fireEvent.click(dots)
+    expect(DOTS.enabled.get()).toBe(false)
+    expect($routeTiles.get().some(tile => tile.path === DOTS.path)).toBe(false)
+    expect($routeTiles.get().some(tile => tile.path === MUSE_AI.path)).toBe(true)
+    fireEvent.click(dots)
+    expect(DOTS.enabled.get()).toBe(true)
     fireEvent.click(toggle)
-    expect($museAiEnabled.get()).toBe(false)
-    expect($routeTiles.get().some(tile => tile.path === MUSE_AI_PATH)).toBe(false)
+    expect(MUSE_AI.enabled.get()).toBe(false)
+    expect(DOTS.enabled.get()).toBe(true)
+    expect($routeTiles.get().some(tile => tile.path === MUSE_AI.path)).toBe(false)
     fireEvent.click(toggle)
-    expect($museAiEnabled.get()).toBe(true)
+    expect(MUSE_AI.enabled.get()).toBe(true)
   })
 
   it('opens the full dashboard in an isolated workspace with no external browser or launch URL in the DOM', async () => {

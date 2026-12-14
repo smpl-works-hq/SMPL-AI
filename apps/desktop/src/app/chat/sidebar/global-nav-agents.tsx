@@ -12,7 +12,7 @@ import { clearPendingPortalProjectNewChat } from '@/store/portal-projects'
 import type { NewSessionSplitHandler } from '../new-session-drag'
 
 import { useAgentRosterRow } from './agent-sections'
-import { MuseAiAgent, useMuseAiVisible } from './muse-ai-agent'
+import { useWebAgents, WebAgentRow } from './web-agent-row'
 import { useBotModeLoaded } from './simplified-bot-chat-row'
 import { newSessionSplitTarget } from './simplified-new-session-model'
 import type { SimplifiedAgent } from './use-simplified-agents'
@@ -48,16 +48,18 @@ function AgentChoice({ agent, onPick, onSplit }: {
 function AgentChoices({ onPick, onSplit }: { onPick: () => void; onSplit: NewSessionSplitHandler }) {
   const { t } = useI18n()
   const { agents, failed, retry } = useAgentRoster()
-  const muse = useMuseAiVisible() ? <MuseAiAgent onPick={onPick} /> : null
+  const webAgents = useWebAgents().map(agent => (
+    <WebAgentRow agent={agent} key={agent.path} onPick={onPick} />
+  ))
   if (failed) {
-    return <>{muse}<div role="alert">{t.profiles.failedLoad} <Button onClick={retry} variant="ghost">{t.common.retry}</Button></div></>
+    return <>{webAgents}<div role="alert">{t.profiles.failedLoad} <Button onClick={retry} variant="ghost">{t.common.retry}</Button></div></>
   }
   if (!agents.length) {
-    return <>{muse}<p role="status">{t.common.loading}</p></>
+    return <>{webAgents}<p role="status">{t.common.loading}</p></>
   }
   return (
     <div className="flex max-h-[55vh] flex-col overflow-y-auto">
-      {muse}
+      {webAgents}
       {agents.map(agent => <AgentChoice agent={agent} key={agent.id} onPick={onPick} onSplit={onSplit} />)}
     </div>
   )

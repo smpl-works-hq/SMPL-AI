@@ -5,16 +5,19 @@ import { appViewForPath, isOverlayView, NEW_CHAT_ROUTE, sessionRoute } from '@/a
 import { findGroupOfPane } from '@/components/pane-shell/tree/model'
 import { $layoutTree } from '@/components/pane-shell/tree/store'
 import { hostHas } from '@/lib/host-capabilities'
-import { Globe } from '@/lib/icons'
-import { $museAiEnabled, MUSE_AI_LABEL, MUSE_AI_PATH } from '@/store/muse-ai'
 import { openRouteTile, ROUTE_TILE_PREFIX } from '@/store/route-tiles'
 import { $selectedStoredSessionId } from '@/store/session'
+import { DOTS, MUSE_AI, WEB_AGENTS, type WebAgent } from '@/store/web-agents'
 
-export const useMuseAiVisible = () => useStore($museAiEnabled) && hostHas('webviewPreview')
+export function useWebAgents() {
+  const muse = useStore(MUSE_AI.enabled)
+  const dots = useStore(DOTS.enabled)
+  if (!hostHas('webviewPreview')) return []
+  return WEB_AGENTS.filter(agent => agent === MUSE_AI ? muse : dots)
+}
 
-const paneId = ROUTE_TILE_PREFIX + ':' + MUSE_AI_PATH
-
-export function MuseAiAgent({ onPick }: { onPick?: () => void }) {
+export function WebAgentRow({ agent, onPick }: { agent: WebAgent; onPick?: () => void }) {
+  const paneId = ROUTE_TILE_PREFIX + ':' + agent.path
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const tree = useStore($layoutTree)
@@ -26,13 +29,12 @@ export function MuseAiAgent({ onPick }: { onPick?: () => void }) {
       const id = $selectedStoredSessionId.get()
       void navigate(id ? sessionRoute(id) : NEW_CHAT_ROUTE)
     }
-    openRouteTile(MUSE_AI_PATH, 'center')
+    openRouteTile(agent.path, 'center')
   }
 
   return (
-    <button aria-pressed={Boolean(active)} className="smpl-muse-agent" onClick={open} type="button">
-      <Globe aria-hidden size={16} />
-      <span>{MUSE_AI_LABEL}</span>
+    <button aria-current={active ? 'page' : undefined} className="smpl-nav-chat smpl-web-agent" onClick={open} type="button">
+      <span>{agent.label}</span>
     </button>
   )
 }

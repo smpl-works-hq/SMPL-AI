@@ -13,7 +13,7 @@ import {
   revealTreePane
 } from '@/components/pane-shell/tree/store'
 import { registry } from '@/contrib/registry'
-import { MUSE_AI_PATH } from '@/store/muse-ai'
+import { WEB_AGENTS } from '@/store/web-agents'
 import { $routeTiles, closeRouteTile, openRouteTile } from '@/store/route-tiles'
 
 import { CONNECTIONS_ROUTE } from '../routes'
@@ -42,14 +42,14 @@ afterEach(() => {
 
 const order = () => allPaneIds($layoutTree.get()!)
 
-it('fronts Muse AI in the workspace on first click and reuses its tab on return', () => {
-  const pane = 'route-tile:' + MUSE_AI_PATH
+it.each(WEB_AGENTS)('fronts $label in the workspace on first click and reuses its tab on return', ({ path }) => {
+  const pane = 'route-tile:' + path
   const workspace = () => findGroupOfPane($layoutTree.get()!, 'workspace')
-  openRouteTile(MUSE_AI_PATH, 'center')
+  openRouteTile(path, 'center')
   expect(workspace()?.active).toBe(pane)
   revealTreePane('workspace')
   expect(workspace()?.active).toBe('workspace')
-  openRouteTile(MUSE_AI_PATH, 'center')
+  openRouteTile(path, 'center')
   expect(workspace()?.active).toBe(pane)
   expect(order().filter(id => id === pane)).toHaveLength(1)
 })

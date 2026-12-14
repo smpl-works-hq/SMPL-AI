@@ -1,20 +1,28 @@
 import { useStore } from '@nanostores/react'
 
-import { $museAiEnabled, MUSE_AI_LABEL, setMuseAiEnabled } from '@/store/muse-ai'
+import { setWebAgentEnabled, WEB_AGENTS, type WebAgent } from '@/store/web-agents'
 
 import { SettingsContent, ToggleRow } from './primitives'
 import { SettingsCard, SettingsOverview } from './settings-card'
-import { useSettingsHomeCopy } from './settings-home-copy'
+
+function AgentToggle({ agent }: { agent: WebAgent }) {
+  const enabled = useStore(agent.enabled)
+  return (
+    <ToggleRow
+      checked={enabled}
+      description={new URL(agent.url).hostname}
+      label={agent.label}
+      onChange={value => setWebAgentEnabled(agent, value)}
+    />
+  )
+}
 
 export function WebAgentsSettings() {
-  const copy = useSettingsHomeCopy()
-  const enabled = useStore($museAiEnabled)
-
   return (
     <SettingsContent>
       <SettingsOverview>
         <SettingsCard>
-          <ToggleRow checked={enabled} description={copy.rows.agents} label={MUSE_AI_LABEL} onChange={setMuseAiEnabled} />
+          {WEB_AGENTS.map(agent => <AgentToggle agent={agent} key={agent.path} />)}
         </SettingsCard>
       </SettingsOverview>
     </SettingsContent>

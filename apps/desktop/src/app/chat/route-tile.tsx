@@ -14,7 +14,6 @@ import { useContributions } from '@/contrib/react/use-contributions'
 import { runtimeTranslations, type Translations, useI18n } from '@/i18n'
 import { getRuntimeI18nLocale } from '@/i18n/runtime'
 import { LinkPaneContext } from '@/lib/external-link'
-import { MUSE_AI_LABEL, MUSE_AI_PATH } from '@/store/muse-ai'
 import {
   $routeTiles,
   closeRouteTile,
@@ -23,6 +22,7 @@ import {
   watchOnePagePerSide
 } from '@/store/route-tiles'
 import { $portalShell, usePortalShell } from '@/store/shell-variant'
+import { WEB_AGENTS } from '@/store/web-agents'
 
 import { connectionsCopy } from '../capabilities/connectors/redesign/connections-copy'
 import { RouteTileContext } from '../overlays/overlay-view'
@@ -50,7 +50,7 @@ import {
   SETTINGS_ROUTE
 } from '../routes'
 
-import { MuseAiPage } from './muse-ai'
+import { WebAgentPage } from './web-agent-page'
 import { paneMirror } from './pane-mirror'
 
 interface BuiltinPage {
@@ -63,7 +63,10 @@ interface BuiltinPage {
 
 // Built-in page views + their pane titles, keyed by route.
 const BUILTIN_PAGES: Record<string, BuiltinPage> = {
-  [MUSE_AI_PATH]: { render: () => <MuseAiPage />, title: MUSE_AI_LABEL, label: () => MUSE_AI_LABEL },
+  ...Object.fromEntries(WEB_AGENTS.map(agent => [
+    agent.path,
+    { render: () => <WebAgentPage agent={agent} />, title: agent.label, label: () => agent.label }
+  ])),
   [ARTIFACTS_ROUTE]: { render: () => <ArtifactsView />, title: 'Artifacts', label: t => t.sidebar.nav.artifacts },
   [MESSAGING_ROUTE]: { render: () => <MessagingView />, title: 'Messaging', label: t => t.sidebar.nav.messaging },
   [CONNECTIONS_ROUTE]: {
@@ -193,7 +196,7 @@ const mirrorRouteTiles = paneMirror<RouteTile>({
   tabTitleText: path =>
     BUILTIN_PAGES[path] && $portalShell.get() ? BUILTIN_PAGES[path].label(runtimeTranslations()) : routeTitle(path),
   render: path => <RouteTilePane path={path} />,
-  lifecycleKeepAlive: path => path === MUSE_AI_PATH,
+  lifecycleKeepAlive: path => WEB_AGENTS.some(agent => agent.path === path),
   close: closeRouteTile
 })
 

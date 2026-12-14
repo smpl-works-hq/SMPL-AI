@@ -11475,9 +11475,10 @@ function installPreviewGuestPreload() {
     }
 
     contents.on('will-attach-webview', (_attachEvent, webPreferences, params) => {
-      if (params.partition === 'persist:smpl-muse-ai') {
+      if (params.partition === 'persist:smpl-muse-ai' || params.partition === 'persist:smpl-dots') {
         // Keep this site out of chat previews and the desktop's privileged session.
-        if (params.src !== 'https://muse.ai/') {
+        const entry = params.partition === 'persist:smpl-dots' ? 'https://chatgpt.com/dots' : 'https://muse.ai/'
+        if (params.src !== entry) {
           _attachEvent.preventDefault()
           return
         }
@@ -11486,9 +11487,9 @@ function installPreviewGuestPreload() {
         webPreferences.contextIsolation = true
         webPreferences.sandbox = true
         webPreferences.webSecurity = true
-        const muse = session.fromPartition(params.partition)
-        muse.setPermissionRequestHandler((_contents, _permission, respond) => respond(false))
-        muse.setPermissionCheckHandler(() => false)
+        const guest = session.fromPartition(params.partition)
+        guest.setPermissionRequestHandler((_contents, _permission, respond) => respond(false))
+        guest.setPermissionCheckHandler(() => false)
         return
       }
       if (params.partition === DASHBOARD_PARTITION) {

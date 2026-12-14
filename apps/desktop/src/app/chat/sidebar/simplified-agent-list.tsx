@@ -25,7 +25,7 @@ import { setSettingsScope } from '@/store/settings-scope'
 import type { NewSessionSplitHandler } from '../new-session-drag'
 
 import { type NewAgentOffer, useNewAgentOffers } from './portal/new-agent-offers'
-import { MuseAiAgent, useMuseAiVisible } from './muse-ai-agent'
+import { useWebAgents, WebAgentRow } from './web-agent-row'
 import { agentMatches, PortalAgentGroups } from './portal/portal-agent-groups'
 import { PortalSectionHeader } from './portal/portal-section-header'
 import { useFleetRoster } from './use-fleet-roster'
@@ -271,7 +271,7 @@ export function SimplifiedAgentList(props: SimplifiedAgentListProps) {
   const { openAgent, pending } = useOpenAgent(props.agents.owner)
   const scroll = useAgentScroll(props)
   const navigate = useStableNavigate()
-  const muse = useMuseAiVisible()
+  const webAgents = useWebAgents()
   const [unfolded, setUnfolded] = useState(true)
   const open = !props.inRail || unfolded || Boolean(props.query.trim())
   const hidden = useStore($hiddenSidebarAgents)
@@ -318,13 +318,15 @@ export function SimplifiedAgentList(props: SimplifiedAgentListProps) {
             {!rowsShown && offers.length > 0 && <NewAgentFallback offers={offers} onPick={setCreating} />}
           </>
         }
-        count={listed + Number(muse)}
+        count={listed + webAgents.length}
         open={props.inRail ? open : undefined}
         onToggle={props.inRail ? () => setUnfolded(!open) : undefined}
         label={t.simplifiedAgents.agents}
       />
       <div className="portal-section-body" hidden={!open}>
-        {muse && 'muse ai'.includes(query.toLowerCase()) && <MuseAiAgent />}
+        {webAgents.filter(agent => agent.label.toLowerCase().includes(query.toLowerCase())).map(agent => (
+          <WebAgentRow agent={agent} key={agent.path} />
+        ))}
         <RevealRowContext.Provider value={props.revealSession ?? null}>
           <PortalAgentGroups
             {...props}
