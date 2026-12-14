@@ -12,6 +12,7 @@ import type * as ExternalLinkModule from '@/lib/external-link'
 import { openExternalLink } from '@/lib/external-link'
 import { $commandPaletteOpen, $commandPalettePage, $commandPaletteSeed } from '@/store/command-palette'
 import { previewInterfaceMode } from '@/store/interface-mode'
+import { $previewTabs, dashboardGuestUrl } from '@/store/preview'
 import { $activeGatewayProfile } from '@/store/profile'
 import { $connection } from '@/store/session'
 import { $shellChoice } from '@/store/shell-variant'
@@ -108,6 +109,32 @@ afterEach(() => {
 })
 
 describe('the full-page Settings home (HADESK-440)', () => {
+  it('opens the local dashboard from Settings once per click in a private in-app tab', async () => {
+    const launch = Promise.withResolvers<string | null>()
+    const openLocalDashboard = vi.fn(() => launch.promise)
+    window.hermesDesktop = { ...window.hermesDesktop, openLocalDashboard } as typeof window.hermesDesktop
+    renderSettings('/settings')
+    const row = within(home()).getByText(copy.dashboardLabel).closest('button')!
+    fireEvent.click(row)
+    fireEvent.click(row)
+    expect(row.disabled).toBe(true)
+    expect(openLocalDashboard.mock.calls).toEqual([[]])
+    const previous = $previewTabs.get()
+    const link = 'http://127.0.0.1:9119/webapp/launch#ticket=' + 'a'.repeat(43)
+    try {
+      launch.resolve(link)
+      await waitFor(() => expect($previewTabs.get().length).toBe(previous.length + 1))
+      const tab = $previewTabs.get().at(-1)!
+      expect(tab.target).toMatchObject({ label: copy.dashboardLabel, transient: true, url: 'http://127.0.0.1:9119/' })
+      expect(JSON.stringify(tab)).not.toContain('ticket=')
+      expect(dashboardGuestUrl(tab.id, tab.target.url)).toBe(link)
+      expect(dashboardGuestUrl('another-tab', tab.target.url)).toBe(tab.target.url)
+      expect(openExternalLink).not.toHaveBeenCalled()
+    } finally {
+      $previewTabs.set(previous)
+    }
+  })
+
   it('renders at /settings with no tab and lists every destination the popover held, in order', () => {
     renderSettings('/settings')
 

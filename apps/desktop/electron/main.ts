@@ -84,6 +84,7 @@ import { recycleOwnedBackend } from './backend-recycle'
 import { isPidAliveWindows, waitForBackendRelease } from './backend-release-gate'
 import { createInstalledRuntimeGate, resolvePublishedLauncherInstall } from './backend-resolution'
 import { desktopBackendSpawnEnv } from './backend-spawn-env'
+import { createLocalDashboardLauncher } from './local-dashboard'
 import {
   isHostKeyChangedBootFailure,
   isRetryableRemoteBootFailure,
@@ -16066,6 +16067,12 @@ registerChallengeWindowIpc({
   resolvePortalBaseUrl,
   createWindow: options => new BrowserWindow(options),
   rememberLog
+})
+
+const openLocalDashboard = createLocalDashboardLauncher(resolveHermesBackend, HERMES_HOME)
+ipcMain.handle('smpl:open-local-dashboard', event => {
+  if (event.senderFrame !== event.sender.mainFrame || !BrowserWindow.fromWebContents(event.sender)) return null
+  return openLocalDashboard()
 })
 
 ipcMain.handle('hermes:openExternal', async (_event, url) => {
