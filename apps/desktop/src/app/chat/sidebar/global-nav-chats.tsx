@@ -12,10 +12,9 @@ import { sessionTitle } from '@/lib/chat-runtime'
 import { normalizeSessionSource } from '@/lib/session-source'
 import { $hiddenSidebarAgents } from '@/store/agent-sidebar-preferences'
 import { $pinnedSessionIds, $sidebarStatusFilter } from '@/store/layout'
-import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $localFolderProjects, groupFolderChats, localChatKey, type LocalFolderProject } from '@/store/local-folder-projects'
 import { $activeGatewayProfile, type AgentProfileRoute } from '@/store/profile'
-import { $connection, $selectedStoredSessionId, $sessionProfilesTruncated, $sessionsLoading, sessionOwnerRouteFromRow } from '@/store/session'
+import { $selectedStoredSessionId, $sessionProfilesTruncated, $sessionsLoading, sessionOwnerRouteFromRow } from '@/store/session'
 import { $unconfirmedPinWrites } from '@/store/session-pin-sync'
 import { $sessionDotStateById, sessionStatusBucket } from '@/store/session-dot-state'
 import { $focusedStoredSessionId } from '@/store/session-focus'
@@ -25,7 +24,7 @@ import { $sidebarEffectiveHideMessaging } from '@/store/sidebar-messaging'
 import {
   FolderProjectRow, ProjectHeading, ProjectSection, ProjectSettings, type ProjectSort, type ProjectFilter
 } from './local-folder-projects'
-import { ProjectChatRow, type ProjectChatActions } from './project-chat-row'
+import { ProjectChatRow, type ProjectChatActions, useLocalChatScope } from './project-chat-row'
 import { filterPortalSessions } from './portal/portal-session-filter'
 import { openProvisionalChat, useProvisionalChats } from './provisional-chats'
 import { simplifiedPins, ambiguousSessionIds } from './simplified-session-model'
@@ -50,14 +49,9 @@ export function GlobalNavChats({ actions, onNewProjectChat, onLoadMore, onResume
   const { pathname } = useLocation()
   const showLooseChats = useStore($sidebarChats) === true
   const projects = useStore($localFolderProjects)
-  const registry = useStore($connectionsRegistry)
-  const connection = useStore($connection)
   const truncated = useStore($sessionProfilesTruncated)
   const owner = useSimplifiedOwner()
-  const localConnections = useMemo(() => new Set([
-    LOCAL_CONNECTION_ID, ...(registry?.connections.filter(item => item.kind === 'local').map(item => item.id) ?? [])
-  ]), [registry])
-  const localServing = owner ? localConnections.has(owner) : connection?.mode !== 'remote'
+  const { localConnections, localServing } = useLocalChatScope(owner)
   const [sort, setSort] = useState<ProjectSort>('updated')
   const [view, setView] = useState<ProjectFilter>('all')
   const [creating, setCreating] = useState(false)

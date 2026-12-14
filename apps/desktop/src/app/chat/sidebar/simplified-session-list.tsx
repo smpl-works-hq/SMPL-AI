@@ -50,6 +50,7 @@ import { $sessionDotStateById, hasLiveTurn, type SessionDotState } from '@/store
 import { $focusedSessionIsTile, $focusedTreePaneId } from '@/store/session-focus'
 import { canOpenSessionOwner } from '@/store/session-owner-open'
 import { sessionOwnerRouteFromRow } from '@/store/session-request-router'
+import type { ProjectChatLookup } from '@/store/local-folder-projects'
 import { $sessionTiles, runtimeSessionOwner } from '@/store/session-states'
 import { $sessionSubagentSummaryById } from '@/store/session-subagent-summary'
 import { recordMessagingSourceTooltipShown } from '@/store/sidebar-messaging'
@@ -84,6 +85,7 @@ import {
   subagentPopoverIdFor
 } from './portal/portal-subagent-popover'
 import { PortalTypeLabel } from './portal/portal-type-label'
+import { ProjectChatMenu } from './project-chat-row'
 import { deleteProvisionalChat, NEW_SESSION_DRAFT_ID } from './provisional-chats'
 import { type OutsideDrop, ReorderableList, shellOwnsPress, useSortableBindings } from './reorderable-list'
 import { SessionActionsMenu, SessionContextMenu } from './session-actions-menu'
@@ -231,6 +233,8 @@ function SessionFoldBar({
 }
 
 interface SimplifiedSessionListProps {
+  /** The shared sidebar renders project-style rows without changing the owner or drag model. */
+  projectChats?: ProjectChatLookup
   /** Per-chat worktree branch tags (HADESK-531); absent unless the project spans 2+ lanes. */
   branchTags?: PortalWorktreeTags
   cap?: SessionListCap
@@ -714,7 +718,8 @@ function StoredSessionRow({
   // focusable button, as in the classic sidebar: plugin decorations (`sessionRow.*`) sit in the row
   // beside that button, never inside it, so an interactive one stays a control of its own.
   // Both wear aria-current: the row for the selection rule, the button so Tab announces the page.
-  const titleSpan = (
+  const compact = Boolean(props.projectChats)
+  const titleSpan = compact ? <span data-slot="session-title">{title}</span> : (
     <span
       className={revealing ? 'portal-session-title portal-title-reveal' : 'portal-session-title'}
       data-slot="session-title"
@@ -728,7 +733,7 @@ function StoredSessionRow({
   const button = (
     <div
       aria-current={selected ? 'page' : undefined}
-      className="portal-session-row"
+      className={compact ? 'smpl-agent-chat-target' : 'portal-session-row'}
       data-working={liveTurn ? 'true' : undefined}
       onClick={event =>
         activateSessionRow({
@@ -797,7 +802,7 @@ function StoredSessionRow({
       }
       ref={attachRow}
     >
-      <SessionRowMark row={row} state={dotState} />
+      {!compact && <SessionRowMark row={row} state={dotState} />}
       {/* Wrappers with no box: a row no plugin decorates (or one it declines) keeps its geometry. */}
       <span className="contents" data-slot="session-row-leading">
         <SessionRowSlot area={SESSION_ROW_AREAS.leading} sessionId={sessionPinId(row)} />
@@ -806,7 +811,9 @@ function StoredSessionRow({
         aria-current={selected ? 'page' : undefined}
         aria-describedby={popoverOpenHere ? popoverId : undefined}
         aria-label={rowAccessibleName}
-        className="portal-session-open"
+        className={compact ? 'smpl-nav-chat' : 'portal-session-open'}
+        data-unread={(compact && (row.unread || dotState === 'unread')) || undefined}
+        title={compact ? title : undefined}
         onBlur={() => {
           setBranchTipOpen(false)
 
@@ -826,10 +833,10 @@ function StoredSessionRow({
           }
         }}
       >
-        <BranchArrow branchParent={branchParent} />
-        {popoverEligible ? titleSpan : <OverflowTip label={title}>{titleSpan}</OverflowTip>}
+        {!compact && <BranchArrow branchParent={branchParent} />}
+        {compact || popoverEligible ? titleSpan : <OverflowTip label={title}>{titleSpan}</OverflowTip>}
       </RowButton>
-      {branchTag && (
+      {!compact && branchTag && (
         <Tip
           hoverable
           label={displayPath(branchTag.worktreePath)}
@@ -845,23 +852,44 @@ function StoredSessionRow({
       <span className="contents" data-slot="session-row-trailing">
         <SessionRowSlot area={SESSION_ROW_AREAS.trailing} sessionId={sessionPinId(row)} />
       </span>
-      <SessionRowTrailingMeta
-        activeSubagents={activeSubagents}
-        agentLabel={props.agentLabel}
-        dotState={dotState}
-        mode={mode}
-        now={now}
-        onTransitionStart={onTransitionStart}
-        pinned={pinned}
-        row={row}
-        showAgent={props.showAgent}
-      />
+      {!compact && (
+        <SessionRowTrailingMeta
+          activeSubagents={activeSubagents}
+          agentLabel={props.agentLabel}
+          dotState={dotState}
+          mode={mode}
+          now={now}
+          onTransitionStart={onTransitionStart}
+          pinned={pinned}
+          row={row}
+          showAgent={props.showAgent}
+        />
+      )}
     </div>
+  )
+
+  const more = !ambiguous && (
+    <Tooltip>
+      <SessionActionsMenu {...actions} {...menu.placement} onOpenChange={menu.onOpenChange}>
+        <TooltipTrigger asChild>
+          <Button
+            aria-label={`${t.sidebar.row.sessionActions}: ${title}`}
+            className={compact ? 'smpl-chat-more' : 'portal-row-action'}
+            ref={menu.triggerRef}
+            size="icon-xs"
+            variant="ghost"
+          >
+            <MoreHorizontal aria-hidden />
+          </Button>
+        </TooltipTrigger>
+      </SessionActionsMenu>
+      <TooltipContent>{t.sidebar.row.sessionActions}</TooltipContent>
+    </Tooltip>
   )
 
   const item = (
     <div
-      className="portal-session-item"
+      className={compact ? 'smpl-agent-chat-item' : 'portal-session-item'}
       data-actions={ambiguous ? undefined : ''}
       data-branch-depth={branchDepthAttr(branchDepth)}
       data-branch-row={branchParent ? 'true' : undefined}
@@ -871,25 +899,11 @@ function StoredSessionRow({
       ref={sortable?.ref}
       style={sortable?.style}
     >
-      {button}
-      {!ambiguous && (
-        <Tooltip>
-          <SessionActionsMenu {...actions} {...menu.placement} onOpenChange={menu.onOpenChange}>
-            <TooltipTrigger asChild>
-              <Button
-                aria-label={`${t.sidebar.row.sessionActions}: ${title}`}
-                className="portal-row-action"
-                ref={menu.triggerRef}
-                size="icon-xs"
-                variant="ghost"
-              >
-                <MoreHorizontal aria-hidden />
-              </Button>
-            </TooltipTrigger>
-          </SessionActionsMenu>
-          <TooltipContent>{t.sidebar.row.sessionActions}</TooltipContent>
-        </Tooltip>
-      )}
+      {props.projectChats && !ambiguous ? (
+        <ProjectChatMenu row={row} {...props.projectChats(row)} sessionActions={actions} extraTools={more}>
+          {button}
+        </ProjectChatMenu>
+      ) : <>{button}{more}</>}
     </div>
   )
 
@@ -897,7 +911,7 @@ function StoredSessionRow({
   // still resolve the id into that owner before mutating, so offering them could delete/rename the
   // wrong machine's twin. `ambiguousSessionIds` normalizes untagged ambient and `local` to one owner,
   // so a search hit for the local row it shadows is never miscast as a twin (HADESK-608).
-  return ambiguous ? item : <SessionContextMenu {...actions}>{item}</SessionContextMenu>
+  return ambiguous || compact ? item : <SessionContextMenu {...actions}>{item}</SessionContextMenu>
 }
 
 /** A new chat that has not been sent yet: a real, selectable row under its agent,
@@ -912,11 +926,13 @@ function StoredSessionRow({
  *  history to lose. A draft tab whose first send has not listed a real row yet
  *  does have history, so `deleteProvisionalChat` asks the usual confirm there. */
 function ProvisionalSessionRow({
+  compact,
   onDeleteSession,
   onResumeSession,
   row,
   selected
 }: {
+  compact: boolean
   onDeleteSession: (id: string, row?: SessionInfo) => void
   onResumeSession: (id: string, row?: SessionInfo) => void
   row: SessionInfo
@@ -937,19 +953,20 @@ function ProvisionalSessionRow({
 
   return (
     <ActionsContextMenu ariaLabel={t.sidebar.row.sessionActions} items={items}>
-      <div className="portal-session-item" data-actions="" data-session-key={sessionRowKey(row)}>
+      <div className={compact ? 'smpl-chat-line' : 'portal-session-item'} data-actions="" data-session-key={sessionRowKey(row)}>
         <div
           aria-current={selected ? 'page' : undefined}
-          className="portal-session-row"
+          className={compact ? 'smpl-agent-chat-target' : 'portal-session-row'}
           data-provisional="true"
           onClick={() => onResumeSession(row.id, row)}
         >
-          <SessionRowMark row={row} state="idle" />
+          {!compact && <SessionRowMark row={row} state="idle" />}
           <span className="contents" data-slot="session-row-leading">
             <SessionRowSlot area={SESSION_ROW_AREAS.leading} sessionId={sessionPinId(row)} />
           </span>
-          <RowButton aria-current={selected ? 'page' : undefined} aria-label={title} className="portal-session-open">
-            <span className="portal-session-title" data-slot="session-title">
+          <RowButton aria-current={selected ? 'page' : undefined} aria-label={title}
+            className={compact ? 'smpl-nav-chat' : 'portal-session-open'}>
+            <span className={compact ? undefined : 'portal-session-title'} data-slot="session-title">
               {title}
             </span>
           </RowButton>
@@ -967,7 +984,7 @@ function ProvisionalSessionRow({
             <TooltipTrigger asChild>
               <Button
                 aria-label={`${t.sidebar.row.sessionActions}: ${title}`}
-                className="portal-row-action"
+                className={compact ? 'smpl-chat-more' : 'portal-row-action'}
                 ref={menu.triggerRef}
                 size="icon-xs"
                 variant="ghost"
@@ -988,6 +1005,7 @@ function ProvisionalSessionRow({
 function SessionRow(props: SessionRowProps) {
   return props.row.provisional ? (
     <ProvisionalSessionRow
+      compact={Boolean(props.projectChats)}
       onDeleteSession={props.onDeleteSession}
       onResumeSession={props.onResumeSession}
       row={props.row}
@@ -1266,7 +1284,7 @@ export function SimplifiedSessionList({
         return parentRow
       }
 
-      const branchesExpanded = Boolean(props.searching || expandedBranchParents[parentKey])
+      const branchesExpanded = Boolean(props.projectChats || props.searching || expandedBranchParents[parentKey])
       const { hiddenCount, visible } = visibleBranchesForCluster(
         cluster.branches,
         branchesExpanded,

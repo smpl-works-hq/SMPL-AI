@@ -141,23 +141,38 @@ export function removeProjectSection(projectId: string, sectionId: string) {
     project.id === projectId ? { ...project, sections: project.sections?.filter(s => s.id !== sectionId) } : project))
 }
 
-/** Explicit membership also works without a folder. Other local chats belong to the closest attached folder. */
+export type ProjectChatLookup = (row: SessionInfo) => { chatKey?: string; project?: LocalFolderProject }
+
+/** Both menus use the same local-only membership. Explicit filing beats the closest folder. */
+export function projectChatLookup(
+  projects: readonly LocalFolderProject[], servingConnection: string | null,
+  localConnections: ReadonlySet<string>, localServing: boolean
+): ProjectChatLookup {
+  const roots = projects.flatMap(project => project.folders.map(folder => ({ project, key: pathKey(folder) })))
+    .sort((a, b) => b.key.length - a.key.length)
+  const members = new Map(projects.flatMap(project => project.chats.map(key => [key, project] as const)))
+  return row => {
+    const source = row.connection_id || servingConnection
+    if (!(source ? localConnections.has(source) : localServing)) return {}
+    const chatKey = localChatKey(row, servingConnection)
+    const cwd = row.cwd ? pathKey(row.cwd) : null
+    const project = members.get(chatKey) ?? (cwd
+      ? roots.find(({ key }) => cwd === key || cwd.startsWith(key === '/' ? '/' : key + '/'))?.project
+      : undefined)
+    return { chatKey, project }
+  }
+}
+
 export function groupFolderChats(
   projects: readonly LocalFolderProject[], rows: readonly SessionInfo[],
   servingConnection: string | null, localConnections: ReadonlySet<string>, localServing: boolean
 ) {
-  const roots = projects.flatMap(project => project.folders.map(folder => ({ id: project.id, key: pathKey(folder) })))
-    .sort((a, b) => b.key.length - a.key.length)
-  const members = new Map(projects.flatMap(project => project.chats.map(key => [key, project.id] as const)))
+  const lookup = projectChatLookup(projects, servingConnection, localConnections, localServing)
   const grouped = new Map(projects.map(project => [project.id, [] as SessionInfo[]]))
   const loose: SessionInfo[] = []
   for (const row of rows) {
-    const source = row.connection_id || servingConnection
-    const local = source ? localConnections.has(source) : localServing
-    const cwd = local && row.cwd ? pathKey(row.cwd) : null
-    const explicit = local && members.get(localChatKey(row, servingConnection))
-    const project = explicit || (cwd && roots.find(({ key }) => cwd === key || cwd.startsWith(key === '/' ? '/' : key + '/'))?.id)
-    if (project) grouped.get(project)!.push(row)
+    const { project } = lookup(row)
+    if (project) grouped.get(project.id)!.push(row)
     else loose.push(row)
   }
   return { grouped, loose }

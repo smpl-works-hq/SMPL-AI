@@ -957,7 +957,7 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 }
 .smpl-nav-chats-heading .smpl-project-toggle { width: auto; margin-inline-end: auto; gap: .25rem; }
 .smpl-nav-chats-heading button[data-filtered] { color: var(--portal-nav-ink-active); }
-.smpl-nav-chats svg, .smpl-agents-heading svg, .smpl-project-dialog svg, .smpl-project-menu svg {
+.smpl-nav-chats svg, .smpl-chat-tools svg, .smpl-agents-heading svg, .smpl-project-dialog svg, .smpl-project-menu svg {
   width: 1em;
   height: 1em;
   stroke-width: 1.65;
@@ -1002,6 +1002,35 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
 .smpl-nav-chats button:focus-visible { outline: 2px solid var(--dt-ring); outline-offset: -2px; }
 .smpl-nav-chats p { margin: .25rem .5rem; color: var(--portal-text-secondary); font-size: var(--portal-type-meta-size); }
 .smpl-project-chats p { margin-inline-start: var(--project-text); }
+
+/* Expanded agent conversations use the project chat buttons and tools. Keep the
+   owner, drag handle and plugin slots on the session's own wrapper. */
+.smpl-rail-agent-list .smpl-agent-history {
+  /* Indent the history once. Branches keep their parent relationship, with the same pitch as Projects. */
+  --portal-sidebar-branch-indent: 0px;
+  --portal-sidebar-branch-gap: 0px;
+  margin-inline: calc(var(--project-margin) + .75rem) var(--project-margin);
+  padding-block: 0;
+}
+.smpl-agent-chat-target {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+.smpl-agent-history .smpl-agent-chat-item { min-width: 0; }
+.smpl-agent-history .smpl-agent-chat-item[data-dragging] { opacity: .6; }
+.smpl-agent-history .smpl-nav-chat:focus-visible { outline: 2px solid var(--dt-ring); outline-offset: -2px; }
+.smpl-agent-history .smpl-chat-more { flex: none; padding: 0; }
+@media (hover: hover) {
+  .smpl-agent-history .smpl-chat-line:not(:hover, :focus-within, :has([data-state='open'])) > .smpl-chat-more {
+    min-width: 0;
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+}
+
 @media (hover: hover) {
   .smpl-folder-row:not(:hover, :focus-within) .smpl-folder-action:not([data-state='open']),
   .smpl-chat-line:not(:hover, :focus-within, [data-state='open']) .smpl-chat-tools {

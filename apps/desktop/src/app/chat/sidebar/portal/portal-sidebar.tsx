@@ -26,6 +26,7 @@ import {
 } from '@/store/agent-sidebar-preferences'
 import { $activeConnectionId } from '@/store/connections'
 import { setPinnedSessionOrder } from '@/store/layout'
+import { $localFolderProjects, projectChatLookup } from '@/store/local-folder-projects'
 import { $portalDensity } from '@/store/portal-density'
 import {
   $pendingPortalProjectForNewChat,
@@ -58,6 +59,7 @@ import { $archivedSessions } from '@/store/sidebar-archive'
 import { $sidebarSnapshotRefreshing } from '@/store/sidebar-snapshot'
 
 import { FocusedSessionList } from '../focused-session-list'
+import { useLocalChatScope } from '../project-chat-row'
 import type { ChatSidebar } from '../index'
 import { ProjectDialog } from '../project-dialog'
 import { WorktreeDialog } from '../projects/worktree-dialog'
@@ -508,6 +510,12 @@ export function PortalSidebar({ inRail = false, ...props }: ComponentProps<typeo
   } = useAgentSidebar(props)
   useSidebarMessagingViewMetric()
 
+  const localProjects = useStore($localFolderProjects)
+  const { localConnections, localServing } = useLocalChatScope(agents.owner)
+  const railProjectLookup = useMemo(
+    () => inRail ? projectChatLookup(localProjects, agents.owner, localConnections, localServing) : undefined,
+    [inRail, localProjects, agents.owner, localConnections, localServing]
+  )
   const searchBox = usePortalSidebarSearch(setQuery)
   const [sectionsEl, setSectionsEl] = useState<HTMLDivElement | null>(null)
   const [layoutMetrics, setLayoutMetrics] = useState({ agentsViewportHeight: 0, screenChromePx: 0, sectionsHeight: 0 })
@@ -855,7 +863,7 @@ export function PortalSidebar({ inRail = false, ...props }: ComponentProps<typeo
               const looseClusterCount = countPortalTopLevelClusters(looseSessions.filter(row => !row.provisional))
 
               return (
-                <div className="portal-agent-sessions">
+                <div className={inRail ? 'portal-agent-sessions smpl-project-chats smpl-agent-history' : 'portal-agent-sessions'}>
                   {!showArchived && (
                     <PortalAgentProjects
                       agent={agent}
@@ -873,6 +881,7 @@ export function PortalSidebar({ inRail = false, ...props }: ComponentProps<typeo
                       renderChats={(projectChats, worktreeTags) => (
                         <FocusedSessionList
                           {...shared}
+                          projectChats={railProjectLookup}
                           branchTags={worktreeTags}
                           searching={searching}
                           sessions={projectChats}
@@ -884,9 +893,12 @@ export function PortalSidebar({ inRail = false, ...props }: ComponentProps<typeo
                   )}
                   <FocusedSessionList
                     {...shared}
+                    projectChats={railProjectLookup}
                     cap={{
-                      extra: extraChats,
-                      limit: baseLimit,
+                      // The single sidebar scrolls as a whole. A per-device viewport estimate used
+                      // to hide saved rows even when the sidebar was almost empty.
+                      extra: inRail ? 0 : extraChats,
+                      limit: inRail ? looseClusterCount : baseLimit,
                       loadMore: agentLoadMore({
                         baseLimit,
                         hasMore: agentHasMore(agent),

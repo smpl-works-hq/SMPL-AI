@@ -1,8 +1,10 @@
+import { LOCAL_CONNECTION_ID } from '@hermes/shared'
+import { useStore } from '@nanostores/react'
 import {
-  AppWindow, Archive, Check, Copy, Download, Eye, Folder, FolderPlus, GitFork, List,
+  AppWindow, Archive, ArchiveRestore, Check, Copy, Download, Eye, Folder, FolderPlus, GitFork, List,
   Pencil, Pin, PinOff, Plus, Share, Trash2, type LucideIcon
 } from 'lucide-react'
-import { useState, type ReactElement } from 'react'
+import { useMemo, useState, type ReactElement, type ReactNode } from 'react'
 
 import { mutateSessionHttp } from '@/api/sessions'
 import type { SidebarActions } from '@/app/contrib/types'
@@ -14,9 +16,10 @@ import { useI18n } from '@/i18n'
 import { toChatMessages } from '@/lib/chat-messages/hydration'
 import { chatMessageText } from '@/lib/chat-messages/parts'
 import { writeClipboardText } from '@/lib/clipboard'
+import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $localFolderProjects, fileProjectChat, type LocalFolderProject } from '@/store/local-folder-projects'
 import { notify, notifyError } from '@/store/notifications'
-import { sessionOwnerRouteFromRow } from '@/store/session'
+import { $connection, sessionOwnerRouteFromRow } from '@/store/session'
 
 import { ProjectSettings, SectionDialog } from './local-folder-projects'
 import { useSessionActions } from './session-actions-menu'
@@ -36,18 +39,23 @@ interface Props {
   pinWrites: ReturnType<typeof useSimplifiedPinWrites>
 }
 
+export function useLocalChatScope(owner: string | null) {
+  const registry = useStore($connectionsRegistry)
+  const connection = useStore($connection)
+  const localConnections = useMemo(() => new Set([
+    LOCAL_CONNECTION_ID, ...(registry?.connections.filter(item => item.kind === 'local').map(item => item.id) ?? [])
+  ]), [registry])
+  const localServing = owner ? localConnections.has(owner) : connection?.mode !== 'remote'
+  return { localConnections, localServing }
+}
+
 export function ProjectChatRow({ actions, row, chatKey, title, project, children, pinned, pinWrites }: Props) {
   const { t } = useI18n()
-  const [dialog, setDialog] = useState<'project' | 'section' | 'share'>()
-  const [transcript, setTranscript] = useState('')
   const ownerRoute = sessionOwnerRouteFromRow(row)
-  const PinIcon = pinned ? PinOff : Pin
-  const sectionId = project?.sections?.find(section => chatKey && section.chats.includes(chatKey))?.id
-
   const fail = (error: unknown) => notifyError(error, t.errors.genericFailure)
   const togglePin = () => { void pinWrites.setPinned(row, !pinned).catch(fail) }
   const archive = () => actions.onArchiveSession(row.id, row)
-  const { rowActions: cmds, onCloseAutoFocus, renameDialog } = useSessionActions({
+  const sessionActions = {
     sessionId: row.id, profile: row.profile, title, ownerRoute, pinned, unread: row.unread === true,
     onPin: pinWrites.pending(row) ? undefined : togglePin,
     onToggleUnread: () => {
@@ -58,8 +66,33 @@ export function ProjectChatRow({ actions, row, chatKey, title, project, children
     onArchive: archive,
     onBranch: () => actions.onBranchSession(row.id, row.profile, row),
     onDelete: () => actions.onDeleteSession(row.id, row)
-  })
+  }
+  return (
+    <ProjectChatMenu row={row} chatKey={chatKey} project={project} sessionActions={sessionActions}>
+      {children}
+    </ProjectChatMenu>
+  )
+}
 
+// The agent list supplies its own owner-aware mutations and keeps its additional actions available.
+export function ProjectChatMenu({ row, chatKey, project, children, sessionActions, extraTools }: {
+  row: SessionInfo
+  chatKey?: string
+  project?: LocalFolderProject
+  children: ReactElement
+  sessionActions: Parameters<typeof useSessionActions>[0]
+  extraTools?: ReactNode
+}) {
+  const { pinned, title, ownerRoute, onPin, onArchive, archived } = sessionActions
+  const { rowActions: cmds, onCloseAutoFocus, renameDialog } = useSessionActions(sessionActions)
+  const ArchiveIcon = archived ? ArchiveRestore : Archive
+  const { t } = useI18n()
+  const [dialog, setDialog] = useState<'project' | 'section' | 'share'>()
+  const [transcript, setTranscript] = useState('')
+  const PinIcon = pinned ? PinOff : Pin
+  const sectionId = project?.sections?.find(section => chatKey && section.chats.includes(chatKey))?.id
+
+  const fail = (error: unknown) => notifyError(error, t.errors.genericFailure)
   async function copy(value: string) {
     await writeClipboardText(value)
     notify({ durationMs: 2000, kind: 'success', message: 'Copied' })
@@ -149,7 +182,7 @@ export function ProjectChatRow({ actions, row, chatKey, title, project, children
             </kit.SubContent>
           </kit.Sub>
           <kit.Separator />
-          {action(cmds.archive, Archive, 'A')}
+          {action(cmds.archive, ArchiveIcon, 'A')}
           {action(cmds.remove, Trash2, undefined, 'Permanently delete')}
         </div>
       }}>
@@ -164,8 +197,10 @@ export function ProjectChatRow({ actions, row, chatKey, title, project, children
         {children}
         <div className="smpl-chat-tools">
           <button type="button" aria-label={pinned ? t.sidebar.row.unpin : t.sidebar.row.pin}
-            disabled={pinWrites.pending(row)} onClick={togglePin}><PinIcon /></button>
-          <button type="button" aria-label={t.sidebar.row.archive} onClick={archive}><Archive /></button>
+            disabled={!onPin} onClick={onPin}><PinIcon /></button>
+          <button type="button" aria-label={archived ? t.sidebar.row.unarchive : t.sidebar.row.archive}
+            onClick={onArchive}><ArchiveIcon /></button>
+          {extraTools}
         </div>
       </div>
     </ActionsContextMenu>

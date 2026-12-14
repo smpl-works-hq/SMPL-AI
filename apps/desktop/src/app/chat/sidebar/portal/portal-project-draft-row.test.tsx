@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { act, cleanup, render, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useEffect } from 'react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -12,6 +12,7 @@ import { SidebarProvider } from '@/components/ui/sidebar'
 import { RootTooltipProvider } from '@/components/ui/tooltip'
 import { agentSidebarKey } from '@/store/agent-sidebar-preferences'
 import { noteDraftTabFolder } from '@/store/fresh-draft-cwd'
+import { $localFolderProjects } from '@/store/local-folder-projects'
 import {
   $portalAgentProjects,
   $portalProjectExpanded,
@@ -31,6 +32,7 @@ import {
 import { $sessionTiles } from '@/store/session-states'
 import { setPortalPreferred } from '@/store/shell-variant'
 import { deferred } from '@/test/deferred'
+import { stubMenuDomApis } from '@/test/jsdom'
 import { makeSessionInfo } from '@/test/session-info'
 
 import { PortalSidebar } from './portal-sidebar'
@@ -49,7 +51,7 @@ vi.mock('@/store/profile', async importOriginal => ({
 const noop = () => {}
 const OWNER = { connectionId: null, profile: 'default' }
 
-function mount() {
+function mount(inRail = false, onBranchSession = noop) {
   return render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
       <MemoryRouter>
@@ -58,8 +60,9 @@ function mount() {
             <SidebarProvider>
               <PortalSidebar
                 currentView="chat"
+                inRail={inRail}
                 onArchiveSession={noop}
-                onBranchSession={noop}
+                onBranchSession={onBranchSession}
                 onDeleteSession={noop}
                 onLoadMoreSessions={noop}
                 onManageCronJob={noop}
@@ -137,6 +140,40 @@ describe('an unsent project draft in the Portal sidebar (HADESK-705)', () => {
     $portalAgentProjects.set({})
     $portalProjectExpanded.set({})
     setPortalPreferred(false)
+  })
+
+  it('shows all loaded agent chats, keeps drafts separate and uses the project context menu after remount', async () => {
+    stubMenuDomApis()
+    const previous = $localFolderProjects.get()
+    const onBranch = vi.fn()
+    const saved = Array.from({ length: 10 }, (_, index) => makeSessionInfo({
+      id: 'stored-' + index, title: 'Saved chat ' + index, cwd: '/papers', profile: 'default',
+      message_count: 2, started_at: 100 + index, last_active: 100 + index
+    }))
+    try {
+      $localFolderProjects.set([{ id: 'papers', name: 'Papers', folders: ['/papers'], chats: [] }])
+      const branches = Array.from({ length: 6 }, (_, index) => makeSessionInfo({
+        id: 'branch-' + index, title: 'Branch ' + index, cwd: '/papers', profile: 'default',
+        _branched_from: saved[1].id, parent_session_id: saved[1].id, message_count: 2
+      }))
+      $sessions.set([...saved, ...branches])
+      const first = mount(true, onBranch)
+      expect(first.container.querySelectorAll('.smpl-agent-history [data-provisional]')).toHaveLength(1)
+      expect(first.container.querySelectorAll('.smpl-agent-history [data-session-key]')).toHaveLength(17)
+      expect(first.container.querySelectorAll('.smpl-agent-history [data-branch-row]')).toHaveLength(6)
+      first.unmount()
+      mount(true, onBranch)
+      const oldest = screen.getByText('Saved chat 0')
+      fireEvent.contextMenu(oldest)
+      expect(await screen.findByText('Move to section')).toBeTruthy()
+      expect(screen.getByText('Share')).toBeTruthy()
+      fireEvent.click(screen.getByText('Branch chat'))
+      expect(onBranch).toHaveBeenCalledWith(saved[0].id, 'default', saved[0])
+    } finally {
+      cleanup()
+      $localFolderProjects.set(previous)
+      $sessions.set([])
+    }
   })
 
   it('renders inside the project it will be filed into, once, so the row never changes parent on the first send', () => {
