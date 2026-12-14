@@ -4,14 +4,16 @@
  */
 import { afterEach, beforeAll, expect, it } from 'vitest'
 
-import { allPaneIds, group } from '@/components/pane-shell/tree/model'
+import { allPaneIds, findGroupOfPane, group } from '@/components/pane-shell/tree/model'
 import {
   $layoutTree,
   adoptContributedPanes,
   declareDefaultTree,
-  resetLayoutTree
+  resetLayoutTree,
+  revealTreePane
 } from '@/components/pane-shell/tree/store'
 import { registry } from '@/contrib/registry'
+import { MUSE_AI_PATH } from '@/store/muse-ai'
 import { $routeTiles, closeRouteTile, openRouteTile } from '@/store/route-tiles'
 
 import { CONNECTIONS_ROUTE } from '../routes'
@@ -39,6 +41,18 @@ afterEach(() => {
 })
 
 const order = () => allPaneIds($layoutTree.get()!)
+
+it('fronts Muse AI in the workspace on first click and reuses its tab on return', () => {
+  const pane = 'route-tile:' + MUSE_AI_PATH
+  const workspace = () => findGroupOfPane($layoutTree.get()!, 'workspace')
+  openRouteTile(MUSE_AI_PATH, 'center')
+  expect(workspace()?.active).toBe(pane)
+  revealTreePane('workspace')
+  expect(workspace()?.active).toBe('workspace')
+  openRouteTile(MUSE_AI_PATH, 'center')
+  expect(workspace()?.active).toBe(pane)
+  expect(order().filter(id => id === pane)).toHaveLength(1)
+})
 
 it('re-docks a page on the edge it was moved to when the layout resets', () => {
   openRouteTile(CONNECTIONS_ROUTE, 'left')

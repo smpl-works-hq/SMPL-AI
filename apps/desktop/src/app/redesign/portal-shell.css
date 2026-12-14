@@ -870,6 +870,23 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   }
 }
 
+.smpl-muse-agent {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: .5rem;
+  padding: .375rem .5rem;
+  min-height: 2rem;
+  border-radius: var(--portal-radius-control);
+  color: var(--portal-nav-ink);
+  text-align: start;
+  cursor: pointer;
+}
+.smpl-muse-agent:hover { background: var(--portal-nav-fill-hover); }
+.smpl-muse-agent[aria-pressed='true'] {
+  color: var(--portal-nav-ink-active);
+  background: var(--portal-nav-fill-selected);
+}
 .smpl-agent-choice {
   display: flex;
   align-items: center;

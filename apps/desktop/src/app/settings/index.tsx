@@ -84,6 +84,7 @@ import { redesignSettingsLabels, settingsNavigationPresentation } from './redesi
 import { redesignNavigationCopy } from './redesign-navigation-copy'
 import { SessionsSettings } from './sessions-settings'
 import { Dashboard } from './dashboard'
+import { WebAgentsSettings } from './web-agents'
 import { SettingsHome } from './settings-home'
 import { settingsHomeCopy } from './settings-home-copy'
 import { SettingsSubpageHeader } from './subpage-navigation'
@@ -106,6 +107,7 @@ const SETTINGS_VIEWS: readonly SettingsViewId[] = [
   'app-connections',
   'market',
   'dashboard',
+  'agents',
   'keybinds',
   'keys',
   'vault',
@@ -133,6 +135,7 @@ const SUBPAGE_VIEWS: Partial<Record<SettingsViewId, ComponentType<{ subpage?: st
 
 // Redesign-only Settings pages whose content the Command Center used to own.
 const REDESIGN_SETTINGS_PAGES: Partial<Record<SettingsViewId, ComponentType>> = {
+  agents: WebAgentsSettings,
   system: SystemSettings,
   usage: UsageSettings
 }
@@ -571,6 +574,12 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
           // Redesign-only destinations: the Command Center's Usage and System pages, folded into
           // Settings. Classic keeps them where they are.
           ...(simplified ? [{
+            id: 'agents',
+            active: activeView === 'agents',
+            icon: Globe,
+            label: t.simplifiedAgents.agents,
+            onSelect: () => setActiveView('agents')
+          }, {
             id: 'dashboard',
             active: activeView === 'dashboard',
             icon: LayoutDashboard,

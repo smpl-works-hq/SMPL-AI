@@ -1,10 +1,10 @@
 import { atom } from 'nanostores'
 
 import { allPaneIds, findGroupOfPane, type LayoutNode } from '@/components/pane-shell/tree/model'
-import { $layoutTree, moveTreePane } from '@/components/pane-shell/tree/store'
+import { $layoutTree, moveTreePane, revealTreePane } from '@/components/pane-shell/tree/store'
 import { readJson, writeJson } from '@/lib/storage'
 
-import type { SplitDir } from './session-states'
+import type { SplitDir, TileDock } from './session-states'
 
 /**
  * Route (page) tiles — a full-page view (Capabilities / Messaging / Artifacts,
@@ -14,8 +14,8 @@ import type { SplitDir } from './session-states'
 export interface RouteTile {
   /** The route path this tile renders, e.g. `/capabilities`. */
   path: string
-  /** Edge to dock against main on adoption (default right). */
-  dir?: SplitDir
+  /** Dock beside the main pane (default right) or stack in its tab strip (center). */
+  dir?: TileDock
 }
 
 const TILES_KEY = 'hermes.desktop.routeTiles.v1'
@@ -120,11 +120,18 @@ function onePagePerSide(
  *  place. An already-open tile asked for ANOTHER edge moves there, as an open session
  *  tile does: the rail's "Open in split → Right" on a page docked left used to do
  *  nothing. The chosen edge is saved as the dock hint a layout reset re-docks by. */
-export function openRouteTile(path: string, dir: SplitDir = 'right') {
+export function openRouteTile(path: string, dir: TileDock = 'right') {
   const tiles = $routeTiles.get()
   const open = tiles.find(t => t.path === path)
   const tree = $layoutTree.get()
   const opened = (p: string) => p === path
+
+  if (dir === 'center') {
+    // Reveal adopts a just-registered page and fronts an existing tab in its current zone.
+    if (!open) saveTiles([...tiles, { dir, path }])
+    revealTreePane(paneOf(path))
+    return
+  }
 
   if (!open) {
     saveTiles(onePagePerSide([...tiles, { dir, path }], tree, opened, 'hint'))

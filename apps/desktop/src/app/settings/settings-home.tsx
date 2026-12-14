@@ -18,6 +18,7 @@ import {
   Cpu,
   ExternalLink,
   Gateway,
+  Globe,
   Info,
   Keyboard,
   LayoutDashboard,
@@ -29,6 +30,7 @@ import {
   Zap
 } from '@/lib/icons'
 import type { IconComponent } from '@/lib/icons'
+import { hostHas } from '@/lib/host-capabilities'
 import { IS_MAC } from '@/lib/keybinds/combo'
 import { Codecs, persistentAtom } from '@/lib/persisted'
 import { openCommandPalettePage } from '@/store/command-palette'
@@ -213,7 +215,14 @@ export function SettingsHome() {
           description: copy.rows.providers,
           icon: Zap,
           onSelect: openProviders
-        }
+        },
+        ...(hostHas('webviewPreview') ? [{
+          id: 'agents' as const,
+          label: t.simplifiedAgents.agents,
+          description: copy.rows.agents,
+          icon: Globe,
+          onSelect: () => openTab('agents')
+        }] : [])
       ]
     },
     {

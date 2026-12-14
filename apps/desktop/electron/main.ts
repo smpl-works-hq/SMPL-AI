@@ -11475,6 +11475,22 @@ function installPreviewGuestPreload() {
     }
 
     contents.on('will-attach-webview', (_attachEvent, webPreferences, params) => {
+      if (params.partition === 'persist:smpl-muse-ai') {
+        // Keep this site out of chat previews and the desktop's privileged session.
+        if (params.src !== 'https://muse.ai/') {
+          _attachEvent.preventDefault()
+          return
+        }
+        delete webPreferences.preload
+        webPreferences.nodeIntegration = false
+        webPreferences.contextIsolation = true
+        webPreferences.sandbox = true
+        webPreferences.webSecurity = true
+        const muse = session.fromPartition(params.partition)
+        muse.setPermissionRequestHandler((_contents, _permission, respond) => respond(false))
+        muse.setPermissionCheckHandler(() => false)
+        return
+      }
       if (params.partition === DASHBOARD_PARTITION) {
         // Only attach a blank, sandboxed surface. The main process supplies the authenticated
         // destination after checking the guest's owner. Only trusted link clicks are forwarded.

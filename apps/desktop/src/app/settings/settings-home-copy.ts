@@ -7,6 +7,7 @@ export type SettingsHomeRowId =
   | 'usage'
   | 'sessions'
   | 'models'
+  | 'agents'
   | 'backup'
   | 'providers'
   | 'app-connections'
@@ -99,6 +100,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       sessions: 'Archiving old chats, and where new chats start',
       models: 'Main model, fallback chain, subagent delegation, and auxiliary models',
       backup: 'Back up your settings, or move them to another computer',
+      agents: 'Show Muse AI in the Agents list',
       providers: 'Manage the accounts and API keys the active agent uses to access AI models.',
       'app-connections': 'Connect apps and messaging services',
       market: 'Browse skills, tools, and plugins',
@@ -161,6 +163,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       sessions: 'L’archivage des anciennes conversations et le point de départ des nouvelles',
       models: 'Modèle principal, chaîne de secours, délégation et modèles auxiliaires',
       backup: 'Sauvegardez vos réglages ou transférez-les vers un autre ordinateur',
+      agents: 'Afficher Muse AI dans la liste des agents',
       providers: 'Gérez les comptes et les clés API que l’agent actif utilise pour accéder aux modèles d’IA.',
       'app-connections': 'Connecter des applications et des services de messagerie',
       market: 'Parcourir les compétences, outils et extensions',
@@ -222,6 +225,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       sessions: 'Alte Chats archivieren und wo neue Chats beginnen',
       models: 'Hauptmodell, Fallback-Kette, Subagenten-Delegation und Hilfsmodelle',
       backup: 'Sichere deine Einstellungen oder übertrage sie auf einen anderen Computer',
+      agents: 'Muse AI in der Agentenliste anzeigen',
       providers:
         'Verwalte die Konten und API-Schlüssel, die der aktive Agent für den Zugriff auf KI-Modelle verwendet.',
       'app-connections': 'Apps und Nachrichtendienste verbinden',
@@ -285,6 +289,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       sessions: 'Archivar chats antiguos y dónde empiezan los nuevos',
       models: 'Modelo principal, cadena de respaldo, delegación y modelos auxiliares',
       backup: 'Haz copia de seguridad de tus ajustes o muévelos a otro ordenador',
+      agents: 'Mostrar Muse AI en la lista de agentes',
       providers: 'Gestiona las cuentas y claves API que el agente activo usa para acceder a los modelos de IA.',
       'app-connections': 'Conecta aplicaciones y servicios de mensajería',
       market: 'Explora habilidades, herramientas y complementos',
@@ -346,6 +351,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       sessions: '古いチャットのアーカイブと、新しいチャットの開始場所',
       models: 'メインモデル、フォールバック順序、サブエージェント、補助モデル',
       backup: '設定をバックアップしたり、別のコンピューターに移行できます',
+      agents: 'エージェント一覧に Muse AI を表示',
       providers: 'アクティブなエージェントが AI モデルへのアクセスに使うアカウントと API キーを管理します。',
       'app-connections': 'アプリやメッセージサービスを接続',
       market: 'スキル、ツール、プラグインを探す',
@@ -405,6 +411,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       sessions: '归档旧对话，以及新对话的起始位置',
       models: '主模型、回退链、子智能体委派与辅助模型',
       backup: '备份你的设置，或将其迁移到另一台计算机',
+      agents: '在智能体列表中显示 Muse AI',
       providers: '管理当前智能体用于访问 AI 模型的账户和 API 密钥。',
       'app-connections': '连接应用和消息服务',
       market: '浏览技能、工具和插件',
@@ -464,6 +471,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       sessions: '封存舊對話，以及新對話的起始位置',
       models: '主模型、回退鏈、子智慧體委派與輔助模型',
       backup: '備份你的設定，或將其移轉到另一台電腦',
+      agents: '在代理程式清單中顯示 Muse AI',
       providers: '管理目前智慧體用於存取 AI 模型的帳戶和 API 金鑰。',
       'app-connections': '連接應用程式與訊息服務',
       market: '瀏覽技能、工具與外掛程式',
@@ -526,6 +534,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       sessions: 'Архивирование старых чатов и место начала новых',
       models: 'Основная модель, цепочка резервов, делегирование и вспомогательные модели',
       backup: 'Создайте резервную копию настроек или перенесите их на другой компьютер',
+      agents: 'Показывать Muse AI в списке агентов',
       providers: 'Управляйте аккаунтами и ключами API, которые активный агент использует для доступа к моделям ИИ.',
       'app-connections': 'Подключите приложения и мессенджеры',
       market: 'Просмотрите навыки, инструменты и плагины',
@@ -587,6 +596,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       sessions: 'أرشفة المحادثات القديمة وأين تبدأ المحادثات الجديدة',
       models: 'النموذج الرئيسي وسلسلة البدائل وتفويض الوكلاء الفرعيين والنماذج المساعدة',
       backup: 'احتفظ بنسخة احتياطية من إعداداتك أو انقلها إلى حاسوب آخر',
+      agents: 'إظهار Muse AI في قائمة الوكلاء',
       providers: 'إدارة الحسابات ومفاتيح API التي يستخدمها الوكيل النشط للوصول إلى نماذج الذكاء الاصطناعي.',
       'app-connections': 'ربط التطبيقات وخدمات المراسلة',
       market: 'تصفّح المهارات والأدوات والإضافات',

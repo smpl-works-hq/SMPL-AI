@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { PluginSettingsEntry } from '@/contrib/settings-pages'
 import type { HermesConnection } from '@/global'
 import { I18nProvider } from '@/i18n'
+import { $museAiEnabled, MUSE_AI_PATH } from '@/store/muse-ai'
+import { $routeTiles, openRouteTile } from '@/store/route-tiles'
 import { en } from '@/i18n/en'
 import { DOCS_URL } from '@/lib/docs'
 import type * as ExternalLinkModule from '@/lib/external-link'
@@ -122,6 +124,7 @@ describe('the full-page Settings home (HADESK-440)', () => {
       `${en.settings.nav.backup}${copy.rows.backup}`,
       `${copy.modelsRowLabel}${copy.rows.models}`,
       `Providers & Keys${copy.rows.providers}`,
+      en.simplifiedAgents.agents + copy.rows.agents,
       'Connections' + copy.rows['app-connections'],
       'SMPL AI Market' + copy.rows.market,
       `${labels['config:appearance']}${copy.rows.appearance}`,
@@ -154,6 +157,21 @@ describe('the full-page Settings home (HADESK-440)', () => {
     } as typeof window.hermesDesktop
     renderSettings('/settings')
     expect(collect()).toEqual(advanced)
+  })
+
+  it('toggles Muse AI from Models and closes its tab when turned off', () => {
+    renderSettings('/settings')
+    const destination = within(home()).getByText(copy.rows.agents)
+    fireEvent.click(destination)
+    expect(location().params.get('tab')).toBe('agents')
+    const toggle = screen.getByRole('switch', { name: 'Muse AI' })
+    expect(toggle.getAttribute('aria-checked')).toBe('true')
+    openRouteTile(MUSE_AI_PATH, 'center')
+    fireEvent.click(toggle)
+    expect($museAiEnabled.get()).toBe(false)
+    expect($routeTiles.get().some(tile => tile.path === MUSE_AI_PATH)).toBe(false)
+    fireEvent.click(toggle)
+    expect($museAiEnabled.get()).toBe(true)
   })
 
   it('opens the full dashboard in an isolated workspace with no external browser or launch URL in the DOM', async () => {
