@@ -97,33 +97,6 @@ def _control(home, verb: str, params: dict | None = None) -> dict:
         raise GatewayUnreachable(str(exc)) from exc
 
 
-def deliver_dashboard_link(url: str) -> bool:
-    """Return one launch to the requesting Desktop over its private local IPC channel."""
-    endpoint = os.environ.pop("SMPL_DASHBOARD_PIPE", "")
-    if not endpoint:
-        return False
-
-    import socket
-    import uuid
-
-    # Only the ephemeral pipe created by the Desktop launcher. No regular files,
-    # TCP destinations, command lines or logs ever receive the link.
-    name = endpoint.rsplit("\\" if os.name == "nt" else "/", 1)[-1]
-    if name != "smpl-dashboard-" + str(uuid.UUID(name.removeprefix("smpl-dashboard-"))):
-        raise ValueError("Invalid dashboard handoff")
-    if os.name == "nt":
-        if endpoint != "\\\\.\\pipe\\" + name:
-            raise ValueError("Invalid dashboard pipe")
-        with open(endpoint, "r+b", buffering=0) as pipe:
-            pipe.write(url.encode("utf-8"))
-    else:
-        with socket.socket(socket.AF_UNIX) as pipe:
-            pipe.settimeout(5)
-            pipe.connect(endpoint)
-            pipe.sendall(url.encode("utf-8"))
-    return True
-
-
 def _open(url: str) -> bool:
     import webbrowser
     from hermes_cli.auth_device_flow import _can_open_graphical_browser

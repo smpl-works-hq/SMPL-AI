@@ -245,7 +245,7 @@ function SystemStatusSection() {
   )
 }
 
-function SystemLogs({ open }: { open: boolean }) {
+export function SystemLogs({ open, revision = 0 }: { open: boolean; revision?: number }) {
   const { t } = useI18n()
   const cc = t.commandCenter
   const connectionId = useStore($activeConnectionId)
@@ -289,7 +289,7 @@ function SystemLogs({ open }: { open: boolean }) {
     void load()
 
     return () => void (cancelled = true)
-  }, [connectionId, logFile, logLevel, open, profile])
+  }, [connectionId, logFile, logLevel, open, profile, revision])
 
   const logSearch = useLogSearch(logs, logQuery)
 

@@ -12,7 +12,6 @@ import type * as ExternalLinkModule from '@/lib/external-link'
 import { openExternalLink } from '@/lib/external-link'
 import { $commandPaletteOpen, $commandPalettePage, $commandPaletteSeed } from '@/store/command-palette'
 import { previewInterfaceMode } from '@/store/interface-mode'
-import { $previewTabs, dashboardGuestUrl } from '@/store/preview'
 import { $activeGatewayProfile } from '@/store/profile'
 import { $connection } from '@/store/session'
 import { $shellChoice } from '@/store/shell-variant'
@@ -109,32 +108,6 @@ afterEach(() => {
 })
 
 describe('the full-page Settings home (HADESK-440)', () => {
-  it('opens the local dashboard from Settings once per click in a private in-app tab', async () => {
-    const launch = Promise.withResolvers<string | null>()
-    const openLocalDashboard = vi.fn(() => launch.promise)
-    window.hermesDesktop = { ...window.hermesDesktop, openLocalDashboard } as typeof window.hermesDesktop
-    renderSettings('/settings')
-    const row = within(home()).getByText(copy.dashboardLabel).closest('button')!
-    fireEvent.click(row)
-    fireEvent.click(row)
-    expect(row.disabled).toBe(true)
-    expect(openLocalDashboard.mock.calls).toEqual([[]])
-    const previous = $previewTabs.get()
-    const link = 'http://127.0.0.1:9119/webapp/launch#ticket=' + 'a'.repeat(43)
-    try {
-      launch.resolve(link)
-      await waitFor(() => expect($previewTabs.get().length).toBe(previous.length + 1))
-      const tab = $previewTabs.get().at(-1)!
-      expect(tab.target).toMatchObject({ label: copy.dashboardLabel, transient: true, url: 'http://127.0.0.1:9119/' })
-      expect(JSON.stringify(tab)).not.toContain('ticket=')
-      expect(dashboardGuestUrl(tab.id, tab.target.url)).toBe(link)
-      expect(dashboardGuestUrl('another-tab', tab.target.url)).toBe(tab.target.url)
-      expect(openExternalLink).not.toHaveBeenCalled()
-    } finally {
-      $previewTabs.set(previous)
-    }
-  })
-
   it('renders at /settings with no tab and lists every destination the popover held, in order', () => {
     renderSettings('/settings')
 
@@ -154,6 +127,7 @@ describe('the full-page Settings home (HADESK-440)', () => {
       `${labels['config:appearance']}${copy.rows.appearance}`,
       `${labels.notifications}${copy.rows.notifications}`,
       `${labels.keybinds}${copy.rows.keybinds}`,
+      copy.dashboardLabel + copy.rows.dashboard,
       `${labels.gateway}${copy.rows.gateway}`,
       `${labels.system}${copy.rows.system}`,
       `${labels.about}${copy.rows.about}`,
@@ -180,6 +154,60 @@ describe('the full-page Settings home (HADESK-440)', () => {
     } as typeof window.hermesDesktop
     renderSettings('/settings')
     expect(collect()).toEqual(advanced)
+  })
+
+  it('opens the native dashboard, reads agent data and switches sections without launching a browser', async () => {
+    const api = vi.fn(async ({ path }: { path: string }) => {
+      if (path === '/api/status') return { version: '0.0.0', gateway_running: true, active_sessions: 2 }
+      if (path === '/api/model/info') return { model: 'local-example', provider: 'local' }
+      if (path.startsWith('/api/analytics/usage')) {
+        return {
+          by_model: [{ model: 'example-model', input_tokens: 32, output_tokens: 7, api_calls: 2, sessions: 1 }],
+          daily: [],
+          period_days: 30,
+          skills: { summary: {}, top_skills: [] },
+          totals: { total_sessions: 1, total_input: 32, total_output: 7, total_api_calls: 2, total_estimated_cost: 0 }
+        }
+      }
+      if (path.startsWith('/api/profiles/sessions?')) {
+        return { total: 1, sessions: [{ id: 's1', profile: 'default', title: 'Recent work', last_active: 100000 }] }
+      }
+      if (path === '/api/skills')
+        return [{ name: 'Example skill', description: 'A searchable description', enabled: true }]
+      if (path.startsWith('/api/logs?')) return { lines: ['test log line'] }
+      if (path.startsWith('/api/cron/jobs')) return []
+      throw new Error('offline')
+    })
+    window.hermesDesktop = { ...window.hermesDesktop, api } as unknown as typeof window.hermesDesktop
+    renderSettings('/settings')
+    fireEvent.click(within(home()).getByText(copy.dashboardLabel))
+    await waitFor(() => expect(location().params.get('tab')).toBe('dashboard'))
+    expect(await screen.findByText(en.commandCenter.gatewayRunning)).toBeTruthy()
+    expect(screen.getByText(en.commandCenter.activeChats + ' 2')).toBeTruthy()
+    expect(screen.queryByText(/0\.0\.0/)).toBeNull()
+    expect(await screen.findByText('local-example')).toBeTruthy()
+    expect(api).toHaveBeenCalledWith(
+      expect.objectContaining({ path: '/api/analytics/usage?days=30', profile: 'default' })
+    )
+    fireEvent.click(screen.getByRole('button', { name: copy.sections.models.title, pressed: false }))
+    expect(await screen.findByText('example-model')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: en.commandCenter.sections.sessions, pressed: false }))
+    expect(await screen.findByText('Recent work')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: en.skills.tabSkills, pressed: false }))
+    expect(await screen.findByText('Example skill')).toBeTruthy()
+    fireEvent.change(screen.getByRole('searchbox', { name: en.skills.searchSkills }), { target: { value: 'absent' } })
+    expect(screen.getByText(en.commandCenter.noResults)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Routines', pressed: false }))
+    expect(await screen.findByText(en.cron.emptyTitleNew)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: en.commandCenter.logs, pressed: false }))
+    await waitFor(() =>
+      expect(api).toHaveBeenCalledWith(
+        expect.objectContaining({ path: expect.stringMatching(/^\/api\/logs\?file=agent/) })
+      )
+    )
+    expect(openExternalLink).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    expect(home()).toBeTruthy()
   })
 
   it('groups rows under the contextual, non-navigable headings', () => {

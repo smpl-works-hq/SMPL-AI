@@ -27,6 +27,7 @@ import {
   Info,
   Keyboard,
   KeyRound,
+  LayoutDashboard,
   Network,
   RefreshCw,
   Search,
@@ -82,7 +83,9 @@ import { PROVIDER_VIEWS, ProvidersSettings, type ProviderView } from './provider
 import { redesignSettingsLabels, settingsNavigationPresentation } from './redesign-navigation'
 import { redesignNavigationCopy } from './redesign-navigation-copy'
 import { SessionsSettings } from './sessions-settings'
+import { Dashboard } from './dashboard'
 import { SettingsHome } from './settings-home'
+import { settingsHomeCopy } from './settings-home-copy'
 import { SettingsSubpageHeader } from './subpage-navigation'
 import { resolveSettingsSubpage, settingsSubpageIcon, settingsSubpages } from './subpages'
 import { SystemSettings } from './system'
@@ -102,6 +105,7 @@ const SETTINGS_VIEWS: readonly SettingsViewId[] = [
   'connections',
   'app-connections',
   'market',
+  'dashboard',
   'keybinds',
   'keys',
   'vault',
@@ -129,6 +133,7 @@ const SUBPAGE_VIEWS: Partial<Record<SettingsViewId, ComponentType<{ subpage?: st
 
 // Redesign-only Settings pages whose content the Command Center used to own.
 const REDESIGN_SETTINGS_PAGES: Partial<Record<SettingsViewId, ComponentType>> = {
+  dashboard: Dashboard,
   system: SystemSettings,
   usage: UsageSettings
 }
@@ -566,6 +571,13 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
           },
           // Redesign-only destinations: the Command Center's Usage and System pages, folded into
           // Settings. Classic keeps them where they are.
+          ...(simplified ? [{
+            id: 'dashboard',
+            active: activeView === 'dashboard',
+            icon: LayoutDashboard,
+            label: settingsHomeCopy(locale).dashboardLabel,
+            onSelect: () => setActiveView('dashboard')
+          }] : []),
           ...redesignDestinationGroups(simplified, t, activeView, setActiveView),
           {
             active: activeView === 'providers',
@@ -725,6 +737,7 @@ export function SettingsView({ onClose, onConfigSaved, onMainModelChanged, statu
       billingView,
       canViewPlans,
       keysView,
+      locale,
       plugins,
       providerView,
       simplified,

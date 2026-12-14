@@ -41,7 +41,6 @@ import {
   $browserPages,
   $previewServerRestart,
   commitBrowserTabLocation,
-  dashboardGuestUrl,
   failPreviewServerRestart,
   noteBrowserPage,
   popOutBrowserTab,
@@ -117,15 +116,11 @@ type PreviewWebview = HTMLElement &
 /** Electron throws if getURL/getTitle run before attach + dom-ready, or after
  *  the guest has been removed. Optional chaining does not help — the method
  *  exists, it just refuses. */
-function visibleGuestUrl(url: string) {
-  return url.replace(/^(http:\/\/127\.0\.0\.1:\d+)\/webapp\/launch#.*$/, '$1/')
-}
-
 function guestPage(webview: PreviewWebview | null | undefined, fallbackUrl = ''): { title: string; url: string } {
   try {
     return {
       title: webview?.getTitle?.() ?? '',
-      url: visibleGuestUrl(webview?.getURL?.() || fallbackUrl)
+      url: webview?.getURL?.() || fallbackUrl
     }
   } catch {
     return { title: '', url: fallbackUrl }
@@ -1085,7 +1080,7 @@ export function PreviewPane({
     webview.className = 'flex h-full w-full flex-1 bg-white'
     // Per-profile cookie jar so one profile's in-app sign-ins never land in another's jar (#150283 P1-3).
     webview.setAttribute('partition', previewPartitionForTab(ownerSessionIdRef.current, tabId))
-    webview.setAttribute('src', dashboardGuestUrl(tabId, initialUrl))
+    webview.setAttribute('src', initialUrl)
     webview.setAttribute('webpreferences', 'contextIsolation=yes,nodeIntegration=no,sandbox=yes')
 
     // The guest preload (main.ts installs it on this partition) forwards a
@@ -1166,7 +1161,7 @@ export function PreviewPane({
 
       if (detail.url) {
         setLoadError(null)
-        setCurrentUrl(visibleGuestUrl(detail.url))
+        setCurrentUrl(detail.url)
       }
 
       notePage()
@@ -1201,7 +1196,7 @@ export function PreviewPane({
       setLoadError({
         code: errorCode,
         description: detail.errorDescription || copy.unreachableDescription,
-        url: visibleGuestUrl(detail.validatedURL || guestPage(webview, liveUrlRef.current).url)
+        url: detail.validatedURL || guestPage(webview, liveUrlRef.current).url
       })
       setLoading(false)
     }

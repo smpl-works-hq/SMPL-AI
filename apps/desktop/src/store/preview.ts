@@ -1596,27 +1596,6 @@ export function newBrowserTab() {
   ])
   noteExplicitPreviewOpen(id)
   selectRightRailTab(id)
-  return id
-}
-
-// The one-use URL belongs only to the initial webview navigation, never the
-// saved tab, its address field, or the agent's list of preview targets.
-const dashboardHandoffs = new Map<string, string>()
-
-export function dashboardGuestUrl(tabId: string | undefined, url: string) {
-  const handoff = tabId && dashboardHandoffs.get(tabId)
-  return handoff && new URL(handoff).origin + '/' === url ? handoff : url
-}
-
-export function openDashboardTab(link: string, label: string) {
-  const url = new URL(link)
-  const id = newBrowserTab()
-  if (url.hash) {
-    dashboardHandoffs.set(id, link)
-    window.setTimeout(() => dashboardHandoffs.delete(id), 30_000)
-  }
-  const address = url.hash ? url.origin + '/' : url.href
-  openPreview({ kind: 'url', label, source: address, url: address, transient: true })
 }
 
 /** A link's "Open in in-app browser": a NEW Browser tab, like a browser's

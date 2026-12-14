@@ -29,7 +29,6 @@ export type SettingsHomeRowId =
  */
 export interface SettingsHomeCopy {
   dashboardLabel: string
-  dashboardError: string
   /** The description under the H1, before and after the first-visit banner is dismissed. */
   description: { firstVisit: string; dismissed: string }
   /** The quiet header link that replaced the sidebar menu's Agent settings row. */
@@ -55,7 +54,6 @@ export interface SettingsHomeCopy {
 const COPY: Record<BundledLocale, SettingsHomeCopy> = {
   en: {
     dashboardLabel: 'Dashboard',
-    dashboardError: 'Could not open the local dashboard. Check System and try again.',
     description: {
       firstVisit:
         'How SMPL AI works for you, across every agent. Settings for a single agent live on that agent’s page.',
@@ -105,7 +103,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       appearance: 'Light or dark, text size, language and background',
       notifications: 'Alerts when SMPL AI needs you, and its sounds',
       keybinds: 'Keys for common actions, and how to change them',
-      dashboard: 'Open this computer’s dashboard in the SMPL AI browser',
+      dashboard: 'View usage, sessions, models, skills, routines and logs',
       gateway: 'Computers your agents run on, and connecting more of them',
       system: 'Check that SMPL AI is running well on this computer, and fix problems',
       about: 'Your version, and getting the latest one',
@@ -116,7 +114,6 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
   },
   fr: {
     dashboardLabel: 'Tableau de bord',
-    dashboardError: 'Impossible d’ouvrir le tableau de bord local. Vérifiez le système et réessayez.',
     description: {
       firstVisit:
         'Comment SMPL AI fonctionne pour vous, pour tous vos agents. Les réglages d’un seul agent se trouvent sur sa page.',
@@ -167,7 +164,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       appearance: 'Clair ou sombre, taille du texte, langue et arrière-plan',
       notifications: 'Les alertes quand SMPL AI a besoin de vous, et ses sons',
       keybinds: 'Les raccourcis des actions courantes et comment les modifier',
-      dashboard: 'Ouvrir le tableau de bord local dans le navigateur SMPL AI',
+      dashboard: 'Consulter l’utilisation, les sessions, les modèles, les compétences, les routines et les journaux',
       gateway: 'Les ordinateurs sur lesquels vos agents s’exécutent, et comment en connecter d’autres',
       system: 'Vérifiez que SMPL AI fonctionne bien sur cet ordinateur et corrigez les problèmes',
       about: 'Votre version et comment obtenir la dernière',
@@ -178,7 +175,6 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
   },
   de: {
     dashboardLabel: 'Dashboard',
-    dashboardError: 'Das lokale Dashboard konnte nicht geöffnet werden. Prüfe das System und versuche es erneut.',
     description: {
       firstVisit:
         'Wie SMPL AI für dich arbeitet – über alle Agenten hinweg. Einstellungen für einen einzelnen Agenten findest du auf dessen Seite.',
@@ -229,7 +225,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       appearance: 'Hell oder dunkel, Textgröße, Sprache und Hintergrund',
       notifications: 'Hinweise, wenn SMPL AI dich braucht, und ihre Töne',
       keybinds: 'Tasten für häufige Aktionen und wie du sie änderst',
-      dashboard: 'Lokales Dashboard im SMPL AI-Browser öffnen',
+      dashboard: 'Nutzung, Sitzungen, Modelle, Skills, Routinen und Protokolle anzeigen',
       gateway: 'Computer, auf denen deine Agenten laufen, und wie du weitere verbindest',
       system: 'Prüfe, ob SMPL AI auf diesem Computer gut läuft, und behebe Probleme',
       about: 'Deine Version und wie du die neueste bekommst',
@@ -240,7 +236,6 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
   },
   es: {
     dashboardLabel: 'Panel de control',
-    dashboardError: 'No se pudo abrir el panel local. Revisa el sistema e inténtalo de nuevo.',
     description: {
       firstVisit:
         'Cómo funciona SMPL AI para ti, con todos tus agentes. Los ajustes de un agente individual están en su página.',
@@ -291,7 +286,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       appearance: 'Claro u oscuro, tamaño del texto, idioma y fondo',
       notifications: 'Avisos cuando SMPL AI te necesita, y sus sonidos',
       keybinds: 'Teclas para acciones comunes y cómo cambiarlas',
-      dashboard: 'Abrir el panel local en el navegador de SMPL AI',
+      dashboard: 'Ver el uso, las sesiones, los modelos, las habilidades, las rutinas y los registros',
       gateway: 'Ordenadores donde se ejecutan tus agentes y cómo conectar más',
       system: 'Comprueba que SMPL AI funciona bien en este ordenador y corrige problemas',
       about: 'Tu versión y cómo obtener la última',
@@ -302,7 +297,6 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
   },
   ja: {
     dashboardLabel: 'ダッシュボード',
-    dashboardError: 'ローカルのダッシュボードを開けませんでした。システムを確認して再試行してください。',
     description: {
       firstVisit:
         'すべてのエージェントに共通する SMPL AI の動作です。個々のエージェントの設定は、そのエージェントのページにあります。',
@@ -352,7 +346,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       appearance: 'ライトまたはダーク、文字サイズ、言語、背景',
       notifications: 'SMPL AI があなたを必要とするときの通知とサウンド',
       keybinds: 'よく使う操作のキーと、その変更方法',
-      dashboard: 'SMPL AI のブラウザーでローカルのダッシュボードを開く',
+      dashboard: '使用状況、セッション、モデル、スキル、ルーチン、ログを表示',
       gateway: 'エージェントが動作するコンピューターと、さらに接続する方法',
       system: 'このコンピューターで SMPL AI が正常に動いているか確認し、問題を修正',
       about: 'バージョンと最新版の入手方法',
@@ -363,7 +357,6 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
   },
   zh: {
     dashboardLabel: '仪表盘',
-    dashboardError: '无法打开本地仪表盘。请检查系统后重试。',
     description: {
       firstVisit: 'SMPL AI 如何为你服务，适用于所有智能体。单个智能体的设置位于该智能体页面。',
       dismissed: '这些设置适用于你的所有智能体。每个智能体都有自己的设置，用于其使用的模型和连接的提供商。'
@@ -411,7 +404,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       appearance: '浅色或深色、文字大小、语言和背景',
       notifications: 'SMPL AI 需要你时的提醒，以及提示音',
       keybinds: '常用操作的按键，以及如何更改它们',
-      dashboard: '在 SMPL AI 浏览器中打开本地仪表盘',
+      dashboard: '查看用量、会话、模型、技能、例程和日志',
       gateway: '智能体运行的计算机，以及如何连接更多',
       system: '检查 SMPL AI 在此计算机上是否运行良好，并修复问题',
       about: '你的版本，以及如何获取最新版本',
@@ -422,7 +415,6 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
   },
   'zh-hant': {
     dashboardLabel: '儀表板',
-    dashboardError: '無法開啟本機儀表板。請檢查系統後重試。',
     description: {
       firstVisit: 'SMPL AI 如何為你服務，適用於所有智慧體。單一智慧體的設定位於該智慧體頁面。',
       dismissed: '這些設定適用於你的所有智慧體。每個智慧體都有自己的設定，用於其使用的模型和連線的供應商。'
@@ -470,7 +462,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       appearance: '淺色或深色、文字大小、語言和背景',
       notifications: 'SMPL AI 需要你時的提醒，以及提示音',
       keybinds: '常用操作的按鍵，以及如何變更它們',
-      dashboard: '在 SMPL AI 瀏覽器中開啟本機儀表板',
+      dashboard: '查看用量、工作階段、模型、技能、例行工作及記錄',
       gateway: '智慧體執行的電腦，以及如何連線更多',
       system: '檢查 SMPL AI 在這台電腦上是否運作良好，並修正問題',
       about: '你的版本，以及如何取得最新版本',
@@ -481,7 +473,6 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
   },
   ru: {
     dashboardLabel: 'Панель управления',
-    dashboardError: 'Не удалось открыть локальную панель. Проверьте систему и повторите попытку.',
     description: {
       firstVisit:
         'Как SMPL AI работает для вас — со всеми агентами. Настройки отдельного агента находятся на его странице.',
@@ -532,7 +523,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       appearance: 'Светлая или тёмная тема, размер текста, язык и фон',
       notifications: 'Уведомления, когда SMPL AI нужен вам, и их звуки',
       keybinds: 'Клавиши для частых действий и способы их изменения',
-      dashboard: 'Открыть локальную панель управления в браузере SMPL AI',
+      dashboard: 'Расходы, сеансы, модели, навыки, процедуры и журналы',
       gateway: 'Компьютеры, на которых работают ваши агенты, и подключение новых',
       system: 'Проверьте, что SMPL AI хорошо работает на этом компьютере, и устраните проблемы',
       about: 'Ваша версия и способ получить последнюю',
@@ -543,7 +534,6 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
   },
   ar: {
     dashboardLabel: 'لوحة التحكم',
-    dashboardError: 'تعذّر فتح لوحة التحكم المحلية. تحقّق من النظام وحاول مجددًا.',
     description: {
       firstVisit: 'كيف يعمل SMPL AI من أجلك، عبر كل الوكلاء. توجد إعدادات الوكيل الواحد في صفحة ذلك الوكيل.',
       dismissed:
@@ -593,7 +583,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       appearance: 'فاتح أو داكن، وحجم النص، واللغة، والخلفية',
       notifications: 'التنبيهات عندما يحتاجك SMPL AI، وأصواتها',
       keybinds: 'مفاتيح الإجراءات الشائعة وكيفية تغييرها',
-      dashboard: 'فتح لوحة التحكم المحلية في متصفح SMPL AI',
+      dashboard: 'عرض الاستخدام والجلسات والنماذج والمهارات والروتينات والسجلات',
       gateway: 'أجهزة الكمبيوتر التي يعمل عليها وكلاؤك، وكيفية توصيل المزيد منها',
       system: 'تحقق من أن SMPL AI يعمل جيدًا على هذا الكمبيوتر، وأصلح المشكلات',
       about: 'إصدارك وكيفية الحصول على أحدث إصدار',

@@ -11,6 +11,7 @@ export type SettingsView =
   | 'connections'
   | 'app-connections'
   | 'market'
+  | 'dashboard'
   | 'gateway'
   | 'keybinds'
   | 'keys'

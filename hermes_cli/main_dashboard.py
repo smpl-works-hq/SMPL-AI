@@ -1146,7 +1146,7 @@ def _open_attached_dashboard(record, origin: str, url: str, profile: str, *, no_
     from gateway import host_rendezvous as hr
     from hermes_cli.web_routers.webapp import WINDOW_TICKET_TTL_SECONDS, launch_link
     from hermes_cli.web_server_lifecycle import _terminal_stdout
-    from hermes_cli.webapp_launcher import _open, _open_privately, deliver_dashboard_link
+    from hermes_cli.webapp_launcher import _open, _open_privately
     from hermes_constants import get_hermes_home
 
     link = None
@@ -1157,8 +1157,6 @@ def _open_attached_dashboard(record, origin: str, url: str, profile: str, *, no_
                             timeout=5.0, trust_env=False) if token else None
         if answer is not None and answer.status_code == 200:
             link = launch_link(origin, answer.json()["ticket"], f"?profile={profile}")
-    if no_open and deliver_dashboard_link(link or url):
-        return
     if link is None:
         if not no_open:
             _open(url)

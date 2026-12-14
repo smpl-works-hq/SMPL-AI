@@ -1,5 +1,5 @@
 import { useStore } from '@nanostores/react'
-import { useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 
 import { Button } from '@/components/ui/button'
@@ -32,9 +32,6 @@ import type { IconComponent } from '@/lib/icons'
 import { IS_MAC } from '@/lib/keybinds/combo'
 import { Codecs, persistentAtom } from '@/lib/persisted'
 import { openCommandPalettePage } from '@/store/command-palette'
-import { notify } from '@/store/notifications'
-import { openDashboardTab } from '@/store/preview'
-import { $selectedStoredSessionId } from '@/store/session'
 import { $activeConnectionId } from '@/store/connections'
 import { $activeGatewayProfile } from '@/store/profile'
 
@@ -43,7 +40,7 @@ import { agentSettingsHref } from '../agent-settings/settings-routes'
 import { useConnectionsCopy } from '../capabilities/connectors/redesign/connections-copy'
 import { PageHeader } from '../redesign/page-header'
 import { PageCard } from '../redesign/page-section'
-import { NEW_CHAT_ROUTE, PROFILES_ROUTE, sessionRoute, SETTINGS_ROUTE } from '../routes'
+import { PROFILES_ROUTE, SETTINGS_ROUTE } from '../routes'
 
 import { PLUGINS_NAV_ICON, usePluginSettingsEntries } from './plugin-settings'
 import { SettingsContent } from './primitives'
@@ -67,7 +64,6 @@ interface HomeRow {
   description: string
   icon: IconComponent
   onSelect: () => void
-  busy?: boolean
   external?: boolean
 }
 
@@ -90,12 +86,10 @@ function edgeFor(index: number, count: number): Edge | undefined {
   return index === count - 1 ? 'last' : undefined
 }
 
-function SettingsHomeRow({ busy, description, edge, external, icon: Icon, label, onSelect }: HomeRow & { edge?: Edge }) {
+function SettingsHomeRow({ description, edge, external, icon: Icon, label, onSelect }: HomeRow & { edge?: Edge }) {
   return (
     <button
       className="global-settings-link-row portal-row-bleed-hover settings-home-row"
-      aria-busy={busy || undefined}
-      disabled={busy}
       data-edge={edge}
       onClick={onSelect}
       type="button"
@@ -164,33 +158,6 @@ export function SettingsHome() {
         'providers'
       )
     )
-
-  const [openingDashboard, setOpeningDashboard] = useState(false)
-  const openLocalDashboard = window.hermesDesktop?.openLocalDashboard
-  const dashboardRows: HomeRow[] = openLocalDashboard && !cloudServed ? [{
-    id: 'dashboard',
-    label: copy.dashboardLabel,
-    description: openingDashboard ? t.common.loading : copy.rows.dashboard,
-    icon: LayoutDashboard,
-    busy: openingDashboard,
-    onSelect: async () => {
-      setOpeningDashboard(true)
-      try {
-        const link = await openLocalDashboard()
-        if (!link) {
-          notify({ kind: 'error', message: copy.dashboardError })
-          return
-        }
-        const session = $selectedStoredSessionId.get()
-        void navigate(session ? sessionRoute(session) : NEW_CHAT_ROUTE)
-        openDashboardTab(link, copy.dashboardLabel)
-      } catch {
-        notify({ kind: 'error', message: copy.dashboardError })
-      } finally {
-        setOpeningDashboard(false)
-      }
-    }
-  }] : []
 
   const sections: HomeSection[] = [
     {
@@ -303,7 +270,13 @@ export function SettingsHome() {
       title: copy.sections.computers.title,
       description: copy.sections.computers.description,
       rows: [
-        ...dashboardRows,
+        {
+          id: 'dashboard',
+          label: copy.dashboardLabel,
+          description: copy.rows.dashboard,
+          icon: LayoutDashboard,
+          onSelect: () => openTab('dashboard')
+        },
         {
           id: 'gateway',
           label: labels.gateway,

@@ -342,39 +342,3 @@ def test_the_reattach_names_the_link_fallback_after_opening_a_browser(dashboard,
     assert "Opened it in your browser." in out
     assert "hermes dashboard --no-open" in out
     assert "/webapp/launch#" not in out
-
-
-def test_desktop_reopens_running_dashboard_with_a_new_link_each_time(dashboard, monkeypatch, capsys):
-    import httpx
-    from types import SimpleNamespace
-
-    from gateway import host_rendezvous as hr
-    from hermes_cli.main_dashboard import _open_attached_dashboard
-
-    client = TestClient(web_server.app, base_url=ORIGIN)
-    monkeypatch.setattr(hr, "read_token", lambda role: web_server._SESSION_TOKEN)
-    monkeypatch.setattr(httpx, "post", lambda url, headers, **_: client.post(urlsplit(url).path, headers=headers))
-    opened = []
-    monkeypatch.setattr("hermes_cli.webapp_launcher.deliver_dashboard_link", lambda url: opened.append(url) or True)
-    for _ in range(2):
-        _open_attached_dashboard(SimpleNamespace(role="serve"), ORIGIN, ORIGIN, "default", no_open=True)
-    assert len(opened) == 2 and opened[0] != opened[1]
-    assert "/webapp/launch#" not in capsys.readouterr().out
-    for url in opened:
-        assert url.startswith(ORIGIN + "/webapp/launch#")
-        assert _spend(client, _ticket(url)).status_code == 200
-        assert _spend(client, _ticket(url)).status_code != 200
-
-
-def test_desktop_first_launch_goes_to_the_in_app_tab_only(dashboard, monkeypatch, capsys):
-    from hermes_cli.web_server_lifecycle import _announce_launch_link
-
-    sent = []
-    monkeypatch.setenv("SMPL_DASHBOARD_PIPE", "test")
-    monkeypatch.setattr("hermes_cli.webapp_launcher.deliver_dashboard_link", lambda url: sent.append(url) or True)
-    monkeypatch.setattr("hermes_cli.web_routers.webapp._peer_is_server_user", lambda request: True)
-    _announce_launch_link(dashboard, "127.0.0.1", 9119, False, "work")
-    assert len(sent) == 1 and sent[0].startswith(ORIGIN + "/webapp/launch#")
-    assert "/webapp/launch#" not in capsys.readouterr().out
-    client = TestClient(web_server.app, base_url=ORIGIN)
-    assert _spend(client, _ticket(sent[0])).status_code == 200

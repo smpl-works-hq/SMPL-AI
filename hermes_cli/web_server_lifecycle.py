@@ -230,9 +230,6 @@ def _maybe_open_browser(host: str, actual_port: int, open_browser: bool, initial
     SIGHUP the server; maps ``0.0.0.0``/``::`` binds to ``127.0.0.1``.
     """
     if not open_browser:
-        if os.environ.get("SMPL_DASHBOARD_PIPE"):
-            from hermes_cli.webapp_launcher import deliver_dashboard_link
-            deliver_dashboard_link(f"http://127.0.0.1:{actual_port}/")
         return
 
     import webbrowser
@@ -288,15 +285,12 @@ def _announce_launch_link(state, host: str, actual_port: int, open_browser: bool
     from gateway.webapp_listener import _one_use_links_work
     from hermes_cli.url_utils import format_url_host
     from hermes_cli.web_routers.webapp import LAUNCH_TICKET_TTL_SECONDS, launch_url
-    from hermes_cli.webapp_launcher import _open, _open_privately, deliver_dashboard_link
+    from hermes_cli.webapp_launcher import _open, _open_privately
     from hermes_constants import get_hermes_home
 
     origin = f"http://{format_url_host(host if host not in ('0.0.0.0', '::') else '127.0.0.1')}:{actual_port}"
     query = f"?profile={quote(initial_profile)}" if initial_profile else ""
     checked = _one_use_links_work()
-    if not open_browser and os.environ.get("SMPL_DASHBOARD_PIPE"):
-        deliver_dashboard_link(launch_url(state, origin, query, checked=checked))
-        return
     out = _terminal_stdout()
     # Optional output: a closed or failing stream never aborts the start.
     with contextlib.suppress(OSError, ValueError):
